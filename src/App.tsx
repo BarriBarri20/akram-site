@@ -121,6 +121,10 @@ export function App({ initialVersion }: { initialVersion: VersionId }) {
           <Actions v={v} />
 
           <div className="ask">
+            <p className="ask-kicker">
+              <Icon name="messages" size={14} />
+              Ask my AI
+            </p>
             <form className="ask-form" action="/agent" method="get" role="search" aria-label="Ask about my work">
               <label className="sr-only" htmlFor="ask-q">Ask a question about my work</label>
               <input
@@ -131,13 +135,14 @@ export function App({ initialVersion }: { initialVersion: VersionId }) {
                 required
                 autoComplete="off"
                 maxLength={300}
-                placeholder="Ask about my work"
+                placeholder="Ask about my work, a project, or a skill"
               />
               <button className="ask-submit" type="submit" aria-label="Ask">
                 <Icon name="arrowUp" size={16} />
               </button>
             </form>
             <div className="ask-chips">
+              <span>Try:</span>
               <a href="/agent?chat=available">Are you available?</a>
               <a href="/agent?chat=gaps">Where are the gaps?</a>
               <a href="/agent?fit">Check fit against my job</a>

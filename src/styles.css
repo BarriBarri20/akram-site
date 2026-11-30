@@ -159,19 +159,6 @@ a:hover {
   gap: 6px;
   height: 34px;
   padding: 0 12px;
-  border-radius: 8px;
-  background: var(--ink);
-  color: var(--bg);
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-}
-.nav-ask {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 12px;
   border: 1px solid var(--rule);
   border-radius: 8px;
   background: transparent;
@@ -181,14 +168,31 @@ a:hover {
   text-decoration: none;
   transition: background-color 150ms ease, border-color 150ms ease;
 }
+.nav-ask {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
 .nav-ask:hover {
-  border-color: #555555;
-  background: var(--raised);
+  border-color: var(--body);
+  background: var(--body);
+  color: var(--bg);
 }
 
 .nav-pdf:hover {
-  color: var(--bg);
-  background: var(--body);
+  border-color: #555555;
+  background: var(--raised);
+  color: var(--ink);
 }
 
 /* ---------- The note ---------- */
@@ -354,22 +358,33 @@ a:hover {
   max-width: 480px;
   margin-top: 28px;
 }
+.ask-kicker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 500;
+}
 .ask-form {
   display: flex;
   align-items: center;
   gap: 4px;
-  height: 42px;
+  height: 44px;
   padding: 0 4px 0 14px;
-  border: 1px solid var(--rule);
+  border: 1px solid #3d3d3d;
   border-radius: 8px;
-  transition: border-color 150ms ease, background-color 150ms ease;
+  background: var(--raised);
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
 }
 .ask-form:hover {
-  border-color: #555555;
+  border-color: #666666;
 }
 .ask-form:focus-within {
   border-color: var(--soft);
-  background: var(--raised);
+  background: var(--hover);
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 0.06);
 }
 .ask-input {
   flex: 1;
@@ -397,14 +412,14 @@ a:hover {
   padding: 0;
   border: 0;
   border-radius: 6px;
-  background: none;
-  color: var(--muted);
+  background: var(--ink);
+  color: var(--bg);
   cursor: pointer;
   transition: color 150ms ease, background-color 150ms ease;
 }
 .ask-submit:hover {
-  color: var(--ink);
-  background: var(--hover);
+  color: var(--bg);
+  background: var(--body);
 }
 .ask-submit:focus-visible,
 .ask-chips a:focus-visible {
@@ -416,6 +431,11 @@ a:hover {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 10px;
+}
+.ask-chips span {
+  align-self: center;
+  color: var(--muted);
+  font-size: 13px;
 }
 .ask-chips a {
   padding: 4px 10px;
