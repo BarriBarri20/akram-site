@@ -843,7 +843,7 @@ a:hover {
   display: none;
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1600px) {
   .wide-egg {
     display: block;
     position: fixed;
