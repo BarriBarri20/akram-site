@@ -1,0 +1,44 @@
+import { StrictMode, type ReactNode } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import "@fontsource-variable/inter";
+import "./styles.css";
+import { App } from "./App.tsx";
+import { inject } from "@vercel/analytics";
+import { startPageInsights, track } from "./agent/feedback.ts";
+import { versionFromPath } from "./versions.ts";
+
+const root = document.getElementById("root")!;
+const isAgent = location.pathname.replace(/\/+$/, "").replace(/\.html$/, "") === "/agent";
+
+// The build prerenders every page to static HTML, so crawlers and AI assistants can read the
+// content without JavaScript; hydrate that markup when present. Dev starts from an empty #root.
+function mount(page: ReactNode) {
+  if (root.hasChildNodes()) hydrateRoot(root, <StrictMode>{page}</StrictMode>);
+  else createRoot(root).render(<StrictMode>{page}</StrictMode>);
+}
+
+// Anonymous counters (see api/feedback.ts): one visit per tab, tagged with the ?ref= of the link
+// that was sent (?ref=acme), page landings + active time, and the clicks that matter on any page.
+startPageInsights();
+inject();
+try {
+  if (!sessionStorage.getItem("visit")) {
+    sessionStorage.setItem("visit", "1");
+    const ref = new URLSearchParams(location.search).get("ref");
+    track("visit", ref && /^[a-z0-9][a-z0-9_.-]{0,39}$/i.test(ref) ? ref : undefined);
+  }
+} catch {
+  /* no storage: no visit count */
+}
+document.addEventListener("click", (e) => {
+  const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
+  const href = a?.getAttribute("href") ?? "";
+  if (href.startsWith("mailto:")) track("contact");
+  else if (href.startsWith("https://cal.com/")) track("contact", "booking");
+  else if (a?.hasAttribute("download") && /\.pdf$/i.test(href)) track("resume", href.split("/").pop()!.replace(/\.pdf$/i, "").replace(/[^a-z0-9_.-]/gi, "-").slice(0, 40));
+});
+
+// The chat (its answers, search index and styles) is its own chunk, so the résumé pages don't
+// download it. agent.html preloads that chunk and its stylesheet (scripts/prerender.mjs).
+if (isAgent) void import("./agent/AgentPage.tsx").then(({ AgentPage }) => mount(<AgentPage />));
+else mount(<App initialVersion={versionFromPath(location.pathname)} />);

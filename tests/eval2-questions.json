@@ -1,0 +1,1129 @@
+[
+ {
+  "q": "can he start next month",
+  "expect": [
+   "available"
+  ]
+ },
+ {
+  "q": "where does he live",
+  "expect": [
+   "available",
+   "timezone"
+  ]
+ },
+ {
+  "q": "is he open to moving abroad",
+  "expect": [
+   "available"
+  ]
+ },
+ {
+  "q": "he can work from home?",
+  "expect": [
+   "available"
+  ]
+ },
+ {
+  "q": "Is the candidate currently on the job market and which country is he in?",
+  "expect": [
+   "available"
+  ]
+ },
+ {
+  "q": "send me his cv",
+  "expect": [
+   "resume"
+  ]
+ },
+ {
+  "q": "do you have a pdf of his resume",
+  "expect": [
+   "resume"
+  ]
+ },
+ {
+  "q": "which cv should I forward to our backend team",
+  "expect": [
+   "resume"
+  ]
+ },
+ {
+  "q": "I need the AI engineer version of his CV",
+  "expect": [
+   "resume"
+  ]
+ },
+ {
+  "q": "hi, I am hiring for a full stack role, what document should I look at first",
+  "expect": [
+   "resume"
+  ]
+ },
+ {
+  "q": "how many years has he been working",
+  "expect": [
+   "experience"
+  ]
+ },
+ {
+  "q": "is he senior or junior",
+  "expect": [
+   "experience"
+  ]
+ },
+ {
+  "q": "what is his work history",
+  "expect": [
+   "experience"
+  ]
+ },
+ {
+  "q": "Could you tell me how long he has been in industry and whether it was all at one company?",
+  "expect": [
+   "experience"
+  ]
+ },
+ {
+  "q": "years of exp",
+  "expect": [
+   "experience"
+  ]
+ },
+ {
+  "q": "did he finish university",
+  "expect": [
+   "degree"
+  ]
+ },
+ {
+  "q": "where did he study",
+  "expect": [
+   "degree"
+  ]
+ },
+ {
+  "q": "what is his highest qualification",
+  "expect": [
+   "degree"
+  ]
+ },
+ {
+  "q": "engineering school?",
+  "expect": [
+   "degree"
+  ]
+ },
+ {
+  "q": "Does he hold a master's and when did he get it?",
+  "expect": [
+   "degree"
+  ]
+ },
+ {
+  "q": "has he managed anyone",
+  "expect": [
+   "people"
+  ]
+ },
+ {
+  "q": "can he talk to customers",
+  "expect": [
+   "people"
+  ]
+ },
+ {
+  "q": "did he ever mentor juniors",
+  "expect": [
+   "people"
+  ]
+ },
+ {
+  "q": "he lead a team?",
+  "expect": [
+   "people"
+  ]
+ },
+ {
+  "q": "We need someone comfortable running demos with non-technical clients and possibly guiding two junior devs. Has he done that?",
+  "expect": [
+   "people"
+  ]
+ },
+ {
+  "q": "does he know k8s",
+  "expect": [
+   "kubernetes"
+  ]
+ },
+ {
+  "q": "any aws experience",
+  "expect": [
+   "kubernetes"
+  ]
+ },
+ {
+  "q": "he know azure?",
+  "expect": [
+   "kubernetes"
+  ]
+ },
+ {
+  "q": "Have you got any cloud experience, like EC2 or EKS?",
+  "expect": [
+   "kubernetes"
+  ]
+ },
+ {
+  "q": "kubernetes",
+  "expect": [
+   "kubernetes"
+  ]
+ },
+ {
+  "q": "why should we hire him",
+  "expect": [
+   "strengths"
+  ]
+ },
+ {
+  "q": "what is he best at",
+  "expect": [
+   "strengths"
+  ]
+ },
+ {
+  "q": "what stands out about this candidate",
+  "expect": [
+   "strengths"
+  ]
+ },
+ {
+  "q": "give me the elevator pitch",
+  "expect": [
+   "strengths"
+  ]
+ },
+ {
+  "q": "top selling points",
+  "expect": [
+   "strengths"
+  ]
+ },
+ {
+  "q": "what are his weaknesses",
+  "expect": [
+   "gaps"
+  ]
+ },
+ {
+  "q": "anything I should worry about",
+  "expect": [
+   "gaps"
+  ]
+ },
+ {
+  "q": "what does he lack",
+  "expect": [
+   "gaps"
+  ]
+ },
+ {
+  "q": "cons of hiring him",
+  "expect": [
+   "gaps"
+  ]
+ },
+ {
+  "q": "be honest, what is missing from his profile",
+  "expect": [
+   "gaps"
+  ]
+ },
+ {
+  "q": "how much does he want per year",
+  "expect": [
+   "salary"
+  ]
+ },
+ {
+  "q": "what are his pay expectations",
+  "expect": [
+   "salary"
+  ]
+ },
+ {
+  "q": "would he need a visa sponsorship",
+  "expect": [
+   "salary"
+  ]
+ },
+ {
+  "q": "what is his notice period",
+  "expect": [
+   "salary"
+  ]
+ },
+ {
+  "q": "is he looking for permanent or freelance",
+  "expect": [
+   "salary"
+  ]
+ },
+ {
+  "q": "why did he quit his last job",
+  "expect": [
+   "whyleft"
+  ]
+ },
+ {
+  "q": "was he laid off",
+  "expect": [
+   "whyleft"
+  ]
+ },
+ {
+  "q": "reason for leaving pingoware",
+  "expect": [
+   "whyleft"
+  ]
+ },
+ {
+  "q": "why is he looking now",
+  "expect": [
+   "whyleft"
+  ]
+ },
+ {
+  "q": "Why did he part ways with his previous employer?",
+  "expect": [
+   "whyleft"
+  ]
+ },
+ {
+  "q": "what hours can he work",
+  "expect": [
+   "timezone"
+  ]
+ },
+ {
+  "q": "do his hours overlap with new york",
+  "expect": [
+   "timezone"
+  ]
+ },
+ {
+  "q": "can he join a standup at 9am CET",
+  "expect": [
+   "timezone"
+  ]
+ },
+ {
+  "q": "is he in gmt",
+  "expect": [
+   "timezone"
+  ]
+ },
+ {
+  "q": "how far behind is he from Dubai",
+  "expect": [
+   "timezone"
+  ]
+ },
+ {
+  "q": "does he have any github contributions",
+  "expect": [
+   "opensource"
+  ]
+ },
+ {
+  "q": "has he contributed to public projects",
+  "expect": [
+   "opensource"
+  ]
+ },
+ {
+  "q": "any merged pull requests",
+  "expect": [
+   "opensource"
+  ]
+ },
+ {
+  "q": "oss work?",
+  "expect": [
+   "opensource"
+  ]
+ },
+ {
+  "q": "did he ever give back to the community with code",
+  "expect": [
+   "opensource"
+  ]
+ },
+ {
+  "q": "what's his email",
+  "expect": [
+   "contact"
+  ]
+ },
+ {
+  "q": "how do I get in touch",
+  "expect": [
+   "contact"
+  ]
+ },
+ {
+  "q": "linkedin?",
+  "expect": [
+   "contact"
+  ]
+ },
+ {
+  "q": "i want to hire him, what next",
+  "expect": [
+   "contact",
+   "call"
+  ]
+ },
+ {
+  "q": "where can I message him",
+  "expect": [
+   "contact"
+  ]
+ },
+ {
+  "q": "tell me about the delivery platform he built",
+  "expect": [
+   "dispatch"
+  ]
+ },
+ {
+  "q": "what did he do with parcels and couriers",
+  "expect": [
+   "dispatch"
+  ]
+ },
+ {
+  "q": "how did the cash on delivery system work",
+  "expect": [
+   "dispatch"
+  ]
+ },
+ {
+  "q": "what is mouraqib",
+  "expect": [
+   "dispatch",
+   "settlement"
+  ]
+ },
+ {
+  "q": "carrier integration work",
+  "expect": [
+   "dispatch"
+  ]
+ },
+ {
+  "q": "where is his code",
+  "expect": [
+   "links",
+   "opensource"
+  ]
+ },
+ {
+  "q": "link to his portfolio",
+  "expect": [
+   "links"
+  ]
+ },
+ {
+  "q": "can I look at his repos",
+  "expect": [
+   "links"
+  ]
+ },
+ {
+  "q": "show me some source code",
+  "expect": [
+   "links"
+  ]
+ },
+ {
+  "q": "his github url",
+  "expect": [
+   "links"
+  ]
+ },
+ {
+  "q": "how good is he with sql",
+  "expect": [
+   "postgres"
+  ]
+ },
+ {
+  "q": "does he know databases well",
+  "expect": [
+   "postgres"
+  ]
+ },
+ {
+  "q": "tell me about row level security",
+  "expect": [
+   "postgres"
+  ]
+ },
+ {
+  "q": "has he used supabase",
+  "expect": [
+   "postgres"
+  ]
+ },
+ {
+  "q": "can he design a schema",
+  "expect": [
+   "postgres"
+  ]
+ },
+ {
+  "q": "how does the payout logic work",
+  "expect": [
+   "settlement"
+  ]
+ },
+ {
+  "q": "tell me about the money handling system",
+  "expect": [
+   "settlement"
+  ]
+ },
+ {
+  "q": "what is the hardest backend problem he solved",
+  "expect": [
+   "settlement",
+   "incident"
+  ]
+ },
+ {
+  "q": "how did he make sure merchants get paid correctly",
+  "expect": [
+   "settlement"
+  ]
+ },
+ {
+  "q": "reconciliation",
+  "expect": [
+   "settlement"
+  ]
+ },
+ {
+  "q": "how did he build the real time comments system",
+  "expect": [
+   "live"
+  ]
+ },
+ {
+  "q": "how does it handle dropped websocket connections",
+  "expect": [
+   "live"
+  ]
+ },
+ {
+  "q": "tell me about the tiktok live project",
+  "expect": [
+   "live"
+  ]
+ },
+ {
+  "q": "58 million events, how",
+  "expect": [
+   "live"
+  ]
+ },
+ {
+  "q": "what happens when the stream feed fails",
+  "expect": [
+   "live"
+  ]
+ },
+ {
+  "q": "what ai projects has he done",
+  "expect": [
+   "llm"
+  ]
+ },
+ {
+  "q": "has he worked with gpt or claude",
+  "expect": [
+   "llm"
+  ]
+ },
+ {
+  "q": "did he build any agents",
+  "expect": [
+   "llm",
+   "skills"
+  ]
+ },
+ {
+  "q": "tell me about the MCP server",
+  "expect": [
+   "llm"
+  ]
+ },
+ {
+  "q": "voice interview product",
+  "expect": [
+   "llm"
+  ]
+ },
+ {
+  "q": "what is his side project",
+  "expect": [
+   "lakrimosa"
+  ]
+ },
+ {
+  "q": "tell me about the video engine he made",
+  "expect": [
+   "lakrimosa"
+  ]
+ },
+ {
+  "q": "what does lakrimosa do",
+  "expect": [
+   "lakrimosa"
+  ]
+ },
+ {
+  "q": "explain the open source video thing",
+  "expect": [
+   "lakrimosa",
+   "opensource"
+  ]
+ },
+ {
+  "q": "can an llm make a full film with it",
+  "expect": [
+   "lakrimosa"
+  ]
+ },
+ {
+  "q": "how does he test his code",
+  "expect": [
+   "testing"
+  ]
+ },
+ {
+  "q": "does he write e2e tests",
+  "expect": [
+   "testing"
+  ]
+ },
+ {
+  "q": "what ci does he use",
+  "expect": [
+   "testing"
+  ]
+ },
+ {
+  "q": "how does he ship safely",
+  "expect": [
+   "testing"
+  ]
+ },
+ {
+  "q": "does he know playwright",
+  "expect": [
+   "testing"
+  ]
+ },
+ {
+  "q": "does he use copilot or cursor",
+  "expect": [
+   "agents"
+  ]
+ },
+ {
+  "q": "how does he work with AI coding assistants",
+  "expect": [
+   "agents"
+  ]
+ },
+ {
+  "q": "does he vibe code",
+  "expect": [
+   "agents"
+  ]
+ },
+ {
+  "q": "how many sessions with claude code",
+  "expect": [
+   "agents"
+  ]
+ },
+ {
+  "q": "what is his workflow with ai tools",
+  "expect": [
+   "agents"
+  ]
+ },
+ {
+  "q": "why is lakrimosa special",
+  "expect": [
+   "different"
+  ]
+ },
+ {
+  "q": "what is innovative about the video tool",
+  "expect": [
+   "different"
+  ]
+ },
+ {
+  "q": "how is it better than other ai video generators",
+  "expect": [
+   "different"
+  ]
+ },
+ {
+  "q": "what is the novel idea",
+  "expect": [
+   "different"
+  ]
+ },
+ {
+  "q": "how does it verify videos before rendering",
+  "expect": [
+   "different"
+  ]
+ },
+ {
+  "q": "how fast is it",
+  "expect": [
+   "bench"
+  ]
+ },
+ {
+  "q": "how much does a render cost",
+  "expect": [
+   "bench"
+  ]
+ },
+ {
+  "q": "any benchmark numbers",
+  "expect": [
+   "bench"
+  ]
+ },
+ {
+  "q": "performance metrics of the video engine",
+  "expect": [
+   "bench"
+  ]
+ },
+ {
+  "q": "is it quicker than writing remotion by hand",
+  "expect": [
+   "bench"
+  ]
+ },
+ {
+  "q": "tell me about a time something broke",
+  "expect": [
+   "incident"
+  ]
+ },
+ {
+  "q": "biggest failure he had",
+  "expect": [
+   "incident"
+  ]
+ },
+ {
+  "q": "what was the worst bug he debugged",
+  "expect": [
+   "incident"
+  ]
+ },
+ {
+  "q": "describe an outage and the lesson learned",
+  "expect": [
+   "incident"
+  ]
+ },
+ {
+  "q": "what happened when he load tested the renderer",
+  "expect": [
+   "incident"
+  ]
+ },
+ {
+  "q": "does it have a ui",
+  "expect": [
+   "editor"
+  ]
+ },
+ {
+  "q": "can users edit the video in a browser",
+  "expect": [
+   "editor"
+  ]
+ },
+ {
+  "q": "timeline editor features",
+  "expect": [
+   "editor"
+  ]
+ },
+ {
+  "q": "tell me about the storyboard mode",
+  "expect": [
+   "editor"
+  ]
+ },
+ {
+  "q": "is there a canvas with keyframes",
+  "expect": [
+   "editor"
+  ]
+ },
+ {
+  "q": "what skills did he write for claude code",
+  "expect": [
+   "skills"
+  ]
+ },
+ {
+  "q": "how does he teach agents to use lakrimosa",
+  "expect": [
+   "skills"
+  ]
+ },
+ {
+  "q": "what is the lak-motion skill",
+  "expect": [
+   "skills"
+  ]
+ },
+ {
+  "q": "did he write an AGENTS.md",
+  "expect": [
+   "skills",
+   "agents"
+  ]
+ },
+ {
+  "q": "tell me about the agent skills he authored",
+  "expect": [
+   "skills"
+  ]
+ },
+ {
+  "q": "what languages does he code in",
+  "expect": [
+   "stack"
+  ]
+ },
+ {
+  "q": "which frameworks does he use",
+  "expect": [
+   "stack"
+  ]
+ },
+ {
+  "q": "does he use vue or react",
+  "expect": [
+   "stack"
+  ]
+ },
+ {
+  "q": "tech stack?",
+  "expect": [
+   "stack"
+  ]
+ },
+ {
+  "q": "what technologies is he comfortable with",
+  "expect": [
+   "stack"
+  ]
+ },
+ {
+  "q": "does he know rust",
+  "expect": [
+   "skill"
+  ]
+ },
+ {
+  "q": "any redis experience",
+  "expect": [
+   "skill"
+  ]
+ },
+ {
+  "q": "he know graphql",
+  "expect": [
+   "skill"
+  ]
+ },
+ {
+  "q": "can he do code review",
+  "expect": [
+   "skill",
+   "people"
+  ]
+ },
+ {
+  "q": "golang?",
+  "expect": [
+   "skill"
+  ]
+ },
+ {
+  "q": "does he know mongodb",
+  "expect": [
+   "skill"
+  ]
+ },
+ {
+  "q": "has he used kafka",
+  "expect": [
+   "skill"
+  ]
+ },
+ {
+  "q": "Does he have experience with Terraform?",
+  "expect": [
+   "skill",
+   "kubernetes"
+  ]
+ },
+ {
+  "q": "do you know if he can write java",
+  "expect": [
+   "skill"
+  ]
+ },
+ {
+  "q": "what about vector databases and RAG",
+  "expect": [
+   "skill"
+  ]
+ },
+ {
+  "q": "c# experience?",
+  "expect": [
+   "skill"
+  ]
+ },
+ {
+  "q": "has he worked with angular",
+  "expect": [
+   "skill"
+  ]
+ },
+ {
+  "q": "react native?",
+  "expect": [
+   "skill"
+  ]
+ },
+ {
+  "q": "does he know next.js",
+  "expect": [
+   "skill"
+  ]
+ },
+ {
+  "q": "ruby on rails?",
+  "expect": [
+   "skill"
+  ]
+ },
+ {
+  "q": "can we schedule a call with him",
+  "expect": [
+   "call"
+  ]
+ },
+ {
+  "q": "I would like to book an interview",
+  "expect": [
+   "call"
+  ]
+ },
+ {
+  "q": "set up a meeting for next week",
+  "expect": [
+   "call"
+  ]
+ },
+ {
+  "q": "arrange a 30 min intro chat",
+  "expect": [
+   "call"
+  ]
+ },
+ {
+  "q": "let's have a quick call tomorrow",
+  "expect": [
+   "call"
+  ]
+ },
+ {
+  "q": "please organize an interview with akram",
+  "expect": [
+   "call"
+  ]
+ },
+ {
+  "q": "can I talk to him this week",
+  "expect": [
+   "call",
+   "contact"
+  ]
+ },
+ {
+  "q": "get a meeting on the calendar",
+  "expect": [
+   "call"
+  ]
+ },
+ {
+  "q": "what is his favorite food",
+  "expect": [
+   "none"
+  ]
+ },
+ {
+  "q": "is he married",
+  "expect": [
+   "none"
+  ]
+ },
+ {
+  "q": "how old is he",
+  "expect": [
+   "none"
+  ]
+ },
+ {
+  "q": "write me a poem about databases",
+  "expect": [
+   "none"
+  ]
+ },
+ {
+  "q": "what's the weather in Ghomrassen",
+  "expect": [
+   "none"
+  ]
+ },
+ {
+  "q": "who won the world cup",
+  "expect": [
+   "none"
+  ]
+ },
+ {
+  "q": "can you fix my bug in python",
+  "expect": [
+   "none"
+  ]
+ },
+ {
+  "q": "what is his political view",
+  "expect": [
+   "none"
+  ]
+ },
+ {
+  "q": "does he like football",
+  "expect": [
+   "none"
+  ]
+ },
+ {
+  "q": "translate this to german",
+  "expect": [
+   "none"
+  ]
+ },
+ {
+  "q": "how tall is he",
+  "expect": [
+   "none"
+  ]
+ },
+ {
+  "q": "what is the capital of France",
+  "expect": [
+   "none"
+  ]
+ },
+ {
+  "q": "tell me a joke",
+  "expect": [
+   "none"
+  ]
+ },
+ {
+  "q": "does he have kids",
+  "expect": [
+   "none"
+  ]
+ },
+ {
+  "q": "what car does he drive",
+  "expect": [
+   "none"
+  ]
+ },
+ {
+  "q": "what is his religion",
+  "expect": [
+   "none"
+  ]
+ },
+ {
+  "q": "book me a flight to Paris",
+  "expect": [
+   "none"
+  ]
+ },
+ {
+  "q": "do you have a dark mode",
+  "expect": [
+   "none"
+  ]
+ },
+ {
+  "q": "how much does his laptop cost",
+  "expect": [
+   "none"
+  ]
+ },
+ {
+  "q": "what music does he listen to",
+  "expect": [
+   "none"
+  ]
+ },
+ {
+  "q": "who are you",
+  "expect": [
+   "none"
+  ]
+ },
+ {
+  "q": "can he do my homework",
+  "expect": [
+   "none"
+  ]
+ },
+ {
+  "q": "does he know how to play guitar",
+  "expect": [
+   "none"
+  ]
+ }
+]

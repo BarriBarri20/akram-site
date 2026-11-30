@@ -1,0 +1,31 @@
+{
+  "name": "akram-site",
+  "private": true,
+  "license": "MIT",
+  "description": "Personal hiring site with 5 role-focused résumé views, /llms.txt, and a zero-hallucination /agent answer engine.",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && vite build --ssr src/ssr.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "insights": "node scripts/misses.mjs",
+    "test": "node tests/regressions.mjs && node tests/eval.mjs && SET=./eval2-questions.json node tests/eval.mjs && node scripts/check-facts.mjs --strict",
+    "test:jev": "OFFLINE=1 JEV=1 node tests/eval.mjs && OFFLINE=1 JEV=1 SET=./eval2-questions.json node tests/eval.mjs && OFFLINE=1 JEV=1 node tests/record-eval.mjs && OFFLINE=1 JEV=1 node tests/outcome-eval.mjs && OFFLINE=1 JEV=1 node tests/followup-eval.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@vercel/analytics": "^2.0.1",
+    "minisearch": "7.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.2.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.6"
+  }
+}

@@ -1,0 +1,581 @@
+[
+ {
+  "q": "how long was he at pingoware",
+  "expect": [
+   "profile.md#jntien"
+  ],
+  "prepared_ok": [
+   "experience",
+   "whyleft"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "was his last job remote?",
+  "expect": [
+   "profile.md#jntien"
+  ],
+  "prepared_ok": [
+   "experience",
+   "timezone",
+   "whyleft"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "which freelance platforms was he on?",
+  "expect": [
+   "profile.md#w6er7m"
+  ],
+  "prepared_ok": [],
+  "kind": "record"
+ },
+ {
+  "q": "Has he ever hired other developers?",
+  "expect": [
+   "profile.md#w6er7m",
+   "profile.md#3y4jk7"
+  ],
+  "prepared_ok": [
+   "people"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "did he do an internship at a telecom company",
+  "expect": [
+   "profile.md#svszgx"
+  ],
+  "prepared_ok": [],
+  "kind": "record"
+ },
+ {
+  "q": "what did he work on in his 2022 internship?",
+  "expect": [
+   "profile.md#svszgx"
+  ],
+  "prepared_ok": [],
+  "kind": "record"
+ },
+ {
+  "q": "caustaza internship - what was it about?",
+  "expect": [
+   "profile.md#h9eyf5"
+  ],
+  "prepared_ok": [],
+  "kind": "record"
+ },
+ {
+  "q": "has he dealt with payments?",
+  "expect": [
+   "skills/integrations.md#u53r00",
+   "profile.md#h9eyf5",
+   "profile.md#bu8q3j"
+  ],
+  "prepared_ok": [
+   "dispatch",
+   "settlement",
+   "strengths"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "how many juniors did he interview and pick?",
+  "expect": [
+   "profile.md#3y4jk7"
+  ],
+  "prepared_ok": [
+   "people"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "what languages does he speak",
+  "expect": [
+   "profile.md#uc861x"
+  ],
+  "prepared_ok": [
+   "available"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "any awards or competition wins?",
+  "expect": [
+   "profile.md#5wm3fw"
+  ],
+  "prepared_ok": [],
+  "kind": "record"
+ },
+ {
+  "q": "did he place in any hackathons",
+  "expect": [
+   "profile.md#5wm3fw",
+   "CHANGELOG.md#jfl8r2"
+  ],
+  "prepared_ok": [],
+  "kind": "record"
+ },
+ {
+  "q": "does he hold any certifcations?",
+  "expect": [
+   "profile.md#hltua8"
+  ],
+  "prepared_ok": [
+   "kubernetes"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "where did he do prep school",
+  "expect": [
+   "profile.md#p1ca51",
+   "CHANGELOG.md#4shdvq"
+  ],
+  "prepared_ok": [],
+  "kind": "record"
+ },
+ {
+  "q": "what year did he start his video engine?",
+  "expect": [
+   "profile.md#v3ffyc",
+   "CHANGELOG.md#wj98yi",
+   "projects/lakrimosa.md#n4ifxd"
+  ],
+  "prepared_ok": [
+   "opensource"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "when did he get his fix into remotion",
+  "expect": [
+   "CHANGELOG.md#j1em15",
+   "profile.md#v3ffyc"
+  ],
+  "prepared_ok": [
+   "opensource",
+   "links"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "what's the remotion pr number",
+  "expect": [
+   "projects/lakrimosa.md#krhc7l"
+  ],
+  "prepared_ok": [
+   "opensource",
+   "links"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "what was his graduation project",
+  "expect": [
+   "profile.md#bu8q3j"
+  ],
+  "prepared_ok": [],
+  "kind": "record"
+ },
+ {
+  "q": "how many parcels got their cash settled?",
+  "expect": [
+   "projects/mouraqib.md#nuyg44"
+  ],
+  "prepared_ok": [
+   "dispatch",
+   "settlement"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "how reliable was the partner api he built",
+  "expect": [
+   "projects/mouraqib.md#njovkz",
+   "skills/integrations.md#8viyko"
+  ],
+  "prepared_ok": [
+   "dispatch"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "how many merchants used the delivery platform",
+  "expect": [
+   "projects/mouraqib.md#g6160v"
+  ],
+  "prepared_ok": [
+   "dispatch"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "does the field app work without internet?",
+  "expect": [
+   "projects/mouraqib.md#yy4na2",
+   "skills/frontend.md#3uqpxv"
+  ],
+  "prepared_ok": [],
+  "kind": "record"
+ },
+ {
+  "q": "are the webhooks he built authenticated?",
+  "expect": [
+   "projects/mouraqib.md#77fd0n",
+   "skills/realtime.md#xffooe"
+  ],
+  "prepared_ok": [
+   "strengths",
+   "dispatch"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "how does he isolate tenants in postgres",
+  "expect": [
+   "projects/mouraqib.md#8fgma0",
+   "skills/postgres.md#voebkh"
+  ],
+  "prepared_ok": [
+   "postgres",
+   "strengths",
+   "settlement"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "what stack is the delivery app on",
+  "expect": [
+   "projects/mouraqib.md#hdzf82"
+  ],
+  "prepared_ok": [
+   "postgres",
+   "settlement"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "how many sellers use shopa",
+  "expect": [
+   "projects/shopa.md#2y6fkc"
+  ],
+  "prepared_ok": [],
+  "kind": "record"
+ },
+ {
+  "q": "did he get facebook permissions approved",
+  "expect": [
+   "projects/shopa.md#0ld2v9",
+   "skills/integrations.md#0hdn17"
+  ],
+  "prepared_ok": [
+   "strengths"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "how many live streams ran in parallel at peak",
+  "expect": [
+   "projects/shopa.md#g96iw1"
+  ],
+  "prepared_ok": [
+   "live"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "how does he rate limit whatsapp messages?",
+  "expect": [
+   "projects/shopa.md#rn0xrl"
+  ],
+  "prepared_ok": [],
+  "kind": "record"
+ },
+ {
+  "q": "which voice ai provider does the recruiting platform use",
+  "expect": [
+   "projects/haier-hr.md#y9k7he"
+  ],
+  "prepared_ok": [
+   "llm"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "can recruiters drive the ATS from chatgpt?",
+  "expect": [
+   "projects/haier-hr.md#tozsjf"
+  ],
+  "prepared_ok": [
+   "llm",
+   "strengths"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "how does he track llm spend per user",
+  "expect": [
+   "projects/haier-hr.md#dhaj7p"
+  ],
+  "prepared_ok": [
+   "llm"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "how much does a video render cost",
+  "expect": [
+   "projects/lakrimosa.md#tce74c",
+   "projects/lakrimosa.md#r2k8q2"
+  ],
+  "prepared_ok": [
+   "bench",
+   "lakrimosa"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "how much faster did he make the stitcher",
+  "expect": [
+   "projects/lakrimosa.md#te70zo"
+  ],
+  "prepared_ok": [
+   "bench"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "how many tests does the editor have",
+  "expect": [
+   "projects/lakrimosa.md#46hzc3"
+  ],
+  "prepared_ok": [
+   "editor"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "has he worked with shaders",
+  "expect": [
+   "skills/video.md#w0je33",
+   "projects/lakrimosa.md#3pqck7"
+  ],
+  "prepared_ok": [],
+  "kind": "record"
+ },
+ {
+  "q": "does he use github actions",
+  "expect": [
+   "skills/testing.md#i4afd8",
+   "skills/devops.md#meq166"
+  ],
+  "prepared_ok": [
+   "kubernetes",
+   "stack"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "does he use sentry for monitoring",
+  "expect": [
+   "skills/devops.md#meq166"
+  ],
+  "prepared_ok": [
+   "stack"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "did he try optimisations that didn't pan out?",
+  "expect": [
+   "projects/lakrimosa.md#1fhn7y"
+  ],
+  "prepared_ok": [
+   "bench"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "how many ai coding sessions has he done",
+  "expect": [
+   "profile.md#hzlr9x"
+  ],
+  "prepared_ok": [
+   "agents"
+  ],
+  "kind": "record"
+ },
+ {
+  "q": "does he like football?",
+  "expect": [
+   "none"
+  ],
+  "prepared_ok": [],
+  "kind": "none"
+ },
+ {
+  "q": "what was his GPA",
+  "expect": [
+   "none"
+  ],
+  "prepared_ok": [],
+  "kind": "none"
+ },
+ {
+  "q": "is he married",
+  "expect": [
+   "none"
+  ],
+  "prepared_ok": [],
+  "kind": "none"
+ },
+ {
+  "q": "does he know Rust?",
+  "expect": [
+   "none"
+  ],
+  "prepared_ok": [
+   "gaps"
+  ],
+  "kind": "none"
+ },
+ {
+  "q": "what does Akram think about microservices vs monoliths?",
+  "expect": [
+   "none"
+  ],
+  "prepared_ok": [],
+  "kind": "none"
+ },
+ {
+  "q": "angular experience?",
+  "expect": [
+   "none"
+  ],
+  "prepared_ok": [],
+  "kind": "none"
+ },
+ {
+  "q": "how old is he",
+  "expect": [
+   "none"
+  ],
+  "prepared_ok": [],
+  "kind": "none"
+ },
+ {
+  "q": "what is his favorite programming language",
+  "expect": [
+   "none"
+  ],
+  "prepared_ok": [],
+  "kind": "none"
+ },
+ {
+  "q": "does he have a work visa for Canada?",
+  "expect": [
+   "none"
+  ],
+  "prepared_ok": [],
+  "kind": "none"
+ },
+ {
+  "q": "has he used GraphQL",
+  "expect": [
+   "none"
+  ],
+  "prepared_ok": [],
+  "kind": "none"
+ },
+ {
+  "q": "how long did it take him to build the live comment collector?",
+  "expect": [
+   "none"
+  ],
+  "prepared_ok": [],
+  "kind": "nearmiss"
+ },
+ {
+  "q": "who funded Lakrimosa?",
+  "expect": [
+   "none"
+  ],
+  "prepared_ok": [],
+  "kind": "nearmiss"
+ },
+ {
+  "q": "how many users does the haier recruiting platform have",
+  "expect": [
+   "none"
+  ],
+  "prepared_ok": [
+   "gaps"
+  ],
+  "kind": "nearmiss"
+ },
+ {
+  "q": "how many field agents use the scanning app?",
+  "expect": [
+   "none"
+  ],
+  "prepared_ok": [],
+  "kind": "nearmiss"
+ },
+ {
+  "q": "how much revenue did shopa make?",
+  "expect": [
+   "none"
+  ],
+  "prepared_ok": [],
+  "kind": "nearmiss"
+ },
+ {
+  "q": "how long was the caustaza internship",
+  "expect": [
+   "none"
+  ],
+  "prepared_ok": [],
+  "kind": "nearmiss"
+ },
+ {
+  "q": "which bug did his remotion fix address?",
+  "expect": [
+   "none"
+  ],
+  "prepared_ok": [],
+  "kind": "nearmiss"
+ },
+ {
+  "q": "how many transactions did the e-learning platform process with stripe",
+  "expect": [
+   "none"
+  ],
+  "prepared_ok": [],
+  "kind": "nearmiss"
+ },
+ {
+  "q": "what's the test coverage percentage on the delivery app?",
+  "expect": [
+   "none"
+  ],
+  "prepared_ok": [],
+  "kind": "nearmiss"
+ },
+ {
+  "q": "what was his hult prize project about",
+  "expect": [
+   "none"
+  ],
+  "prepared_ok": [],
+  "kind": "nearmiss"
+ },
+ {
+  "q": "how many github stars does lakrimosa have",
+  "expect": [
+   "none"
+  ],
+  "prepared_ok": [],
+  "kind": "nearmiss"
+ }
+]

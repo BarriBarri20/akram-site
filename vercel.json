@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "query", "key": "for", "value": "(?<v>backend|ai|video|fde)" }],
+      "destination": "/:v",
+      "permanent": false
+    },
+    { "source": "/fullstack", "destination": "/", "permanent": true },
+    { "source": "/full-stack", "destination": "/", "permanent": true },
+    { "source": "/back-end", "destination": "/backend", "permanent": true },
+    { "source": "/creative", "destination": "/video", "permanent": true },
+    { "source": "/forward-deployed", "destination": "/fde", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/cv/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }]
+    }
+  ]
+}

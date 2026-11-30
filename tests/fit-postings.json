@@ -1,0 +1,1600 @@
+[
+  {
+    "title": "Full-Stack Engineer, Carrier Platform (Northline Freight)",
+    "text": "Northline Freight\n\nNorthline Freight is a Series B logistics software company. Around 400 regional carriers and merchants use our platform to dispatch parcels, track them end to end and settle cash on delivery. We are 38 people across Lyon, Lisbon and a few remote hires.\n\nAbout the role\nWe are hiring a full-stack engineer for the Carrier Platform team. You will own features from the database to the UI: merchant dashboards, our partner API and the settlement data finance relies on every day. You will work directly with account managers and customers.\n\nRequirements\n- 3+ years of professional experience building web applications\n- Strong TypeScript across frontend and backend\n- Production experience with Vue 3 or React\n- Solid PostgreSQL skills, including schema design and migrations\n- Experience with Supabase or row-level security\n- Node.js backend services\n- Experience integrating third-party and partner APIs\n- Automated testing with Playwright, Cypress or Vitest\n- Comfortable talking to customers and turning requirements into specs\n- Professional-level English and French\n\nNice to have\n- Experience with webhooks and event-driven systems\n- Docker and CI/CD pipelines\n- Experience with Stripe payments\n- Hands-on AWS (Lambda, S3)\n\nWhat we offer\nSalary between 55k and 70k EUR, 30 days of paid leave, a remote-first setup with a yearly team week in Lisbon, a home-office budget and a learning budget.\n\nNorthline Freight is an equal opportunity employer. We welcome applicants regardless of gender, age, origin, religion, disability or sexual orientation.",
+    "requirements": [
+      {
+        "line": "3+ years of professional experience building web applications",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#1",
+          "profile.md#2"
+        ]
+      },
+      {
+        "line": "Strong TypeScript across frontend and backend",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/frontend.md#0",
+          "projects/lakrimosa.md#21",
+          "projects/mouraqib.md#14"
+        ]
+      },
+      {
+        "line": "Production experience with Vue 3 or React",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/frontend.md#0",
+          "projects/mouraqib.md#14"
+        ]
+      },
+      {
+        "line": "Solid PostgreSQL skills, including schema design and migrations",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/postgres.md#0",
+          "skills/postgres.md#1"
+        ]
+      },
+      {
+        "line": "Experience with Supabase or row-level security",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "projects/mouraqib.md#8",
+          "skills/postgres.md#0"
+        ]
+      },
+      {
+        "line": "Node.js backend services",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "projects/shopa.md#10"
+        ]
+      },
+      {
+        "line": "Experience integrating third-party and partner APIs",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/integrations.md#0",
+          "skills/integrations.md#1"
+        ]
+      },
+      {
+        "line": "Automated testing with Playwright, Cypress or Vitest",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/testing.md#0"
+        ]
+      },
+      {
+        "line": "Comfortable talking to customers and turning requirements into specs",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#6"
+        ]
+      },
+      {
+        "line": "Professional-level English and French",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#14"
+        ]
+      },
+      {
+        "line": "Experience with webhooks and event-driven systems",
+        "must": 0,
+        "verdict": "shown",
+        "evidence": [
+          "skills/realtime.md#0",
+          "projects/mouraqib.md#6"
+        ]
+      },
+      {
+        "line": "Docker and CI/CD pipelines",
+        "must": 0,
+        "verdict": "shown",
+        "evidence": [
+          "skills/devops.md#0",
+          "skills/testing.md#0"
+        ]
+      },
+      {
+        "line": "Experience with Stripe payments",
+        "must": 0,
+        "verdict": "shown",
+        "evidence": [
+          "skills/integrations.md#4"
+        ]
+      },
+      {
+        "line": "Hands-on AWS (Lambda, S3)",
+        "must": 0,
+        "verdict": "close",
+        "evidence": [
+          "skills/devops.md#0",
+          "profile.md#13"
+        ]
+      }
+    ],
+    "expected_grade": "strong",
+    "score": 1.0
+  },
+  {
+    "title": "Backend Integrations Engineer (Parcelio)",
+    "text": "Parcelio powers the checkout and fulfilment for about 2,000 independent online shops across Europe. Our integrations team connects shops, carriers and payment providers so orders flow without anyone copying data by hand.\n\nThe job: As a Backend Integrations Engineer you will build and run the services that sit between our platform and everyone else's. That means new carrier and marketplace connectors, our public API, and the webhooks that tell shops what happened to an order. You will be on a team of five, reporting to the Head of Engineering.\n\nWhat we are looking for: You have at least three years of experience shipping Node.js and TypeScript services to production. You know REST API design well and have built public or partner-facing APIs. You have worked with webhooks, including signature verification and idempotent retries. You are comfortable with PostgreSQL and can design a schema without hand-holding. You have integrated payment providers such as Stripe. You write automated tests and own the CI/CD for what you ship. You have used WebSockets or server-sent events in a real product. You can pick up a React frontend when a feature needs it. You have worked remotely with a distributed team.\n\nExtras: Experience with e-commerce or marketplace platform APIs is a plus. Bonus points if you have run message queues such as RabbitMQ or Kafka. Familiarity with OAuth 2.0 flows is a plus.\n\nPerks include a fully remote contract, 25 days of holiday, a conference budget and a new laptop every three years. Parcelio is an equal opportunity employer and we do not discriminate on the basis of race, gender, age, disability or any other protected status.",
+    "requirements": [
+      {
+        "line": "You have at least three years of experience shipping Node.js and TypeScript services to production.",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "projects/shopa.md#10",
+          "projects/lakrimosa.md#21",
+          "profile.md#1"
+        ]
+      },
+      {
+        "line": "You know REST API design well and have built public or partner-facing APIs.",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/integrations.md#0",
+          "skills/integrations.md#1",
+          "projects/mouraqib.md#6"
+        ]
+      },
+      {
+        "line": "You have worked with webhooks, including signature verification and idempotent retries.",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "projects/mouraqib.md#6"
+        ]
+      },
+      {
+        "line": "You are comfortable with PostgreSQL and can design a schema without hand-holding.",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/postgres.md#0",
+          "skills/postgres.md#1"
+        ]
+      },
+      {
+        "line": "You have integrated payment providers such as Stripe.",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/integrations.md#4",
+          "skills/integrations.md#0"
+        ]
+      },
+      {
+        "line": "You write automated tests and own the CI/CD for what you ship.",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/testing.md#0",
+          "profile.md#7"
+        ]
+      },
+      {
+        "line": "You have used WebSockets or server-sent events in a real product.",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/realtime.md#0",
+          "skills/realtime.md#1",
+          "skills/realtime.md#2"
+        ]
+      },
+      {
+        "line": "You can pick up a React frontend when a feature needs it.",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/frontend.md#0"
+        ]
+      },
+      {
+        "line": "You have worked remotely with a distributed team.",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#1"
+        ]
+      },
+      {
+        "line": "Experience with e-commerce or marketplace platform APIs is a plus.",
+        "must": 0,
+        "verdict": "close",
+        "evidence": [
+          "skills/integrations.md#1",
+          "skills/integrations.md#2"
+        ]
+      },
+      {
+        "line": "Bonus points if you have run message queues such as RabbitMQ or Kafka.",
+        "must": 0,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Familiarity with OAuth 2.0 flows is a plus.",
+        "must": 0,
+        "verdict": "shown",
+        "evidence": [
+          "skills/integrations.md#0",
+          "skills/integrations.md#3"
+        ]
+      }
+    ],
+    "expected_grade": "strong",
+    "score": 1.0
+  },
+  {
+    "title": "Founding Engineer (Quill, pre-seed)",
+    "text": "Quill (pre-seed, backed by two small funds) is building an AI assistant that reads a small agency's inbox and drafts replies from its own docs. We are four people, fully remote, spread between Lisbon and Tunis time zones, and we move fast and ship weekly. We need a founding engineer who can take features from idea to production without a spec, so must have: TypeScript everywhere, Vue 3 on the front and Node or Deno on the back, Supabase and Postgres with RLS and edge functions, you have built something real with LLM APIs, tool calling and structured output, and you have shipped a whole product to real users end to end, plus you are happy talking to customers directly because half the job is sitting with our first customers, and honestly you have worked in a team of fewer than five so you do not need a process to function, also you write tests for what you ship. Preferred: Tailwind CSS, you have built or used MCP servers, nice if you have open source contributions, or if you have worked at a seed-stage startup before, but none of that is a dealbreaker. We pay 60-75k plus 1.0-1.5% equity, no relocation needed, equal opportunity, we hire on what you build not where you went to school.",
+    "requirements": [
+      {
+        "line": "TypeScript everywhere, Vue 3 on the front and Node or Deno on the back",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/frontend.md#0",
+          "projects/mouraqib.md#14",
+          "projects/shopa.md#10"
+        ]
+      },
+      {
+        "line": "Supabase and Postgres with RLS and edge functions",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/postgres.md#0",
+          "projects/mouraqib.md#8",
+          "projects/mouraqib.md#14"
+        ]
+      },
+      {
+        "line": "you have built something real with LLM APIs, tool calling and structured output",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/llm-apps.md#0",
+          "skills/llm-apps.md#2",
+          "projects/haier-hr.md#3"
+        ]
+      },
+      {
+        "line": "you have shipped a whole product to real users end to end",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "projects/shopa.md#9",
+          "projects/mouraqib.md#13"
+        ]
+      },
+      {
+        "line": "you are happy talking to customers directly",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#6"
+        ]
+      },
+      {
+        "line": "you have worked in a team of fewer than five",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#1"
+        ]
+      },
+      {
+        "line": "you write tests for what you ship",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/testing.md#0",
+          "profile.md#7"
+        ]
+      },
+      {
+        "line": "Tailwind CSS",
+        "must": 0,
+        "verdict": "shown",
+        "evidence": [
+          "skills/frontend.md#0"
+        ]
+      },
+      {
+        "line": "you have built or used MCP servers",
+        "must": 0,
+        "verdict": "shown",
+        "evidence": [
+          "projects/haier-hr.md#2",
+          "skills/llm-apps.md#0"
+        ]
+      },
+      {
+        "line": "open source contributions",
+        "must": 0,
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#5",
+          "CHANGELOG.md#1"
+        ]
+      },
+      {
+        "line": "worked at a seed-stage startup before",
+        "must": 0,
+        "verdict": "close",
+        "evidence": [
+          "profile.md#1"
+        ]
+      }
+    ],
+    "expected_grade": "strong",
+    "score": 1.0
+  },
+  {
+    "title": "Full-Stack Engineer, AI Screening (TalentLoop)",
+    "text": "TalentLoop builds hiring software for mid-sized employers: resume screening, structured interviews and sourcing, all with AI in the loop. We are a 25-person product company and our customers are HR teams in 14 countries.\n\nRole summary\nYou will join the Screening squad and ship features across our Django backend and Vue frontend. Expect to work on LLM-driven scoring, background jobs and live progress updates for recruiters.\n\nRequirements\n- Django REST Framework in production\n- Vue 3 or React with TypeScript\n- PostgreSQL\n- Hands-on experience building AI features on top of LLM APIs\n- Background job processing (Celery, Django-Q or similar)\n- CI/CD with GitHub Actions\n- Real-time updates with SSE or WebSockets\n- 5+ years of professional software engineering experience\n- Fluent English\n\nBonus\n- Experience with applicant tracking systems or recruiting software\n- Chrome extension development\n- LinkedIn or other social platform API integrations\n\nBenefits\nRemote within UTC-1 to UTC+3, private health cover, 5 days of paid learning time per year, stock options.\n\nTalentLoop is proud to be an equal opportunity employer. All qualified applicants will receive consideration without regard to race, colour, religion, gender, national origin, age, disability or veteran status.",
+    "requirements": [
+      {
+        "line": "Django REST Framework in production",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "projects/haier-hr.md#9",
+          "profile.md#4"
+        ]
+      },
+      {
+        "line": "Vue 3 or React with TypeScript",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/frontend.md#0",
+          "skills/frontend.md#2"
+        ]
+      },
+      {
+        "line": "PostgreSQL",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/postgres.md#0",
+          "skills/postgres.md#2"
+        ]
+      },
+      {
+        "line": "Hands-on experience building AI features on top of LLM APIs",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/llm-apps.md#0",
+          "skills/llm-apps.md#1",
+          "projects/haier-hr.md#3"
+        ]
+      },
+      {
+        "line": "Background job processing (Celery, Django-Q or similar)",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "projects/haier-hr.md#9"
+        ]
+      },
+      {
+        "line": "CI/CD with GitHub Actions",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/testing.md#0",
+          "skills/devops.md#0"
+        ]
+      },
+      {
+        "line": "Real-time updates with SSE or WebSockets",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/realtime.md#0",
+          "skills/realtime.md#2"
+        ]
+      },
+      {
+        "line": "5+ years of professional software engineering experience",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "profile.md#1",
+          "profile.md#2"
+        ]
+      },
+      {
+        "line": "Fluent English",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#14"
+        ]
+      },
+      {
+        "line": "Experience with applicant tracking systems or recruiting software",
+        "must": 0,
+        "verdict": "shown",
+        "evidence": [
+          "projects/haier-hr.md#0",
+          "projects/haier-hr.md#1"
+        ]
+      },
+      {
+        "line": "Chrome extension development",
+        "must": 0,
+        "verdict": "shown",
+        "evidence": [
+          "skills/frontend.md#0",
+          "skills/frontend.md#2"
+        ]
+      },
+      {
+        "line": "LinkedIn or other social platform API integrations",
+        "must": 0,
+        "verdict": "shown",
+        "evidence": [
+          "skills/integrations.md#3",
+          "projects/shopa.md#5"
+        ]
+      }
+    ],
+    "expected_grade": "strong",
+    "score": 0.944
+  },
+  {
+    "title": "Senior Software Engineer, Payments (Kestrel Pay)",
+    "text": "Kestrel Pay is a licensed payment institution moving money for 1,200 small businesses. Our engineering group of 60 builds the card acquiring, payouts and reconciliation systems behind it.\n\nSenior Software Engineer, Payments\n\nYou will design and own services in our payouts domain, review code from less experienced colleagues and help us keep money movement correct to the cent.\n\nWhat you bring:\n- 5+ years of software engineering experience\n- Strong TypeScript and Node.js skills\n- PostgreSQL, including transactional integrity and reconciliation\n- Experience integrating payment providers\n- Experience in a regulated financial services environment (PCI DSS, SOC 2)\n- Idempotent APIs and event-driven design\n- Automated testing and CI/CD\n- Mentoring junior engineers\n- Cloud experience on AWS\n\nNice to have:\n- Experience with Kafka\n- Knowledge of double-entry ledgers\n- Go or Kotlin\n\nWe offer a competitive salary, an annual bonus, private pension and 28 days of leave. Kestrel Pay is an equal opportunity employer and is committed to a diverse and inclusive workplace.",
+    "requirements": [
+      {
+        "line": "5+ years of software engineering experience",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "profile.md#1",
+          "profile.md#2"
+        ]
+      },
+      {
+        "line": "Strong TypeScript and Node.js skills",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "projects/shopa.md#10",
+          "projects/lakrimosa.md#21"
+        ]
+      },
+      {
+        "line": "PostgreSQL, including transactional integrity and reconciliation",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/postgres.md#1",
+          "projects/mouraqib.md#5",
+          "projects/mouraqib.md#4"
+        ]
+      },
+      {
+        "line": "Experience integrating payment providers",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/integrations.md#4",
+          "skills/integrations.md#0"
+        ]
+      },
+      {
+        "line": "Experience in a regulated financial services environment (PCI DSS, SOC 2)",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Idempotent APIs and event-driven design",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "projects/mouraqib.md#6",
+          "skills/realtime.md#0"
+        ]
+      },
+      {
+        "line": "Automated testing and CI/CD",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/testing.md#0",
+          "skills/testing.md#2"
+        ]
+      },
+      {
+        "line": "Mentoring junior engineers",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#8"
+        ]
+      },
+      {
+        "line": "Cloud experience on AWS",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "skills/devops.md#0",
+          "profile.md#13"
+        ]
+      },
+      {
+        "line": "Experience with Kafka",
+        "must": 0,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Knowledge of double-entry ledgers",
+        "must": 0,
+        "verdict": "close",
+        "evidence": [
+          "projects/mouraqib.md#5",
+          "projects/mouraqib.md#4"
+        ]
+      },
+      {
+        "line": "Go or Kotlin",
+        "must": 0,
+        "verdict": "close",
+        "evidence": [
+          "projects/shopa.md#10",
+          "projects/haier-hr.md#9"
+        ]
+      }
+    ],
+    "expected_grade": "good",
+    "score": 0.778
+  },
+  {
+    "title": "Full-Stack Engineer, React (Brightdesk)",
+    "text": "Brightdesk is a help-desk SaaS used by 3,000 customer-support teams. We are a product-led company of 90 and ship to production several times a day.\n\nAbout you and the job\nYou will work in a squad with a product manager and a designer, building features end to end in our React app and Node services.\n\nMust have\n* 3+ years of experience with React and TypeScript\n* Experience with Next.js\n* Experience designing and consuming GraphQL APIs\n* Node.js on the backend\n* Solid PostgreSQL skills\n* Working knowledge of AWS (ECS, RDS, S3)\n* Testing with Jest, Cypress or Playwright\n* Excellent written and spoken English\n* Comfortable working with product managers and designers\n\nWould be nice\n* Tailwind CSS\n* Terraform\n* Storybook\n\nBenefits: hybrid or remote, stock options, 26 days of leave, wellness stipend.\nBrightdesk is an equal opportunity employer. We celebrate diversity and are committed to creating an inclusive environment for all employees.",
+    "requirements": [
+      {
+        "line": "3+ years of experience with React and TypeScript",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/frontend.md#0",
+          "profile.md#1"
+        ]
+      },
+      {
+        "line": "Experience with Next.js",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "skills/frontend.md#0",
+          "projects/lakrimosa.md#21"
+        ]
+      },
+      {
+        "line": "Experience designing and consuming GraphQL APIs",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Node.js on the backend",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "projects/shopa.md#10"
+        ]
+      },
+      {
+        "line": "Solid PostgreSQL skills",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/postgres.md#0"
+        ]
+      },
+      {
+        "line": "Working knowledge of AWS (ECS, RDS, S3)",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "skills/devops.md#0",
+          "profile.md#13"
+        ]
+      },
+      {
+        "line": "Testing with Jest, Cypress or Playwright",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/testing.md#0",
+          "profile.md#7"
+        ]
+      },
+      {
+        "line": "Excellent written and spoken English",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#14"
+        ]
+      },
+      {
+        "line": "Comfortable working with product managers and designers",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#6",
+          "profile.md#1"
+        ]
+      },
+      {
+        "line": "Tailwind CSS",
+        "must": 0,
+        "verdict": "shown",
+        "evidence": [
+          "skills/frontend.md#0"
+        ]
+      },
+      {
+        "line": "Terraform",
+        "must": 0,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Storybook",
+        "must": 0,
+        "verdict": "not_on_record",
+        "evidence": []
+      }
+    ],
+    "expected_grade": "good",
+    "score": 0.778
+  },
+  {
+    "title": "AI Application Engineer (Mosaic Labs)",
+    "text": "Mosaic Labs helps insurers and brokers put language models to work on claims and policy documents. We are 20 engineers and researchers, remote-first, and we have about a dozen customers in production.\n\nThe role\nAs an AI Application Engineer you will build the services around the models: prompts, tools, evaluation harnesses, and the APIs customers call. You will sit between research and product.\n\nRequirements\n- Experience building LLM-powered applications in production\n- Tool calling, structured output and MCP\n- Python backend experience (FastAPI or Django)\n- A practical approach to evaluating LLM output (evals, regression tests)\n- Vector databases and RAG pipelines (pgvector, Pinecone)\n- Tracking model cost and usage across providers\n- Experience with orchestration frameworks such as LangChain or LlamaIndex\n- Experience fine-tuning or training models\n- Comfortable with PostgreSQL\n- Docker-based deployments\n\nPreferred\n- Experience with voice AI\n- Experience with several model providers (OpenAI, Anthropic, Gemini)\n- Published open-source work\n\nWe offer a flexible schedule, an equipment budget and a generous learning allowance. Mosaic Labs is an equal opportunity employer; all applicants are considered without regard to race, sex, age, disability or any characteristic protected by law.",
+    "requirements": [
+      {
+        "line": "Experience building LLM-powered applications in production",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/llm-apps.md#0",
+          "skills/llm-apps.md#1",
+          "projects/haier-hr.md#7"
+        ]
+      },
+      {
+        "line": "Tool calling, structured output and MCP",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/llm-apps.md#0",
+          "projects/haier-hr.md#2"
+        ]
+      },
+      {
+        "line": "Python backend experience (FastAPI or Django)",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "projects/haier-hr.md#9",
+          "profile.md#4"
+        ]
+      },
+      {
+        "line": "A practical approach to evaluating LLM output (evals, regression tests)",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "projects/lakrimosa.md#5",
+          "projects/lakrimosa.md#4",
+          "skills/testing.md#3"
+        ]
+      },
+      {
+        "line": "Vector databases and RAG pipelines (pgvector, Pinecone)",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Tracking model cost and usage across providers",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/llm-apps.md#0",
+          "projects/haier-hr.md#3"
+        ]
+      },
+      {
+        "line": "Experience with orchestration frameworks such as LangChain or LlamaIndex",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Experience fine-tuning or training models",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "profile.md#13"
+        ]
+      },
+      {
+        "line": "Comfortable with PostgreSQL",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/postgres.md#0"
+        ]
+      },
+      {
+        "line": "Docker-based deployments",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/devops.md#0"
+        ]
+      },
+      {
+        "line": "Experience with voice AI",
+        "must": 0,
+        "verdict": "shown",
+        "evidence": [
+          "skills/llm-apps.md#0",
+          "projects/haier-hr.md#4"
+        ]
+      },
+      {
+        "line": "Experience with several model providers (OpenAI, Anthropic, Gemini)",
+        "must": 0,
+        "verdict": "close",
+        "evidence": [
+          "skills/llm-apps.md#0",
+          "projects/haier-hr.md#9"
+        ]
+      },
+      {
+        "line": "Published open-source work",
+        "must": 0,
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#5",
+          "CHANGELOG.md#1"
+        ]
+      }
+    ],
+    "expected_grade": "good",
+    "score": 0.7
+  },
+  {
+    "title": "Tech Lead, Web Platform (Atlas Retail Systems)",
+    "text": "Atlas Retail Systems builds in-store and web software for 150 specialist retailers. We are growing the web platform group from six to ten engineers and need someone to lead the next squad.\n\nRole: you will be the technical lead of a squad of four, owning delivery, code quality and the relationship with our retail customers, while still writing code about half the time.\n\nRequirements:\n- Proven experience leading a team of engineers\n- Vue 3 or React with TypeScript\n- Node.js or Python backend development\n- PostgreSQL or Supabase\n- Running code reviews and setting quality standards\n- CI/CD and staging environments\n- Direct client communication, demos and training\n- 4+ years of professional experience\n- Experience with Agile and Scrum ceremonies\n- Sprint planning and estimation for a team of five or more\n\nNice to have:\n- Experience hiring and interviewing engineers\n- Writing technical RFCs\n\nHybrid in Brussels, 3 days in the office. Meal vouchers, company car option, bonus. Atlas Retail Systems is an equal opportunity employer and welcomes applications from all backgrounds.",
+    "requirements": [
+      {
+        "line": "Proven experience leading a team of engineers",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "profile.md#8"
+        ]
+      },
+      {
+        "line": "Vue 3 or React with TypeScript",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/frontend.md#0"
+        ]
+      },
+      {
+        "line": "Node.js or Python backend development",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "projects/shopa.md#10",
+          "projects/haier-hr.md#9"
+        ]
+      },
+      {
+        "line": "PostgreSQL or Supabase",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/postgres.md#0",
+          "projects/mouraqib.md#14"
+        ]
+      },
+      {
+        "line": "Running code reviews and setting quality standards",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#8",
+          "profile.md#7"
+        ]
+      },
+      {
+        "line": "CI/CD and staging environments",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/testing.md#0",
+          "profile.md#7"
+        ]
+      },
+      {
+        "line": "Direct client communication, demos and training",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#6"
+        ]
+      },
+      {
+        "line": "4+ years of professional experience",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "profile.md#1",
+          "profile.md#2"
+        ]
+      },
+      {
+        "line": "Experience with Agile and Scrum ceremonies",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Sprint planning and estimation for a team of five or more",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Experience hiring and interviewing engineers",
+        "must": 0,
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#8"
+        ]
+      },
+      {
+        "line": "Writing technical RFCs",
+        "must": 0,
+        "verdict": "not_on_record",
+        "evidence": []
+      }
+    ],
+    "expected_grade": "good",
+    "score": 0.7
+  },
+  {
+    "title": "Java Backend Developer (Meridian Insurance Tech)",
+    "text": "Meridian Insurance Tech develops policy administration software for mid-sized insurers. Our core platform is a Java and Spring monolith that we are gradually breaking into services, and we have around 70 engineers in three countries.\n\nYour mission: join one of the platform teams and help evolve the claims and policy services. You will write Java every day, review pull requests and work with testers and business analysts.\n\nRequirements\n- 4+ years of Java development\n- Hands-on experience with Spring Boot\n- REST API design\n- PostgreSQL or Oracle\n- Microservices architecture\n- Messaging systems such as Kafka or RabbitMQ\n- Containerisation with Docker\n- Unit and integration testing (JUnit, Mockito)\n- CI/CD pipelines (Jenkins or GitHub Actions)\n- Degree in computer science or software engineering\n\nNice to have\n- Kubernetes\n- AWS or Azure\n- Hibernate or JPA\n\nBenefits: 13th-month salary, meal allowance, remote on Fridays, training budget.\nMeridian is an equal opportunity employer. We do not tolerate discrimination of any kind.",
+    "requirements": [
+      {
+        "line": "4+ years of Java development",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "projects/shopa.md#10",
+          "projects/haier-hr.md#9",
+          "profile.md#4"
+        ]
+      },
+      {
+        "line": "Hands-on experience with Spring Boot",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "REST API design",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/integrations.md#0",
+          "skills/integrations.md#1"
+        ]
+      },
+      {
+        "line": "PostgreSQL or Oracle",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/postgres.md#0"
+        ]
+      },
+      {
+        "line": "Microservices architecture",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Messaging systems such as Kafka or RabbitMQ",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Containerisation with Docker",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/devops.md#0"
+        ]
+      },
+      {
+        "line": "Unit and integration testing (JUnit, Mockito)",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "skills/testing.md#0",
+          "skills/testing.md#2"
+        ]
+      },
+      {
+        "line": "CI/CD pipelines (Jenkins or GitHub Actions)",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/testing.md#0",
+          "skills/devops.md#0"
+        ]
+      },
+      {
+        "line": "Degree in computer science or software engineering",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "profile.md#10"
+        ]
+      },
+      {
+        "line": "Kubernetes",
+        "must": 0,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "AWS or Azure",
+        "must": 0,
+        "verdict": "close",
+        "evidence": [
+          "profile.md#13",
+          "skills/devops.md#0"
+        ]
+      },
+      {
+        "line": "Hibernate or JPA",
+        "must": 0,
+        "verdict": "not_on_record",
+        "evidence": []
+      }
+    ],
+    "expected_grade": "partial",
+    "score": 0.55
+  },
+  {
+    "title": "Backend Engineer, Go (Tracewind Observability)",
+    "text": "Tracewind is a 45-person company building an observability platform that ingests billions of events per day for engineering teams. We are looking for a backend engineer to join the ingestion team.\n\nYou will write Go services that receive, validate and store telemetry at high volume, and you will be on the hook for how they behave when things go wrong. We expect 3+ years of backend development in Go. We also expect Solid grounding in distributed systems (retries, backpressure, failure handling). The stack is Go, PostgreSQL and a columnar store, so Strong PostgreSQL is a must, and so is Experience with gRPC and Protocol Buffers. Day to day you will use Comfort with Docker and Linux, and we need Experience running Kubernetes. The team cares about throughput, so Building high-throughput event pipelines and Profiling and performance tuning matter a lot, and we run our own monitoring on Experience with Prometheus and Grafana.\n\nNice extras: Rust, Terraform, or Contributions to open source\n\nOffer: remote in Europe, equity, 5 weeks of leave. Tracewind is an equal opportunity employer and welcomes candidates of all backgrounds, identities and abilities.",
+    "requirements": [
+      {
+        "line": "3+ years of backend development in Go",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "projects/shopa.md#10",
+          "projects/haier-hr.md#9"
+        ]
+      },
+      {
+        "line": "Solid grounding in distributed systems (retries, backpressure, failure handling)",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "projects/shopa.md#4",
+          "projects/lakrimosa.md#20"
+        ]
+      },
+      {
+        "line": "Strong PostgreSQL",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/postgres.md#0"
+        ]
+      },
+      {
+        "line": "Experience with gRPC and Protocol Buffers",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Comfort with Docker and Linux",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/devops.md#0"
+        ]
+      },
+      {
+        "line": "Experience running Kubernetes",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Building high-throughput event pipelines",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "projects/shopa.md#8",
+          "skills/realtime.md#0",
+          "projects/shopa.md#7"
+        ]
+      },
+      {
+        "line": "Profiling and performance tuning",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "projects/lakrimosa.md#13",
+          "projects/lakrimosa.md#15"
+        ]
+      },
+      {
+        "line": "Experience with Prometheus and Grafana",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Rust",
+        "must": 0,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Terraform",
+        "must": 0,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Contributions to open source",
+        "must": 0,
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#5",
+          "CHANGELOG.md#1"
+        ]
+      }
+    ],
+    "expected_grade": "partial",
+    "score": 0.5
+  },
+  {
+    "title": "Data Engineer (Harbor Analytics)",
+    "text": "Harbor Analytics gives shipping companies a single view of their fleet, cargo and costs. Our data team of eight moves about 2 TB a day from vessel systems, ports and finance tools into one warehouse.\n\nWhat you will do\nBuild and maintain the pipelines that feed our warehouse and the models analysts query, and make sure the numbers can be trusted.\n\nRequirements\n- Strong SQL and PostgreSQL\n- Python for data pipelines\n- Airflow, Dagster or another orchestrator\n- Snowflake, BigQuery or Redshift\n- dbt\n- Data modeling and schema design\n- ETL/ELT pipeline development\n- Data quality and reconciliation checks\n- Git and CI/CD\n- Spark or Kafka streaming\n\nBonus skills\n- Machine learning fundamentals\n- Terraform\n- Looker or Metabase\n\nWe offer 28 days of leave, hybrid work in Rotterdam or remote in the EU, and a pension plan. Harbor Analytics is an equal opportunity employer. We value diversity and do not discriminate on any protected ground.",
+    "requirements": [
+      {
+        "line": "Strong SQL and PostgreSQL",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/postgres.md#0",
+          "skills/postgres.md#1"
+        ]
+      },
+      {
+        "line": "Python for data pipelines",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "projects/haier-hr.md#9",
+          "profile.md#4"
+        ]
+      },
+      {
+        "line": "Airflow, Dagster or another orchestrator",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "skills/postgres.md#0",
+          "projects/haier-hr.md#9"
+        ]
+      },
+      {
+        "line": "Snowflake, BigQuery or Redshift",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "dbt",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Data modeling and schema design",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/postgres.md#0",
+          "skills/postgres.md#1"
+        ]
+      },
+      {
+        "line": "ETL/ELT pipeline development",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "projects/shopa.md#8",
+          "skills/realtime.md#0",
+          "projects/mouraqib.md#10"
+        ]
+      },
+      {
+        "line": "Data quality and reconciliation checks",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "projects/mouraqib.md#5",
+          "projects/mouraqib.md#4"
+        ]
+      },
+      {
+        "line": "Git and CI/CD",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/testing.md#0"
+        ]
+      },
+      {
+        "line": "Spark or Kafka streaming",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Machine learning fundamentals",
+        "must": 0,
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#13"
+        ]
+      },
+      {
+        "line": "Terraform",
+        "must": 0,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Looker or Metabase",
+        "must": 0,
+        "verdict": "not_on_record",
+        "evidence": []
+      }
+    ],
+    "expected_grade": "partial",
+    "score": 0.55
+  },
+  {
+    "title": "Frontend Engineer (Pixelhouse Studio)",
+    "text": "PIXELHOUSE STUDIO is a digital product agency, 30 people, building sites and apps for cultural institutions and consumer brands. We care about craft.\n\nWe are looking for a frontend engineer. Must have: React and TypeScript; Tailwind CSS; Accessibility (WCAG 2.1 AA) (we audit every build); Design systems and Storybook because we maintain one for three clients. Also required Web performance and Core Web Vitals and Unit testing with Jest and Testing Library, and you must enjoy Collaborating closely with designers every day. Preferred but we'll see: State management (Redux, Zustand or Pinia), Next.js or Remix. Bonus if you know Framer Motion or GSAP animation or Figma.\n\nApply with a link to something you built. Paid in EUR or USD, flexible hours, 4-day weeks in summer. Pixelhouse is an equal opportunities employer and strongly encourages applications from underrepresented groups.",
+    "requirements": [
+      {
+        "line": "React and TypeScript",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/frontend.md#0"
+        ]
+      },
+      {
+        "line": "Tailwind CSS",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/frontend.md#0"
+        ]
+      },
+      {
+        "line": "Accessibility (WCAG 2.1 AA)",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Design systems and Storybook",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Web performance and Core Web Vitals",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "skills/frontend.md#1",
+          "projects/lakrimosa.md#13"
+        ]
+      },
+      {
+        "line": "Unit testing with Jest and Testing Library",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "skills/testing.md#0"
+        ]
+      },
+      {
+        "line": "Collaborating closely with designers",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#6"
+        ]
+      },
+      {
+        "line": "State management (Redux, Zustand or Pinia)",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Next.js or Remix",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "skills/frontend.md#0"
+        ]
+      },
+      {
+        "line": "Framer Motion or GSAP animation",
+        "must": 0,
+        "verdict": "close",
+        "evidence": [
+          "skills/video.md#0",
+          "projects/lakrimosa.md#2"
+        ]
+      },
+      {
+        "line": "Figma",
+        "must": 0,
+        "verdict": "not_on_record",
+        "evidence": []
+      }
+    ],
+    "expected_grade": "partial",
+    "score": 0.5
+  },
+  {
+    "title": "Platform Engineer (Cloudmere)",
+    "text": "Cloudmere runs infrastructure for 200 engineering teams inside a large European retailer. Our platform group of 12 operates 40 Kubernetes clusters across three AWS regions and gives product teams a paved road to production.\n\nThe role\nBuild and run the internal developer platform: cluster lifecycle, networking, delivery pipelines and observability. You will be the escalation point for the product teams.\n\nRequirements\n- 3+ years running production Kubernetes clusters\n- Terraform or Pulumi\n- AWS (EKS, IAM, VPC)\n- CI/CD pipelines on GitHub Actions or similar\n- Linux systems administration\n- Observability stack (Prometheus, Grafana, Datadog)\n- Helm charts and service mesh (Istio, Linkerd)\n- Participation in a 24/7 on-call rotation\n- Containerising services with Docker\n- Scripting in Python or Go\n- Experience defining SLOs and error budgets\n\nA plus\n- CKA or AWS certification\n- Experience with Azure\n\nHybrid in Amsterdam, 25 days of leave, travel allowance, on-call pay. Cloudmere is an equal opportunity employer. Employment decisions are made without regard to race, colour, religion, sex, age, disability or any other protected class.",
+    "requirements": [
+      {
+        "line": "3+ years running production Kubernetes clusters",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Terraform or Pulumi",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "AWS (EKS, IAM, VPC)",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "skills/devops.md#0",
+          "profile.md#13"
+        ]
+      },
+      {
+        "line": "CI/CD pipelines on GitHub Actions or similar",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/devops.md#0",
+          "skills/testing.md#0"
+        ]
+      },
+      {
+        "line": "Linux systems administration",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "skills/devops.md#0"
+        ]
+      },
+      {
+        "line": "Observability stack (Prometheus, Grafana, Datadog)",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "skills/devops.md#0"
+        ]
+      },
+      {
+        "line": "Helm charts and service mesh (Istio, Linkerd)",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Participation in a 24/7 on-call rotation",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Containerising services with Docker",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/devops.md#0"
+        ]
+      },
+      {
+        "line": "Scripting in Python or Go",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "projects/haier-hr.md#9",
+          "profile.md#4"
+        ]
+      },
+      {
+        "line": "Experience defining SLOs and error budgets",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "CKA or AWS certification",
+        "must": 0,
+        "verdict": "close",
+        "evidence": [
+          "profile.md#13"
+        ]
+      },
+      {
+        "line": "Experience with Azure",
+        "must": 0,
+        "verdict": "close",
+        "evidence": [
+          "profile.md#13"
+        ]
+      }
+    ],
+    "expected_grade": "weak",
+    "score": 0.364
+  },
+  {
+    "title": "iOS Developer (Fitloop)",
+    "text": "Fitloop is a fitness and habit app with 1.8 million monthly users, built by a team of 22 in Barcelona. Our iOS app is rated 4.8 on the App Store and we want to keep it that way.\n\nYour role\nAs an iOS developer you will build new training and community features, polish the experience and keep the app fast on older phones.\n\nWhat we need:\n* 3+ years of iOS development in Swift\n* SwiftUI and UIKit\n* Core Data and Combine\n* Apps published on the App Store\n* Apple Human Interface Guidelines\n* Push notifications (APNs)\n* REST API integration\n* Unit and UI testing with XCTest\n* CI/CD for mobile (Fastlane, Bitrise)\n* Collaboration with product designers\n* Offline-first data sync\n\nBonus:\n* Kotlin or React Native\n* Apple Watch or widgets\n\nPerks: gym membership, 24 days of leave, hybrid in Barcelona, annual team retreat. Fitloop is an equal opportunity employer and we encourage people of all backgrounds to apply.",
+    "requirements": [
+      {
+        "line": "3+ years of iOS development in Swift",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "SwiftUI and UIKit",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Core Data and Combine",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Apps published on the App Store",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Apple Human Interface Guidelines",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Push notifications (APNs)",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "REST API integration",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/integrations.md#0",
+          "skills/integrations.md#1"
+        ]
+      },
+      {
+        "line": "Unit and UI testing with XCTest",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "skills/testing.md#0"
+        ]
+      },
+      {
+        "line": "CI/CD for mobile (Fastlane, Bitrise)",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "skills/testing.md#0",
+          "skills/devops.md#0"
+        ]
+      },
+      {
+        "line": "Collaboration with product designers",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#6"
+        ]
+      },
+      {
+        "line": "Offline-first data sync",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "projects/mouraqib.md#7",
+          "skills/frontend.md#1"
+        ]
+      },
+      {
+        "line": "Kotlin or React Native",
+        "must": 0,
+        "verdict": "close",
+        "evidence": [
+          "skills/frontend.md#0"
+        ]
+      },
+      {
+        "line": "Apple Watch or widgets",
+        "must": 0,
+        "verdict": "not_on_record",
+        "evidence": []
+      }
+    ],
+    "expected_grade": "weak",
+    "score": 0.364
+  },
+  {
+    "title": "Staff Software Engineer (Ironvale Defense Systems)",
+    "text": "Ironvale Defense Systems delivers mission software to US government customers. Our 300 engineers build planning, logistics and command-and-control tools used in the field.\n\nPosition: Staff Software Engineer. You will define architecture for a program of five teams, represent engineering to the customer and set technical direction for the next three years. This position is on-site in Arlington, VA.\n\nMinimum qualifications\n- 10+ years of professional software engineering experience\n- Active US Secret or higher security clearance\n- US citizenship\n- Proven technical leadership across multiple teams\n- Deep expertise in distributed systems design\n- Proficiency in TypeScript, Java or C#\n- PostgreSQL or a similar relational database\n- Experience building defense or government systems\n- Mentoring engineers and setting technical direction\n\nDesired qualifications\n- Master's degree in computer science or engineering\n- Experience with Kubernetes in classified environments\n\nWe offer full medical and dental cover, a 401(k) match with 6 percent, relocation support and a sign-on bonus. Ironvale Defense Systems is an Equal Opportunity Employer. All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, disability or protected veteran status.",
+    "requirements": [
+      {
+        "line": "10+ years of professional software engineering experience",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Active US Secret or higher security clearance",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "US citizenship",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Proven technical leadership across multiple teams",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Deep expertise in distributed systems design",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "projects/lakrimosa.md#20",
+          "projects/shopa.md#4"
+        ]
+      },
+      {
+        "line": "Proficiency in TypeScript, Java or C#",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "projects/lakrimosa.md#21",
+          "projects/shopa.md#10"
+        ]
+      },
+      {
+        "line": "PostgreSQL or a similar relational database",
+        "must": 1,
+        "verdict": "shown",
+        "evidence": [
+          "skills/postgres.md#0"
+        ]
+      },
+      {
+        "line": "Experience building defense or government systems",
+        "must": 1,
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Mentoring engineers and setting technical direction",
+        "must": 1,
+        "verdict": "close",
+        "evidence": [
+          "profile.md#8",
+          "profile.md#6"
+        ]
+      },
+      {
+        "line": "Master's degree in computer science or engineering",
+        "must": 0,
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#10"
+        ]
+      },
+      {
+        "line": "Experience with Kubernetes in classified environments",
+        "must": 0,
+        "verdict": "not_on_record",
+        "evidence": []
+      }
+    ],
+    "expected_grade": "weak",
+    "score": 0.333
+  }
+]

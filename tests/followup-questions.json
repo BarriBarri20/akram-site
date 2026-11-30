@@ -1,0 +1,294 @@
+[
+  {
+    "first": "tell me about his database skills",
+    "firstAnswer": "postgres",
+    "then": "and the money side?",
+    "expect": [
+      "settlement"
+    ]
+  },
+  {
+    "first": "what did he build for the delivery company",
+    "firstAnswer": "dispatch",
+    "then": "how did he test it?",
+    "expect": [
+      "testing"
+    ]
+  },
+  {
+    "first": "walk me through the cash settlement thing",
+    "firstAnswer": "settlement",
+    "then": "and the postgres under it?",
+    "expect": [
+      "postgres"
+    ]
+  },
+  {
+    "first": "what has he done with ai",
+    "firstAnswer": "llm",
+    "then": "what about the video one?",
+    "expect": [
+      "lakrimosa"
+    ]
+  },
+  {
+    "first": "what's lakrimosa",
+    "firstAnswer": "lakrimosa",
+    "then": "any numbers?",
+    "expect": [
+      "bench"
+    ]
+  },
+  {
+    "first": "what makes lakrimosa special",
+    "firstAnswer": "different",
+    "then": "and the editor?",
+    "expect": [
+      "editor"
+    ]
+  },
+  {
+    "first": "how does he test and deploy",
+    "firstAnswer": "testing",
+    "then": "and agents?",
+    "expect": [
+      "agents"
+    ]
+  },
+  {
+    "first": "what's his stack",
+    "firstAnswer": "stack",
+    "then": "what about the database side",
+    "expect": [
+      "postgres"
+    ]
+  },
+  {
+    "first": "does he know aws",
+    "firstAnswer": "kubernetes",
+    "then": "so what are the other gaps?",
+    "expect": [
+      "gaps"
+    ]
+  },
+  {
+    "first": "what is he best at",
+    "firstAnswer": "strengths",
+    "then": "and weaknesses?",
+    "expect": [
+      "gaps"
+    ]
+  },
+  {
+    "first": "how many years does he have",
+    "firstAnswer": "experience",
+    "then": "and school?",
+    "expect": [
+      "degree"
+    ]
+  },
+  {
+    "first": "is he available",
+    "firstAnswer": "available",
+    "then": "time zones?",
+    "expect": [
+      "timezone"
+    ]
+  },
+  {
+    "first": "what is lakrimosa",
+    "firstAnswer": "lakrimosa",
+    "then": "any code i can look at",
+    "expect": [
+      "links"
+    ]
+  },
+  {
+    "first": "what are the lakrimosa benchmarks",
+    "firstAnswer": "bench",
+    "then": "did anything break?",
+    "expect": [
+      "incident"
+    ]
+  },
+  {
+    "first": "how big was lakrimosa",
+    "firstAnswer": "lakrimosa",
+    "then": "how big was it?",
+    "expect": [
+      "editor",
+      "lakrimosa"
+    ]
+  },
+  {
+    "first": "how does the live comment system hold up",
+    "firstAnswer": "live",
+    "then": "how much traffic did it get?",
+    "expect": [
+      "live"
+    ]
+  },
+  {
+    "first": "what did he build for the delivery saas",
+    "firstAnswer": "dispatch",
+    "then": "who used it?",
+    "expect": [
+      "dispatch"
+    ]
+  },
+  {
+    "first": "what is lakrimosa",
+    "firstAnswer": "lakrimosa",
+    "then": "is it open source?",
+    "expect": [
+      "opensource",
+      "lakrimosa"
+    ]
+  },
+  {
+    "first": "walk me through the settlement engine",
+    "firstAnswer": "settlement",
+    "then": "was he the main dev on it?",
+    "expect": [
+      "dispatch"
+    ]
+  },
+  {
+    "first": "what has he shipped with llms",
+    "firstAnswer": "llm",
+    "then": "can recruiters actually try it?",
+    "expect": [
+      "llm"
+    ]
+  },
+  {
+    "first": "numbers on lakrimosa?",
+    "firstAnswer": "bench",
+    "then": "can i see the repo?",
+    "expect": [
+      "links"
+    ]
+  },
+  {
+    "first": "what went wrong once",
+    "firstAnswer": "incident",
+    "then": "how much did that cost?",
+    "expect": [
+      "incident",
+      "bench"
+    ]
+  },
+  {
+    "first": "what did he build for the delivery saas",
+    "firstAnswer": "dispatch",
+    "then": "why one status model?",
+    "expect": [
+      "dispatch"
+    ]
+  },
+  {
+    "first": "what makes lakrimosa different",
+    "firstAnswer": "different",
+    "then": "why does determinism matter?",
+    "expect": [
+      "different"
+    ]
+  },
+  {
+    "first": "what went wrong once",
+    "firstAnswer": "incident",
+    "then": "why did it look like flakiness?",
+    "expect": [
+      "incident"
+    ]
+  },
+  {
+    "first": "how does the live pipeline stay up",
+    "firstAnswer": "live",
+    "then": "how does it recover if a socket dies?",
+    "expect": [
+      "live"
+    ]
+  },
+  {
+    "first": "how does he test and ship",
+    "firstAnswer": "testing",
+    "then": "how do they stay safe with migrations?",
+    "expect": [
+      "testing"
+    ]
+  },
+  {
+    "first": "how does he use coding agents",
+    "firstAnswer": "agents",
+    "then": "how does he keep it from breaking things?",
+    "expect": [
+      "agents",
+      "testing"
+    ]
+  },
+  {
+    "first": "what's his tech stack",
+    "firstAnswer": "stack",
+    "then": "is he available?",
+    "expect": [
+      "available"
+    ]
+  },
+  {
+    "first": "how deep is his postgres",
+    "firstAnswer": "postgres",
+    "then": "how do i contact him",
+    "expect": [
+      "contact"
+    ]
+  },
+  {
+    "first": "what has he shipped with llms",
+    "firstAnswer": "llm",
+    "then": "does he have a degree?",
+    "expect": [
+      "degree"
+    ]
+  },
+  {
+    "first": "what is lakrimosa",
+    "firstAnswer": "lakrimosa",
+    "then": "which cv should i send for a backend role",
+    "expect": [
+      "resume"
+    ]
+  },
+  {
+    "first": "what did he build for the delivery saas",
+    "firstAnswer": "dispatch",
+    "then": "which carriers were those?",
+    "expect": [
+      "none"
+    ]
+  },
+  {
+    "first": "what about his degree",
+    "firstAnswer": "degree",
+    "then": "what was his gpa?",
+    "expect": [
+      "none"
+    ]
+  },
+  {
+    "first": "what has he shipped with llms",
+    "firstAnswer": "llm",
+    "then": "what did the voice interviews cost per call?",
+    "expect": [
+      "none"
+    ]
+  },
+  {
+    "first": "how does he test and ship",
+    "firstAnswer": "testing",
+    "then": "what's the code coverage percentage?",
+    "expect": [
+      "none"
+    ]
+  }
+]

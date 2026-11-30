@@ -1,0 +1,1878 @@
+/* /agent: the same black-and-white world as the résumé page, laid out like a chat app.
+   Monospace appears only where the text is a file path or a tool call. */
+.ws {
+  --side: 272px;
+  --panel: 440px;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  height: 100dvh;
+  overflow: hidden;
+}
+.ws--file {
+  grid-template-columns: var(--side) minmax(0, 1fr) var(--panel);
+}
+
+/* Zero-specificity reset, so each button's own class sets its size and padding. */
+:where(.ws) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ws-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+.ws-icon:hover {
+  color: var(--ink);
+  background: var(--raised);
+}
+
+/* ---------- Sidebar ---------- */
+.ws-side {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  padding: 14px 10px 12px;
+  border-right: 1px solid var(--rule);
+  background: #050505;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.ws-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 8px 12px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.ws-brand a {
+  display: flex;
+}
+.ws-close-menu {
+  display: none;
+  margin-left: auto;
+}
+
+.ws-new {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 9px 12px;
+  border: 1px solid var(--rule) !important;
+  border-radius: 9px;
+  color: var(--ink) !important;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.ws-new:hover {
+  background: var(--raised) !important;
+  border-color: #555555 !important;
+}
+
+.ws-side h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 4px;
+  padding: 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+.ws-chat {
+  display: block;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 7px;
+  color: var(--soft) !important;
+  font-size: 14px;
+  line-height: 1.35;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.ws-chat:hover {
+  background: var(--raised) !important;
+  color: var(--ink) !important;
+}
+.ws-chat[aria-current="page"] {
+  background: #161616 !important;
+  color: var(--ink) !important;
+}
+
+.ws-tree {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #1c1c1c;
+}
+/* The head matches the other sidebar section heads ("Your chats"). */
+.ws-tree > summary.ws-tree-head {
+  gap: 6px;
+  margin: 0 0 4px;
+  padding: 6px 10px;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+}
+.ws-tree > summary.ws-tree-head:hover {
+  color: var(--ink);
+}
+.ws-tree > summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+.ws-tree-head .ws-caret {
+  flex-shrink: 0;
+}
+.ws-tree > summary .ws-caret {
+  transition: transform 150ms ease;
+}
+.ws-tree[open] > summary .ws-caret {
+  transform: rotate(90deg);
+}
+.ws-tree summary {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 7px;
+  color: var(--soft);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  list-style: none;
+}
+.ws-tree summary::-webkit-details-marker {
+  display: none;
+}
+.ws-tree summary:hover {
+  color: var(--ink);
+  background: var(--raised);
+}
+.ws-caret {
+  color: var(--muted);
+  transition: transform 150ms ease;
+}
+.ws-tree details[open] > summary .ws-caret {
+  transform: rotate(90deg);
+}
+.ws-tree details ul {
+  padding-left: 14px;
+}
+
+.ws-file {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 5px 10px;
+  border-radius: 7px;
+  color: var(--soft) !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.ws-file svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.ws-file:hover,
+.ws-file[aria-current="true"] {
+  background: var(--raised) !important;
+  color: var(--ink) !important;
+}
+/* The file the assistant is reading right now: the one moment the sidebar moves. */
+.ws-file[data-reading] {
+  color: var(--ink) !important;
+  background: #161616 !important;
+}
+.ws-file[data-reading]::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+  animation: ws-pulse 900ms ease-in-out infinite;
+}
+
+.ws-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding: 14px 10px 2px;
+  font-size: 13px;
+}
+.ws-foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.ws-foot a:hover {
+  color: var(--ink);
+}
+
+.ws-backdrop {
+  display: none;
+}
+
+/* ---------- Main column ---------- */
+.ws-main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.ws-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 20px;
+  border-bottom: 1px solid #1c1c1c;
+}
+.ws-open-menu {
+  display: none;
+}
+.ws-title {
+  overflow: hidden;
+  color: var(--soft);
+  font-size: 14px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ws-thread {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 40px 24px 24px;
+  scrollbar-width: thin;
+}
+.ws-thread:focus {
+  outline: none;
+}
+
+
+/* Conversation */
+.ws-convo {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.ws-msg-user {
+  width: fit-content;
+  max-width: 85%;
+  margin-left: auto;
+  padding: 10px 16px;
+  border-radius: 16px 16px 4px 16px;
+  background: #1a1a1a;
+  color: var(--ink);
+  font-size: 15.5px;
+}
+.ws-msg-agent {
+  margin-top: 26px;
+}
+
+.ws-tools li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  color: var(--muted);
+  font-size: 13px;
+  animation: ws-in 200ms var(--ease-out) both;
+}
+.ws-tool-icon {
+  color: var(--muted);
+}
+.ws-tools .is-running .ws-tool-icon {
+  color: var(--ink);
+  animation: ws-spin 700ms linear infinite;
+}
+.ws-tool-kind {
+  color: var(--soft);
+}
+.ws-tools button {
+  color: var(--soft) !important;
+  border-radius: 4px;
+}
+.ws-tools button:hover {
+  color: var(--ink) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ws-tools button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.ws-tool-note {
+  color: var(--muted);
+}
+.ws-tool-note::before {
+  content: "· ";
+}
+
+.ws-answer {
+  margin-top: 14px;
+  color: var(--body);
+  font-size: 15.5px;
+  line-height: 1.7;
+  animation: ws-in 260ms var(--ease-out) both;
+}
+.ws-answer p + p,
+.ws-answer p + ul,
+.ws-answer ul + p {
+  margin-top: 12px;
+}
+.ws-answer ul,
+.ws-doc ul {
+  display: grid;
+  gap: 6px;
+  padding-left: 18px;
+  list-style: disc;
+}
+.ws-answer strong,
+.ws-doc strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* A citation: a file the answer came from. */
+.cite {
+  display: inline;
+  margin: 0 2px;
+  padding: 1px 7px !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: 6px;
+  background: var(--raised) !important;
+  color: var(--soft) !important;
+  font-family: inherit !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.6 !important;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease;
+}
+.cite::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 12px;
+  margin-right: 6px;
+  vertical-align: -1px;
+  background: currentColor;
+  opacity: 0.6;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'%3E%3Cpath d='M1.5 1h4.2L9 4.3V11H1.5z' fill='none' stroke='black' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'%3E%3Cpath d='M1.5 1h4.2L9 4.3V11H1.5z' fill='none' stroke='black' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.cite:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.cite:hover {
+  color: var(--ink) !important;
+  border-color: #666666 !important;
+}
+
+.ws-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+  animation: ws-in 260ms var(--ease-out) 120ms both;
+}
+.ws-next span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.ws-next button {
+  padding: 6px 12px !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: 999px;
+  color: var(--soft) !important;
+  font-size: 13.5px !important;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.ws-next button:hover {
+  background: var(--raised) !important;
+  color: var(--ink) !important;
+}
+
+/* Composer */
+.ws-composer {
+  position: relative;
+  width: min(720px, 100% - 48px);
+  margin: 0 auto;
+  padding: 10px 0 14px;
+}
+.ws-box {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 6px 6px 6px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: #0b0b0b;
+  transition: border-color 150ms ease;
+}
+.ws-box:focus-within {
+  border-color: #666666;
+}
+.ws-box textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+.ws-box textarea::placeholder {
+  color: var(--muted);
+}
+.ws-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--ink) !important;
+  color: var(--bg) !important;
+}
+.ws-send:disabled {
+  background: #2a2a2a !important;
+  color: var(--muted) !important;
+  cursor: default;
+}
+.ws-note {
+  margin-top: 8px;
+  color: #8a8a8a;
+  font-size: 12px;
+  text-align: center;
+}
+
+.ws-results {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 4px);
+  padding: 6px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: #0b0b0b;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.6);
+  animation: ws-in 140ms var(--ease-out) both;
+}
+.ws-results li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: var(--soft);
+  font-size: 14px;
+  cursor: pointer;
+}
+.ws-results li svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.ws-results li small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.ws-results li span {
+  min-width: 0;
+}
+.ws-results mark {
+  background: rgb(255 255 255 / 0.08);
+  border-radius: 3px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.ws-results li:hover,
+.ws-results li[aria-selected="true"] {
+  background: #1a1a1a;
+  color: var(--ink);
+}
+
+/* A brief row whose answer is already in the thread scrolls to it and marks it briefly. */
+.ws-convo.is-flash .ws-msg-agent {
+  animation: ws-flash 1.2s var(--ease-out);
+}
+@keyframes ws-flash {
+  from {
+    background: rgb(255 255 255 / 0.07);
+  }
+  to {
+    background: transparent;
+  }
+}
+
+/* ---------- File panel ---------- */
+.ws-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-left: 1px solid var(--rule);
+  background: #050505;
+  animation: ws-slide 220ms var(--ease-out) both;
+}
+.ws-panel header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 10px 10px 10px 18px;
+  border-bottom: 1px solid #1c1c1c;
+  color: var(--muted);
+}
+.ws-panel-path {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ws-panel .ws-icon {
+  margin-left: auto;
+}
+
+.ws-doc {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 22px 24px 40px;
+  color: var(--soft);
+  font-size: 14.5px;
+  line-height: 1.65;
+  scrollbar-width: thin;
+}
+.ws-doc h1 {
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.ws-doc h1 + p {
+  margin-top: 6px;
+}
+.ws-doc h2 {
+  margin: 22px 0 6px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ws-doc p + p {
+  margin-top: 10px;
+}
+.ws-doc ul {
+  margin-top: 4px;
+}
+.ws-doc code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #161616;
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+.ws-doc blockquote {
+  margin: 18px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.ws-doc a {
+  color: var(--body);
+}
+.ws-folder {
+  list-style: none !important;
+  padding: 0 !important;
+}
+.ws-pdf p {
+  color: var(--soft);
+}
+.ws-pdf div {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* ---------- Motion ---------- */
+@keyframes ws-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+@keyframes ws-slide {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+@keyframes ws-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ws-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ---------- Narrow screens: the sidebar and files become sheets ---------- */
+@media (max-width: 1180px) {
+  .ws--file {
+    grid-template-columns: var(--side) minmax(0, 1fr);
+  }
+  .ws-panel {
+    position: fixed;
+    inset: 0 0 0 auto;
+    z-index: 30;
+    width: min(var(--panel), 100%);
+    box-shadow: -20px 0 40px rgb(0 0 0 / 0.6);
+  }
+}
+
+@media (max-width: 820px) {
+  .ws,
+  .ws--file {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ws-side {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 40;
+    width: min(300px, 86vw);
+    transform: translateX(-100%);
+    transition: transform 220ms var(--ease-out);
+  }
+  .ws--menu .ws-side {
+    transform: none;
+  }
+  .ws--menu .ws-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: rgb(0 0 0 / 0.6);
+  }
+  .ws-open-menu,
+  .ws-close-menu {
+    display: inline-flex;
+  }
+  .ws-top {
+    padding: 8px 12px;
+  }
+  .ws-thread {
+    padding: 28px 16px 16px;
+  }
+  .ws-composer,
+  .ws-tailor {
+    width: calc(100% - 32px);
+  }
+  .ws-panel {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws *,
+  .ws *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ---------- Summary line, folded sources ---------- */
+.ws-box textarea {
+  resize: none;
+  max-height: 168px;
+  line-height: 1.45;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.ws-reasoning > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0 !important;
+  color: var(--muted) !important;
+  font-size: 13px !important;
+}
+.ws-reasoning > button:hover {
+  color: var(--ink) !important;
+}
+.ws-reasoning > button[aria-expanded="true"] .ws-caret {
+  transform: rotate(90deg);
+}
+.ws-reasoning .ws-tools {
+  margin-top: 6px;
+}
+.ws-tool-target {
+  color: var(--soft);
+}
+
+.ws-tldr {
+  margin-bottom: 10px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.ws-more {
+  margin-top: 8px;
+  padding: 0 !important;
+  color: var(--soft) !important;
+  font-size: 13.5px !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ws-more:hover {
+  color: var(--ink) !important;
+}
+.ws-convo + .ws-convo {
+  margin-top: 44px;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+.ws-answer h2 {
+  margin: 20px 0 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+
+/* =====================================================================
+   Brief, inline cards, header tools, popovers, browse dialog
+   ===================================================================== */
+
+/* Visible keyboard focus for everything new (the reset button has none of its own). */
+.ws-chip:focus-visible,
+.ws-act:focus-visible,
+.ws-btn:focus-visible,
+.ws-linkbtn:focus-visible,
+.ws-topbtn:focus-visible,
+.ws-menu-item:focus-visible,
+.ws-browse:focus-visible,
+.ws-clear:focus-visible,
+.ws-q:focus-visible,
+.ws-icon:focus-visible,
+.ws-field:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.ws-menu-item:focus-visible,
+.ws-q:focus-visible {
+  outline-offset: -2px;
+}
+.ws-field:focus-visible {
+  outline-offset: 0;
+}
+
+/* ---------- Turn separators now that the brief, banner and cards sit in the thread ---------- */
+.ws-slot + .ws-convo {
+  margin-top: 44px;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+
+/* ---------- The greeting, and the empty chat ----------
+   While nothing has been asked, the greeting and the question box sit together in the middle of
+   the column, like a chat app's empty screen; the first answer puts the box back at the bottom. */
+.ws-main--empty .ws-thread {
+  flex: 0 1 auto;
+  margin-top: auto;
+  padding-bottom: 8px;
+}
+.ws-main--empty .ws-composer {
+  margin-bottom: auto;
+  padding-bottom: 12vh;
+}
+.ws-brief-lead {
+  margin: 0;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.ws-brief-how {
+  margin-top: 8px;
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.ws-brief > .ws-actions {
+  margin-top: 20px;
+}
+
+/* ---------- Chips (segmented choices) ---------- */
+.ws-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ws-chip {
+  padding: 6px 13px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--soft);
+  font-size: 13.5px;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.ws-chip:hover {
+  border-color: #555555;
+  color: var(--ink);
+}
+.ws-chip[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+/* ---------- Buttons and actions ---------- */
+.ws-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.ws-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.ws-btn svg {
+  flex-shrink: 0;
+}
+.ws-btn:hover {
+  background: var(--raised);
+  border-color: #555555;
+}
+.ws-btn--primary {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+.ws-btn--primary:hover {
+  border-color: var(--body);
+  background: var(--body);
+}
+.ws-btn:disabled {
+  border-color: #222222;
+  background: #161616;
+  color: #666666;
+  cursor: default;
+}
+.ws-btn:disabled:hover {
+  border-color: #222222;
+  background: #161616;
+}
+.ws-btn--primary:focus-visible {
+  outline-color: var(--ink);
+  outline-offset: 3px;
+}
+
+.ws-linkbtn {
+  display: inline;
+  padding: 0;
+  color: var(--soft);
+  font-size: inherit;
+  text-decoration: underline;
+  text-decoration-color: #555555;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 120ms ease, text-decoration-color 120ms ease;
+}
+.ws-linkbtn:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+.ws-actions + .ws-linkbtn,
+.ws-card > .ws-linkbtn {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 13.5px;
+}
+
+/* ---------- Actions under an answer, ChatGPT style ---------- */
+.ws-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 2px;
+  margin: 14px 0 0 -9px;
+  animation: ws-in 260ms var(--ease-out) 60ms both;
+}
+.ws-act {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.ws-act svg {
+  flex-shrink: 0;
+}
+.ws-act:hover,
+.ws-act:focus-visible {
+  background: var(--raised);
+  color: var(--ink);
+}
+.ws-act[aria-pressed="true"] {
+  color: var(--soft);
+}
+.ws-act[aria-pressed="true"] svg {
+  color: var(--ink);
+}
+.ws-act--strong {
+  margin-right: 6px;
+  padding: 6px 11px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--body);
+}
+.ws-act--strong:hover,
+.ws-act--strong:focus-visible {
+  border-color: #555555;
+}
+
+/* "Or did you mean": secondary chips right after the answer. */
+.ws-alt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #1c1c1c;
+  animation: ws-in 260ms var(--ease-out) 80ms both;
+}
+.ws-alt span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.ws-alt button {
+  max-width: 100%;
+  padding: 5px 11px;
+  border: 1px solid #222222;
+  border-radius: 999px;
+  color: var(--soft);
+  font-size: 13px;
+  line-height: 1.35;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.ws-alt button:hover {
+  border-color: #555555;
+  background: var(--raised);
+  color: var(--ink);
+}
+.ws-alt button:focus-visible,
+.ws-next button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Deep-dive prompt for the interviewer. */
+/* "Your job posting asks for": the visitor's own job posting, tied to this answer. */
+.ws-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+.ws-tags > span {
+  color: var(--muted);
+}
+.ws-tags ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ws-tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border: 1px solid #262626;
+  border-radius: 999px;
+  color: var(--soft);
+  line-height: 1.4;
+}
+.ws-tags li em {
+  color: var(--muted);
+  font-style: normal;
+}
+.ws-tags li[data-level="strong"] {
+  border-color: #3a3a3a;
+  color: var(--ink);
+}
+.ws-tags li[data-level="none"] {
+  border-style: dashed;
+}
+.ws-tags li svg,
+.ws-tag-mark {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.ws-tags li[data-level="strong"] svg {
+  color: var(--ink);
+}
+.ws-tag-mark {
+  font-size: 12px;
+  line-height: 1;
+}
+.ws-tags .ws-tag-more {
+  border-color: transparent;
+  color: var(--muted);
+}
+
+/* "Set up a call": the one strong chip, offered under the newest answer to someone hiring. */
+.ws-next .ws-next-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-color: var(--ink) !important;
+  background: var(--ink);
+  color: var(--bg) !important;
+}
+.ws-next .ws-next-call:hover {
+  background: var(--soft) !important;
+  color: var(--bg) !important;
+}
+
+/* "Tailored for hiring: … · Change", just above the question box. */
+.ws-tailor {
+  width: min(720px, 100% - 48px);
+  margin: 0 auto;
+}
+.ws-tailor > p {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 8px 0 -4px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.ws-tailor-line {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ws-tailor .ws-linkbtn {
+  flex-shrink: 0;
+  color: var(--soft);
+  font-size: 12.5px;
+}
+.ws-popover.ws-popover--up {
+  top: auto;
+  right: auto;
+  bottom: calc(100% + 8px);
+  left: 0;
+}
+.ws-menu-sub {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid #1c1c1c;
+  color: var(--soft);
+  font-size: 13.5px;
+  text-align: left;
+}
+
+.ws-probe {
+  margin-top: 16px;
+  padding: 2px 0 2px 14px;
+  border-left: 2px solid #3a3a3a;
+  color: var(--soft);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.ws-answer .ws-probe {
+  margin-top: 16px;
+}
+.ws-probe strong {
+  display: block;
+  margin-bottom: 1px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Fit check verdict: a compact summary panel. */
+.ws-lead {
+  margin: 4px 0 14px;
+  padding: 6px 16px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: #0b0b0b;
+}
+.ws-lead ul {
+  display: block;
+  padding: 0;
+  list-style: none;
+}
+.ws-lead li {
+  padding: 10px 0;
+  border-bottom: 1px solid #1c1c1c;
+  color: var(--soft);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.ws-lead li:last-child {
+  border-bottom: 0;
+}
+.ws-lead li strong {
+  display: block;
+  margin-bottom: 1px;
+  color: var(--ink);
+  font-size: 14.5px;
+}
+.ws-lead p {
+  margin-top: 10px;
+}
+.ws-lead ul + p {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 500;
+}
+.ws-lead ul + p + p {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Download links, rendered as small buttons. */
+.ws-dl {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.ws-dl::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.ws-dl:hover {
+  border-color: var(--body);
+  background: var(--body);
+  color: var(--bg);
+}
+.ws-dl:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.ws-doc a.ws-dl {
+  color: var(--bg);
+}
+
+/* ---------- Shared-link banner: the headline of the page ---------- */
+.ws-shared {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  border: 1px solid #3a3a3a;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #131313, #0b0b0b);
+  color: var(--soft);
+  line-height: 1.5;
+  animation: ws-in 260ms var(--ease-out) both;
+}
+.ws-shared > svg {
+  flex-shrink: 0;
+  box-sizing: content-box;
+  padding: 10px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.ws-shared > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.ws-shared + .ws-convo {
+  margin-top: 20px;
+}
+.ws-shared strong {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.ws-shared span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.ws-shared {
+  align-items: flex-start;
+}
+.ws-shared-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 12px;
+}
+.ws-shared-acts .ws-linkbtn {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+/* ---------- Inline cards (forms inside the chat) ---------- */
+.ws-slot {
+  max-width: 720px;
+  margin: 32px auto 0;
+  animation: ws-in 220ms var(--ease-out) both;
+}
+.ws-card {
+  padding: 18px 20px 20px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: #0b0b0b;
+}
+.ws-card--quiet {
+  border-color: #222222;
+  background: #080808;
+}
+.ws-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ws-card-head strong {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.ws-card-head .ws-icon {
+  flex-shrink: 0;
+  margin: -6px -8px -6px 0;
+}
+.ws-card-sub {
+  margin-top: 4px;
+  max-width: 60ch;
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.ws-card > .ws-label,
+.ws-card > .ws-field-row,
+.ws-card > .ws-fieldset,
+.ws-card > textarea.ws-field {
+  margin-top: 14px;
+}
+.ws-card > .ws-card-sub + .ws-field-row {
+  margin-top: 16px;
+}
+.ws-card-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ws-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 500;
+}
+.ws-label > .ws-field {
+  flex: 1 0 100%;
+}
+legend.ws-label {
+  display: block;
+}
+.ws-optional {
+  color: var(--muted);
+  font-weight: 400;
+}
+.ws-field {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  transition: border-color 150ms ease;
+}
+.ws-field::placeholder {
+  color: #6e6e6e;
+}
+.ws-field:hover {
+  border-color: #4a4a4a;
+}
+.ws-field:focus {
+  border-color: #8a8a8a;
+  outline: none;
+}
+.ws-field:focus-visible {
+  border-color: var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 0;
+}
+textarea.ws-field {
+  resize: vertical;
+  min-height: 44px;
+  scrollbar-width: thin;
+}
+.ws-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.ws-field-row + .ws-label {
+  margin-top: 12px;
+}
+.ws-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ws-fieldset > legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+.ws-fieldset > .ws-chips + * {
+  margin-top: 0;
+}
+
+/* ---------- Header tools and popovers ---------- */
+.ws-top-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.ws-top .ws-title {
+  min-width: 0;
+}
+.ws-pop {
+  position: relative;
+}
+.ws-topbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  color: var(--soft);
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.ws-topbtn:hover,
+.ws-topbtn[aria-expanded="true"] {
+  background: var(--raised);
+  border-color: #555555;
+  color: var(--ink);
+}
+.ws-topbtn svg {
+  flex-shrink: 0;
+}
+.ws-mode-btn {
+  color: var(--ink);
+}
+.ws-mode-btn span {
+  color: var(--ink);
+  font-weight: 600;
+}
+.ws-mode-btn small {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 400;
+}
+.ws-mode-btn svg {
+  margin-right: -2px;
+  color: var(--muted);
+  transition: transform 150ms var(--ease-out);
+}
+.ws-mode-btn[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.ws-badge {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.ws-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 25;
+  width: min(320px, 100vw - 24px);
+  padding: 8px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: #0b0b0b;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.6);
+  animation: ws-in 140ms var(--ease-out) both;
+}
+.ws-note-pop {
+  width: min(380px, 100vw - 24px);
+  padding: 14px;
+}
+.ws-pop-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px 8px;
+  line-height: 1.45;
+}
+.ws-note-pop .ws-pop-head {
+  padding: 0 0 10px;
+}
+.ws-pop-head strong {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.ws-pop-head span {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.ws-note-text {
+  max-height: min(260px, 40dvh);
+  margin: 0;
+  padding: 10px 12px;
+  overflow: auto;
+  border: 1px solid #222222;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--body);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+}
+.ws-note-pop .ws-actions {
+  margin-top: 12px;
+}
+.ws-note-pop > .ws-linkbtn {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.ws-menu-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20px;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 1px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 8px;
+  transition: background-color 120ms ease;
+}
+.ws-menu-item:hover,
+.ws-menu-item:focus-visible {
+  background: #1a1a1a;
+}
+.ws-menu-label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  grid-column: 1;
+}
+.ws-menu-label strong {
+  min-width: 46px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.ws-menu-label small {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.ws-menu-blurb {
+  grid-column: 1;
+  color: var(--soft);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.ws-menu-check {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--ink);
+}
+
+/* ---------- Sidebar: browse and history ---------- */
+.ws-browse {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: -6px 0 6px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  color: var(--soft);
+  font-size: 14px;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.ws-browse svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.ws-browse:hover {
+  background: var(--raised);
+  color: var(--ink);
+}
+.ws-count {
+  margin-left: auto;
+  padding: 0 7px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+.ws-history h2 {
+  justify-content: space-between;
+}
+.ws-clear {
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  transition: color 120ms ease;
+}
+.ws-clear:hover {
+  color: var(--ink);
+}
+.ws-empty {
+  padding: 4px 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ---------- Browse dialog ---------- */
+.ws-dialog {
+  width: min(560px, 100vw - 24px);
+  max-width: none;
+  max-height: 80dvh;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: #0b0b0b;
+  color: var(--body);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.7);
+}
+.ws-dialog[open] {
+  display: block;
+  animation: ws-in 160ms var(--ease-out) both;
+}
+.ws-dialog::backdrop {
+  background: rgb(0 0 0 / 0.7);
+}
+.ws-dialog-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 80dvh;
+  padding: 18px 8px 8px;
+}
+.ws-dialog-inner > .ws-card-head {
+  padding: 0 8px 0 12px;
+}
+.ws-dialog-inner > .ws-field {
+  width: auto;
+  margin: 0 12px;
+  flex-shrink: 0;
+}
+.ws-dialog-body {
+  flex: 1;
+  min-height: 0;
+  padding: 0 0 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.ws-dialog-body section + section {
+  margin-top: 14px;
+}
+.ws-dialog-body h3 {
+  padding: 6px 12px 4px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.ws-q {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--body);
+  font-size: 14.5px;
+  line-height: 1.4;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.ws-q:hover {
+  background: #1a1a1a;
+  color: var(--ink);
+}
+.ws-dialog-body .ws-empty {
+  padding: 12px;
+  font-size: 14px;
+}
+
+/* Composer note: the link sits inline in the small print. */
+.ws-note .ws-linkbtn {
+  color: var(--soft);
+  font-size: inherit;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 820px) {
+  .ws-popover {
+    position: fixed;
+    top: 60px;
+    right: 12px;
+  }
+  .ws-popover.ws-popover--up {
+    top: auto;
+    right: 12px;
+    bottom: 150px;
+    left: 12px;
+    width: auto;
+  }
+}
+@media (max-width: 520px) {
+  .ws-shared {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+  }
+  .ws-shared > div {
+    flex-basis: calc(100% - 64px);
+  }
+  .ws-shared .ws-btn {
+    flex: 1 0 100%;
+  }
+  .ws-act--strong {
+    flex-basis: 100%;
+    justify-content: center;
+    margin: 0 0 4px 9px;
+    max-width: max-content;
+  }
+  .ws-lead {
+    padding: 4px 14px 12px;
+  }
+  .ws-topbtn-label,
+  .ws-mode-btn small {
+    display: none;
+  }
+  .ws-top-tools {
+    gap: 6px;
+  }
+  .ws-brief-lead {
+    font-size: 20px;
+  }
+  .ws-brief > .ws-actions .ws-btn {
+    flex: 1 1 auto;
+  }
+  .ws-card {
+    padding: 16px 16px 18px;
+  }
+  .ws-field-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .ws-field {
+    font-size: 16px;
+  }
+  .ws-slot {
+    margin-top: 24px;
+  }
+  .ws-dialog {
+    width: calc(100vw - 16px);
+    max-height: 86dvh;
+  }
+  .ws-dialog-inner {
+    max-height: 86dvh;
+  }
+}
+
+/* "Did this answer it?" in the actions row: quiet, wraps instead of scrolling at 375px */
+.ws-vote {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 2px;
+  margin-left: 6px;
+}
+.ws-vote-q,
+.ws-vote-thanks {
+  padding: 6px 4px 6px 9px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+/* A quoted record line: a small label, then the line with the part that answers in bold. */
+.ws-quote > p:first-child {
+  margin: 8px 0 2px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ws-quote li strong,
+.ws-quote p strong {
+  display: inline;
+  margin: 0;
+  color: var(--ink);
+  font-size: inherit;
+  font-weight: 650;
+}
+
+/* Optional deeper check: a note under the actions row; wraps at 375px */
+.ws-act--deep:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+.ws-deep-note {
+  margin: 2px 0 0;
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}

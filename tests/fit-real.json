@@ -1,0 +1,1383 @@
+[
+  {
+    "title": "Full-Stack Engineer (Backend Leaning) - Creative Agents",
+    "company": "ElevenLabs",
+    "url": "https://jobs.ashbyhq.com/ElevenLabs/35813150-a851-4821-b732-a037b4e6c4fe",
+    "fetched": "2026-11-07",
+    "text": "ABOUT ELEVENLABS\n\nElevenLabs is an AI research and product company transforming how we interact with technology.\n\nWe launched in January 2023 with the first human-like AI voice model. Today, we serve millions of users and thousands of businesses - from fast-growing startups to large enterprises like Deutsche Telekom and Meta. Our investors are some of the world's most prominent, including Andreessen Horowitz, ICONIQ Growth and Sequoia. We've raised $781M in funding and our last valuation was $22B - multiples of 11, always.\n\nWe have expanded from voice into three main platforms:\n\n - ElevenAgents enables businesses to deliver seamless and intelligent customer experiences, with the integrations, testing, monitoring, and reliability necessary to deploy voice and chat agents at scale.\n\n - ElevenCreative empowers creators and marketers to generate and edit speech, music, image, and video across 70+ languages.\n\n - ElevenAPI gives developers access to our leading AI audio foundational models.\n\nEverything we do is the result of the creativity and commitment of our team - builders doing the best work of their lives. We are researchers, engineers, and operators. IOI medalists and ex-founders. If you want to work hard and create lasting positive impact, we want to hear from you.\n\nABOUT THE ROLE\n\nWe are looking for a backend-leaning full-stack engineer to help build the next generation of Creative Agents at ElevenLabs.\n\nOur ambition is to make agents a primary way people create across ElevenCreative. We are building systems that turn ideas into high-quality audio, image and video, bringing models and creative tools together without requiring users to become prompting experts.\n\nThe creative agent is already live. You will join a small team shaping its capabilities and architecture, with ownership from backend systems and agent infrastructure through to the customer-facing experience. You will help discover what works, turn experiments into reliable features, and use real customer feedback to guide what we build next.\n\nYour responsibilities will include:\n\n - Building production agents and expanding their capabilities through prompts, tool use, orchestration, new models and MCP integrations.\n\n - Designing and operating reliable backend systems for asynchronous creative generation and long-running tasks, with strong performance, observability, scalability and security.\n\n - Developing shared evaluations and live quality monitoring, including model-based assessment of image and video outputs.\n\n - Owning features end to end, from identifying user needs and prototyping to shipping across the stack and supporting them in production, alongside product, design and engineering.\n\nYou will help shape both what the agent can do and how people use it across ElevenCreative. The work combines substantial greenfield development with improving and operating a live product.\n\nREQUIREMENTS\n\nWe care about evidence of exceptional engineering: products you have shipped, difficult problems you have solved, and systems you have owned.\n\nWe are looking for:\n\n - Strong backend engineering skills, experience operating production systems, and sound fundamentals in APIs, cloud infrastructure, storage and asynchronous processing.\n\n - Hands-on experience developing agents, with an understanding of prompts, tools, execution logic, evaluations and the challenges of reliable, secure operation.\n\n - Evidence of independent, end-to-end ownership and confidence working across the stack, including frontend delivery when needed.\n\n - Good product judgement, clear communication and enthusiasm for creative agents.\n\nWe may also consider exceptional engineers with closely relevant experience. Familiarity with HTTP, WebSockets and asynchronous workers will help you build reliable communication between services and recover from failures.\n\nExperience with multimodal generation, creative editors, MCP, or building products in a small, fast-moving team would be particularly valuable.\n\nLocation:\n\nThis role is remote and can be executed globally. If you prefer, you can work from our offices in London, New York, San Francisco, and Warsaw.\n\n \n\n#LI-Remote\n\nWe are an equal opportunity employer and do not discriminate on the basis of race, religion, national origin, gender, sexual orientation, age, veteran status, disability or other legally protected statuses.",
+    "requirements": [
+      {
+        "line": "Strong backend engineering skills, experience operating production systems, and sound fundamentals in APIs, cloud infrastructure, storage and asynchronous processing.",
+        "must": true,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "projects/mouraqib.md#2",
+          "projects/mouraqib.md#6",
+          "skills/devops.md#1"
+        ]
+      },
+      {
+        "line": "Hands-on experience developing agents, with an understanding of prompts, tools, execution logic, evaluations and the challenges of reliable, secure operation.",
+        "must": true,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "skills/llm-apps.md#0",
+          "projects/lakrimosa.md#9",
+          "projects/lakrimosa.md#4"
+        ]
+      },
+      {
+        "line": "Evidence of independent, end-to-end ownership and confidence working across the stack, including frontend delivery when needed.",
+        "must": true,
+        "category": "soft",
+        "verdict": "shown",
+        "evidence": [
+          "projects/mouraqib.md#2",
+          "projects/lakrimosa.md#2",
+          "profile.md#6"
+        ]
+      },
+      {
+        "line": "Good product judgement, clear communication and enthusiasm for creative agents.",
+        "must": true,
+        "category": "soft",
+        "verdict": "close",
+        "evidence": [
+          "profile.md#6",
+          "projects/lakrimosa.md#0"
+        ]
+      },
+      {
+        "line": "Familiarity with HTTP, WebSockets and asynchronous workers",
+        "must": false,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "skills/realtime.md#0",
+          "projects/shopa.md#10",
+          "projects/shopa.md#6"
+        ]
+      },
+      {
+        "line": "Experience with multimodal generation, creative editors, MCP, or building products in a small, fast-moving team would be particularly valuable.",
+        "must": false,
+        "category": "domain",
+        "verdict": "shown",
+        "evidence": [
+          "projects/haier-hr.md#2",
+          "projects/lakrimosa.md#10",
+          "profile.md#1"
+        ]
+      }
+    ],
+    "expected_grade": "strong",
+    "score": 0.875
+  },
+  {
+    "title": "Product Engineer",
+    "company": "PostHog",
+    "url": "https://jobs.ashbyhq.com/PostHog/20ab9628-20ff-4ae3-bd6a-46ae7e9dc6b8",
+    "fetched": "2026-11-07",
+    "text": "ABOUT POSTHOG\n\nPostHog is your product’s context layer. It ingests and stores your analytics, errors, replays, and business data so you and your agents can query and act on it.\n\nWe launched out of Y Combinator's W20 cohort https://posthog.com/handbook/story. We've since shipped more than a dozen products, including:\n\n - A suite of analytics and observability tools, including product analytics https://posthog.com/product-analytics, replay vision https://posthog.com/replay-vision, AI observability https://posthog.com/ai-observability, and error tracking https://posthog.com/error-tracking\n\n - PostHog MCP https://posthog.com/mcp for users and their agents to query and act on their product and business data\n\n - Data warehouse https://posthog.com/context-warehouse/managed-warehouse so users can query product and customer data together using custom SQL insights.\n\nWe are:\n\n 1. Product-led. More than 500K organizations have installed PostHog, mostly driven by word-of-mouth. We have intensely strong product-market fit.\n\n 2. Default alive https://paulgraham.com/aord.html. Revenue is growing incredibly quickly, and we're very efficient. We raise money to push ambition and grow faster, not to keep the lights on.\n\n 3. Well-funded. We've raised more than $180m from some of the world's top investors. We're set up for a long, ambitious journey.\n\nWe're focused on building an awesome product for end users, hiring exceptional teammates, shipping fast, and being as weird as possible https://posthog.com/deskhog.\n\n \n\nWHO WE'RE LOOKING FOR\n\nWe're hiring for a range of roles here. What you end up working on will depend on your exact skillset and preferences, so choose your own adventure.\n\nIn general we seek Product Engineers who are:\n\n - Enthusiastic drivers. We need proactive people that can fully own projects and get them done, and know to get help when needed. This is what being a product engineer https://posthog.com/blog/what-is-a-product-engineer is all about. \"Are we there yet?\" is the wrong question.\n\n - Optimistic problem solvers. Things get hard here sometimes – whether it's scaling, shipping complex products, handling a stream of support requests, or trying to ship something that touches multiple teams. We need people who won't get disheartened, and will collaborate, iterate, and ship their way out of anything.\n\n - Grown ups. We’re an international bunch of weirdos, but one thing unites us: everyone is kind, considerate, and professional towards each other. This isn't about age or experience https://posthog.com/handbook/company/grown-ups, it's about being low-ego, flexible, and respectful.\n\n - Genuine builders. PostHog is full of people who just love building stuff, people who would still be building software even if there wasn't a paycheck at the end. If this sounds like you, we should talk.\n\nWHAT YOU'LL BE DOING\n\n - Owning products and features from beginning to end. This means originating ideas based on your intuition, talking to users, and understanding our strategy and goals. It means testing MVPs in production with real users. It means iterating on their feedback https://posthog.com/handbook/engineering/product-engineering, owning pricing, and ensuring the ongoing success of your work.\n\n - Collaborating with design (when necessary). Product engineers at PostHog are full stack, so we expect you to ship and own the basic UX of your work using our design system https://storybook.dev.posthog.dev. From there, it's up to you to decide when to collaborate with our design team https://posthog.com/handbook/engineering/product-design to iterate and polish the experience.\n\n - Talking to users. Good product engineers read feedback from users and iterate quickly. Great product engineers have users they're friendly with, talk with them frequently, bounce ideas off them, and iterate with them when they ship new things.\n\n - Doing support. Every week, one person in each engineering team is designated the Support hero https://posthog.com/handbook/engineering/support-hero. Their job is to investigate and resolve issues reported by customers for their product. Giving users support from real engineers, and shipping fixes and improvements in real-time, is one of the best ways to spark joy in users. This role will also include some on-call time https://posthog.com/handbook/engineering/on-call-rotation, too.\n\n - Writing docs. We have a content team that will collaborate with you on reviewing, polishing, and improving your documentation, but the best person to document a new feature is the person who built it.\n\nREQUIREMENTS\n\n - You've built things agents actually use. More and more of what we ship is used by agents, not people, and building for them is genuinely different. We want someone who's done it and has the scars: an API an agent can drive, an MCP server, evals, docs written for a machine. Side projects count.\n\n - Full-stack experience with relevant technologies https://posthog.com/handbook/engineering/stack – e.g. Python or similar, React or similar, something to do with big data is a bonus.\n\n - Experience taking a project from 0 to 1. You might have led a project, been a founder previously, or built an impressive side project.\n\n - Strong writing skills. We document everything https://posthog.com/handbook/company/culture#we-write-everything-down, most of it publicly. The ability to communicate your ideas and make persuasive arguments is essential.\n\nNICE TO HAVE\n\n - Have worked at a high-growth SaaS company before.\n\n - Extensive knowledge of Django and/or TypeScript-based React.\n\n - Experience building AI-native products, or integrating AI into existing software.\n\nWe are committed to ensuring a fair and accessible interview process. If you need any accommodations or adjustments, please let us know\n\n#LI-DNI",
+    "requirements": [
+      {
+        "line": "You've built things agents actually use.",
+        "must": true,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "projects/haier-hr.md#2",
+          "projects/lakrimosa.md#9"
+        ]
+      },
+      {
+        "line": "Full-stack experience with relevant technologies https://posthog.com/handbook/engineering/stack – e.g. Python or similar, React or similar, something to do with big data is a bonus.",
+        "must": true,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "projects/haier-hr.md#9",
+          "skills/frontend.md#0"
+        ]
+      },
+      {
+        "line": "Experience taking a project from 0 to 1.",
+        "must": true,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "projects/lakrimosa.md#0",
+          "projects/lakrimosa.md#2"
+        ]
+      },
+      {
+        "line": "Strong writing skills.",
+        "must": true,
+        "category": "soft",
+        "verdict": "close",
+        "evidence": [
+          "projects/lakrimosa.md#9",
+          "projects/lakrimosa.md#20"
+        ]
+      },
+      {
+        "line": "Have worked at a high-growth SaaS company before.",
+        "must": false,
+        "category": "domain",
+        "verdict": "close",
+        "evidence": [
+          "projects/mouraqib.md#0",
+          "profile.md#1"
+        ]
+      },
+      {
+        "line": "Extensive knowledge of Django and/or TypeScript-based React.",
+        "must": false,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "projects/haier-hr.md#9",
+          "skills/frontend.md#2"
+        ]
+      },
+      {
+        "line": "Experience building AI-native products, or integrating AI into existing software.",
+        "must": false,
+        "category": "domain",
+        "verdict": "shown",
+        "evidence": [
+          "projects/haier-hr.md#1",
+          "skills/llm-apps.md#1"
+        ]
+      }
+    ],
+    "expected_grade": "strong",
+    "score": 0.875
+  },
+  {
+    "title": "Software Engineer, Developer Tools (Europe)",
+    "company": "Resend",
+    "url": "https://jobs.ashbyhq.com/resend/2e3d92c5-79d9-4511-8faf-e2326e7a081e",
+    "fetched": "2026-11-07",
+    "text": "Resend is growing fast, and there are now over 4 million developers using it. We’re building tools that make email better for developers. We care about dependable infrastructure, thoughtful design, and the experience of everyone building with our products.\n\nOn our DevTools Squad, you’ll work across our SDKs, React Email, CLI, MCP, and integrations, alongside the backend services that support them. Your work will help developers build within their existing workflows, understand failures, and confidently depend on Resend as their applications grow.\n\nThis role is fully remote based in Americas or European timezones, with some expected travel for team offsites, conferences, meetups, and more.\n\nRead more about how we work, how we hire, and what we value here https://resend.com/handbook.\n\nIN THIS ROLE, YOU WILL…\n\n - Build and maintain developer tools that make Resend easy to integrate with across languages, frameworks, and environments\n\n - Build and operate services that support our developer tools and integrations\n\n - Collaborate with product squads on clear API contracts and consistent behavior across SDKs, CLI, MCP, and documentation\n\n - Build the interfaces developers and agents use to work with Resend, such as MCP, skills, and the CLI\n\n - Take care of compatibility, testing, releases, and upgrades so developers can depend on what we ship\n\n - Build shared tooling that helps other squads ship changes across our developer tools confidently\n\n - Work directly with developers through support, GitHub issues, and pull requests\n\nYOU WILL BE A GREAT FIT IF YOU...\n\n - Have strong backend engineering experience, including building and maintaining APIs or services in production.\n\n - Are experienced in TypeScript and Node.js\n\n - Understand authentication, authorization, retries, idempotency, rate limits, and partial failures\n\n - Have built software that other developers depend on and understand the responsibility of maintaining it\n\n - Care about interface design, clear errors, useful documentation, and backward compatibility\n\n - Think about agents as users of a product, with their own needs for discovery and security\n\n - Can take an ambiguous problem, propose a focused solution, and follow through after release\n\n - Communicate clearly, welcome feedback, and take ownership while working closely with others\n\nYOU WILL BE AN EXCEPTIONAL FIT IF YOU ALSO...\n\n - Have maintained an open source project or worked closely with external contributors\n\n - Have built SDKs, command-line tools, MCP servers, or integrations between platforms\n\n - Have experience with React or frontend build tooling\n\n - Have built and operated systems with queues, monitoring, and error recovery\n\n - Have worked across multiple programming languages and understand what makes a library feel natural in each\n\n - Have experience with email development or a strong interest in learning the space\n\nABOUT RESEND\n\nWe are building the modern email sending platform for developers. We care deeply about quality, craft, and the developer experience.\n\nOur fully remote team of 50 spans 15 countries and counting. We're backed by a16z, Y Combinator, and others. Meet the humans → https://resend.com/humans",
+    "requirements": [
+      {
+        "line": "Have strong backend engineering experience, including building and maintaining APIs or services in production.",
+        "must": true,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "projects/mouraqib.md#6",
+          "projects/mouraqib.md#2"
+        ]
+      },
+      {
+        "line": "Are experienced in TypeScript and Node.js",
+        "must": true,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "skills/frontend.md#0",
+          "projects/shopa.md#10"
+        ]
+      },
+      {
+        "line": "Understand authentication, authorization, retries, idempotency, rate limits, and partial failures",
+        "must": true,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "projects/mouraqib.md#6",
+          "projects/haier-hr.md#2",
+          "projects/shopa.md#4",
+          "projects/shopa.md#6"
+        ]
+      },
+      {
+        "line": "Have built software that other developers depend on and understand the responsibility of maintaining it",
+        "must": true,
+        "category": "soft",
+        "verdict": "close",
+        "evidence": [
+          "projects/mouraqib.md#6",
+          "projects/lakrimosa.md#9"
+        ]
+      },
+      {
+        "line": "Care about interface design, clear errors, useful documentation, and backward compatibility",
+        "must": true,
+        "category": "soft",
+        "verdict": "close",
+        "evidence": [
+          "projects/lakrimosa.md#4",
+          "projects/lakrimosa.md#9"
+        ]
+      },
+      {
+        "line": "Think about agents as users of a product, with their own needs for discovery and security",
+        "must": true,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "projects/lakrimosa.md#9",
+          "projects/haier-hr.md#2"
+        ]
+      },
+      {
+        "line": "Can take an ambiguous problem, propose a focused solution, and follow through after release",
+        "must": true,
+        "category": "soft",
+        "verdict": "shown",
+        "evidence": [
+          "projects/lakrimosa.md#20",
+          "profile.md#6"
+        ]
+      },
+      {
+        "line": "Communicate clearly, welcome feedback, and take ownership while working closely with others",
+        "must": true,
+        "category": "soft",
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#6",
+          "profile.md#8"
+        ]
+      },
+      {
+        "line": "Have maintained an open source project or worked closely with external contributors",
+        "must": false,
+        "category": "domain",
+        "verdict": "close",
+        "evidence": [
+          "profile.md#5",
+          "projects/lakrimosa.md#19"
+        ]
+      },
+      {
+        "line": "Have built SDKs, command-line tools, MCP servers, or integrations between platforms",
+        "must": false,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "projects/haier-hr.md#2",
+          "skills/integrations.md#0"
+        ]
+      },
+      {
+        "line": "Have experience with React or frontend build tooling",
+        "must": false,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "skills/frontend.md#0"
+        ]
+      },
+      {
+        "line": "Have built and operated systems with queues, monitoring, and error recovery",
+        "must": false,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "projects/shopa.md#4",
+          "projects/shopa.md#6",
+          "projects/mouraqib.md#7"
+        ]
+      },
+      {
+        "line": "Have worked across multiple programming languages and understand what makes a library feel natural in each",
+        "must": false,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "projects/haier-hr.md#9",
+          "projects/lakrimosa.md#21"
+        ]
+      },
+      {
+        "line": "Have experience with email development or a strong interest in learning the space",
+        "must": false,
+        "category": "domain",
+        "verdict": "not_on_record",
+        "evidence": []
+      }
+    ],
+    "expected_grade": "strong",
+    "score": 0.875
+  },
+  {
+    "title": "Senior Software Engineer, AI Developer Experience",
+    "company": "Sanity",
+    "url": "https://jobs.ashbyhq.com/sanity/371433d5-dc01-43c3-bb82-67ce2902488e",
+    "fetched": "2026-11-07",
+    "text": "At Sanity, we're building the future of AI-powered Content Operations. Our AI Content Operating System gives teams the freedom to model, create, and automate content the way their business works, accelerating digital development and supercharging content operations efficiency. Companies like Linear, Figma, Riot Games, Anthropic, Spotify, Arc’teryx and Morningbrew are using Sanity to power and automate their content operations.\n\nIn this role, you'll help build the full vertical for AI-native development at Sanity – from advancing our Model Context Protocol (MCP) server to shipping agentic systems that can scaffold Sanity apps, Studios, and full-stack frontends. You'll work closely with a designer, product manager, and fellow engineers to move fast, experiment constantly, and turn emerging AI capabilities into real products. If you're the kind of person who stays up late tinkering with new model releases and thinks in terms of what's possible rather than what's been done before, this is your role.\n\nHere's some of what we've shipped recently:\n\n - Sanity MCP Server https://mcp.sanity.io – our remote MCP server, now generally available https://www.sanity.io/blog/sanity-remote-mcp-server-is-generally-available and listed as one of eight official MCP servers in Vercel's v0.\n\n - Sanity Agent Toolkit https://github.com/sanity-io/agent-toolkit – agent rules exposed via MCP, plus a Claude Code plugin with skills and slash commands.\n\n - Auto-configured MCP in the CLI  https://www.sanity.io/docs/changelog/beb93f6c-7913-4ea7-8bbb-847ba7b51b19– the Sanity CLI automatically detects code editors and configures the MCP server for you.\n\nWHAT YOU WILL DO\n\n - Advance our MCP server – add new capabilities, tools, and integrations that let AI agents interact deeply with Sanity's content platform.\n\n - Build agentic developer tools – ship systems that can generate Sanity apps and studios, as well as frontend code with minimal human guidance.\n\n - Design and run evals – build evaluation suites using Braintrust to catch regressions, measure improvements, and make data-driven decisions about prompt and model changes.\n\n - Build a Sanity MCP app https://blog.modelcontextprotocol.io/posts/2025-11-21-mcp-apps/ – create rich React interfaces on top of the MCP protocol for platforms like ChatGPT (using the new ChatGPT Apps SDK https://developers.openai.com/apps-sdk/build/chatgpt-ui) and Claude.\n\n - Move across the stack daily – one day you're designing a new MCP tool, the next you're polishing a React component or deploying a new microservice.\n\n - Apply prompt engineering craft – diagnose why models fail, steer them effectively, and build intuition for what makes prompts work at scale.\n\n - Ship production AI features – write clean, well-tested TypeScript and turn experiments into reliable capabilities that thousands of developers use.\n\n - Collaborate with the team – work closely with design, product, and engineering to iterate quickly and share what you learn.\n\nABOUT YOU:\n\n - Based in Remote US or  San Francisco / Bay Area – if you are in San Francisco/ Bay Area, you should be able to work at least 2 days a week from the office.\n\n - Strong TypeScript, React, and Node.js skills – you're comfortable moving between frontend and backend, and a pure specialist profile isn't what we're after.\n\n - Shipped AI-powered code to production – whether at work or through side projects, you've built real things with OpenAI, Anthropic, or Vercel AI SDKs.\n\n - Actively using MCP in your workflow – you've enhanced your own development with MCP servers. Bonus if you've built one yourself.\n\n - Fluent in the current AI landscape – you can articulate the differences between Claude Opus 4.5, Gemini 3, and GPT-5.2, and you have opinions on tools like Cursor, Claude Code, Lovable, and v0.\n\n - Hungry and curious – you're obsessed with the craft, experimenting constantly, and energized by how fast this space moves.\n\n - Strong prompt intuition – you can \"decode\" why a model is hallucinating or ignoring instructions without relying solely on automated evals.\n\n - Collaborative and clear communicator – you work well with designers and product managers, and you can explain complex AI concepts simply.\n\nNot sure you meet every requirement? If you're building in this space and can't stop thinking about what's next, we want to hear from you.\n\nWHO WE ARE:\n\nSanity https://www.sanity.io is a modern, flexible content operating system that replaces rigid legacy content management systems. One of our big differentiators is treating content as data so that it can be stored in a single source of truth, but seamlessly adapted and personalized for any channel without extra effort. Forward-thinking companies choose Sanity because they can create tailored content authoring experiences, customized workflows, and content models that reflect their business.\n\nSanity recently raised an $85m Series C led by GP Bullhound and is also backed by leading investors like ICONIQ Growth, Threshold Ventures, Heavybit and Shopify, as well as founders of companies like Vercel, WPEngine, Twitter, Mux, Netlify and Heroku. This funding round has put Sanity in a strong position for accelerated growth in the coming years.\n\nYou can only build a great company with a great culture. Sanity is a 300+ person company with highly committed and ambitious people. We are pioneers, we exist for our customers, we are hel ved, and we love type two fun! Read more about our values here! https://www.sanity.io/blog/our-sanity-values\n\nSanity pledges to be an organization that reflects the globally diverse audience that our product serves. We believe that in addition to hiring the best talent, a diversity of perspectives, ideas, and cultures leads to the creation of better products and services. We are committed to equal employment opportunity regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability, or gender identity.",
+    "requirements": [
+      {
+        "line": "Strong TypeScript, React, and Node.js skills",
+        "must": true,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "skills/frontend.md#0",
+          "projects/shopa.md#10",
+          "projects/lakrimosa.md#21"
+        ]
+      },
+      {
+        "line": "Shipped AI-powered code to production",
+        "must": true,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "projects/haier-hr.md#7",
+          "skills/llm-apps.md#1"
+        ]
+      },
+      {
+        "line": "you've built real things with OpenAI, Anthropic, or Vercel AI SDKs",
+        "must": true,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "projects/haier-hr.md#9",
+          "projects/haier-hr.md#3"
+        ]
+      },
+      {
+        "line": "Actively using MCP in your workflow",
+        "must": true,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "profile.md#9",
+          "projects/haier-hr.md#2"
+        ]
+      },
+      {
+        "line": "Fluent in the current AI landscape",
+        "must": true,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "profile.md#9",
+          "projects/haier-hr.md#4"
+        ]
+      },
+      {
+        "line": "Strong prompt intuition",
+        "must": true,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "projects/lakrimosa.md#4",
+          "projects/lakrimosa.md#9"
+        ]
+      },
+      {
+        "line": "Collaborative and clear communicator",
+        "must": true,
+        "category": "soft",
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#6"
+        ]
+      },
+      {
+        "line": "Hungry and curious",
+        "must": true,
+        "category": "soft",
+        "verdict": "close",
+        "evidence": [
+          "projects/lakrimosa.md#17"
+        ]
+      }
+    ],
+    "expected_grade": "good",
+    "score": 0.6875
+  },
+  {
+    "title": "Senior Software Engineer, Product Engineering - EU",
+    "company": "Ashby",
+    "url": "https://jobs.ashbyhq.com/Ashby/3b9b0141-86e7-46b2-b6b4-ed039b84cdc4",
+    "fetched": "2026-11-07",
+    "text": "Hi 👋🏾 I’m Abhik https://www.linkedin.com/in/abhikpramanik, Ashby's Co-Founder and VP of Engineering. We’re looking for a versatile, persistent product engineer who’s not afraid to set up reusable building blocks across the stack and advocate for the time and space to do so. At Ashby, all our engineers ship features end-to-end at a high pace. Example is the best leadership. We’ll give you the room to do your best work, and you'll be our guide! If that speaks to you, read on.\n\nWhat Ashby gives you in return is the best of both early and growth-stage environments. The agency and no-nonsense of a seed startup: you write product specs, make product and design decisions, and build in an almost-no-meeting culture. While also the product-market fit and scale of a growth-stage startup: 100,000+ weekly active users who depend on your software and eagerly await your next feature.\n\nWe have notable customers like Notion, Linear, Shopify, and Snowflake. Our growth and retention metrics are best-in-class among our peers: we have tens of millions in ARR, growing >100% year over year, very low churn, and many years of runway. We’ll share more details once we meet.\n\nYou’ve probably seen this role posted before, and it’s because we’re always expanding the team (we’re on track to double Engineering this year). We’re bubbling with ideas for how to support Talent Acquisition with software, and we recently launched Talent Management products https://www.ashbyhq.com/add-ons/people-workflows to expand our total addressable market and become a company worth $60B+.\n\nWe read every application and aim to respond to yours within 3-4 days (often sooner).\n\n \n\nABOUT THE ROLE AND HOW WE WORK\n\nOur engineering culture strives to recreate the environments where we did our best work as ICs – where we had the ownership and agency to impact our users with creative and innovative software.\n\nI started my career building software for artists in the Visual Effects industry. It was a formative experience for me as a software engineer because success relied on my ability to be a product manager and designer. I talked to artists to understand their needs. I came up with ideas. I did industry research, designed interfaces, and prototyped ideas. I watched artists use what I built and decided what to tackle in the next iteration. No daily stand-ups, no t-shirt sizing, no planning meetings.\n\nI studied computer science to solve problems, not tickets, and this felt exactly like that. I not only felt creative and fulfilled but the agency and ownership we were given as engineers powered an incredible amount of innovation.\n\nInnovation came differently (or not at all) at technology startups beyond the seed stage, often through an engineer’s force of will and ability to push back against culture (rather than any encouragement from it). Engineering was narrowed to implementation and delivery, partly due to the influence of other departments and partly due to the influx of \"Agile\" processes like sprint planning. In those companies, I felt like a JIRA jockey.\n\nAt Ashby, we’re building an environment that is optimistic about what engineers can own and achieve. An environment that embraces innovative engineers, and, frankly, often stays out of their way. As a Product Engineer, you’ll take ownership over a large portion of one of our products and own projects end-to-end (wearing hats traditionally worn by product and design). You’ll research competitors, write product specs, make wireframes, and more. To ground it with examples, product engineers at Ashby have:\n\n - Designed and built automated interview scheduling. This feature automates scheduling by calculating possible times from a pool of interviewers and other constraints, and then presenting these times to the candidate for selection via our responsive web app. This solves the “Calendar Tetris” problem I talk about in \"What We're Building.\"\n\n - Built a generalized declarative filter architecture that allows users to create complex filters for any record with a consistent UI and compile it to SQL in our backend. Many user-facing features use it.\n\n - Specced, designed, and implemented a feature that allows users to complete signing offers entirely within Ashby. This project involved talking to customers to understand their requirements, deciding what technologies to use, building a prototype, and working with other team members to integrate the final implementation into additional features.\n\n \n\nWHAT WE’RE BUILDING\n\nAs engineers, we are used to tooling that makes us better at what we do. When we started Ashby, we saw the opposite with Talent Acquisition (TA) software. Recruiting teams were leveling up how they did their work, but instead of software meeting this new standard, it held them back.\n\nScheduling a final round is an excellent example. Recruiting teams wanted to schedule candidates faster, track interviewer preparation and quality, and do it with half the headcount. A recruiter needed to manually collect availability from the candidate, identify qualified interviewers, perform “Calendar Tetris” to find who is available to interview the candidate, schedule on the earliest date possible, and make any last-minute adjustments as availability changed. They must do this while considering the interview load on each individual and whether interviewers need to be trained and shadowing others. 🥵 TA software didn’t help.\n\nAs hiring managers, we know TA is a critical function, and as engineers, we know software can do better. So, we built and continue to build Ashby to give TA teams the highest standard of tooling. Software that’s intelligent and powerful. Software that provides insights into where they’re failing and automates or simplifies many of the tasks they’re underwater with. We want other functions and departments to be jealous of what TA teams can do with Ashby, and today they often are!\n\nAs we’ve set the standard for excellence in TA software, HR teams have pulled us into solving their problems in areas like onboarding and performance management.\n\n \n\nWHY YOU SHOULD OR SHOULDN’T APPLY\n\nSoftware engineers come in many flavors, not all of which fit our model. Here are some things  to help you decide if this fits you and what you’re looking for:\n\n - You’re not afraid to tackle any part of a technology stack. You do what’s necessary to successfully deliver a feature, whether writing frontend or choosing new infrastructure. We’ll provide a supportive environment to do it successfully (e.g., design system, SRE team).\n\n - You’ve tackled projects with a lot of product and technical ambiguity, and you thrive at the intersection of the two. We’re not building a simple CRUD app, and many of the challenges we tackle require you to use your knowledge of our customers to build powerful abstractions and flexibility in the system to solve a class of problems.\n\n - You know how to strike the right balance between speed and quality. Ashby wasn’t built quickly. We took four years to launch publicly because convincing customers to switch required a high-quality product. However, time isn’t infinite, especially for a startup, so we still move with urgency—we’ve built the equivalent of three or more VC-backed startups with a very small team.\n\n - You are ambitious and always looking to improve your skills. For most engineers, this role will give you more freedom and responsibilities than you’ve experienced in the past. To thrive (and level up), you’ll need to be open to feedback (and we give lots of it).\n\n - You’re an excellent collaborator and communicator. Ownership and freedom don’t mean you work in a vacuum. You’ll need to vet your decisions with the appropriate stakeholders, keep them up to date when necessary, and work with other engineers to get your projects across the finish line. Clear and concise communication helps a lot here!\n\n - You seek to create leverage in your work. The nature of software is that you can often automate or abstract what would be tedious, time-consuming work. Your impatience usually leads to new abstractions, tools to allow Support to debug before Engineering, new lint rules to prevent common bugs, etc.\n\nPut another way, you shouldn’t apply if:\n\n - To you, a tech lead, staff, or principal engineer is someone who spends most of their time project managing or doing architecture reviews. Our most tenured engineers spend most of their time building, and we often trust them with our most challenging problems. While they lead product and technical areas and help other engineers plan their most challenging work, it’s not a requirement, nor do engineers need their sign-off.\n\n - You need company-driven process and structure to get your projects across the finish line. Sprint planning and well-defined project management processes are things you need or look to others to lead. You’d rather focus on the technical details and challenges.\n\n - You only want to do exciting work. We’re building a team of kind, collaborative folks. Customer issues and investigations are distributed across the team, including our high-level ICs.\n\n - You can get lost in the details. Once you start implementation, it can be hard to take a step back and think about the project as a whole. You like everything to be planned upfront.\n\n - You haven’t led or taken ownership of projects before. You’re used to working with tech leads and taking on tasks distributed by them.\n\n - You want to mentor earlier-career engineers. We rely on engineers owning their projects, so we need engineers with that experience. This requires the team to be reasonably tenured. More than 90% of the team would be considered Senior or above in the industry today, so mentorship opportunities are very limited.\n\n \n\nENGINEERING CULTURE\n\nOur engineering culture is motivated by Benji’s (my Co-founder and CEO) and my belief that a small, talented team, given the right environment, can build high-quality software fast (and work regular hours!). We do it through:\n\n - Minimal process with ownership over decisions normally made by product and design\n\n - Natural collaboration and deliberate communication\n\n - Investing in tools and abstractions that give us leverage\n\n - Putting effort into building a diverse team\n\n \n\nMINIMAL PROCESS & LOTS OF OWNERSHIP\n\nThe best engineers we’ve worked with delivered reliably magical outcomes. They took customer problems and relentlessly drove them to solutions that were not only successful but often brilliant and creative. While they did this with minimal oversight, stakeholders were never in the dark as to what was going on, and no setback was a surprise.\n\nTraditional product-development processes aren’t meant for the best engineers. Their purpose is to create consistent outcomes regardless of the engineer’s skill. But, consistency comes at the expense of an engineer’s time and freedom—both ingredients necessary to generate those magical outcomes. As a result, process stifles the best engineers and doesn’t give others the opportunity to practice the behaviors that made the best engineers the “best.”\n\nAt Ashby, we want to build an environment that encourages every engineer to be their best. So, at Ashby, every Engineer runs their project. Product Managers (and Designers) build strategy, do customer research, and hand off problem briefs to Engineers. Engineers take on the rest: they research the problem, write product specs, build wireframes, and implement their solution end-to-end. We rely on engineers, not process, to push information outward to the relevant folks (e.g., Product Managers) and pull folks in to help (e.g., Designers, Infra). It’s a new level of ownership for many engineers, but we’d rather an engineer fail a bit and coach up their skills than use process as a crutch. Not everyone succeeds in our culture, but those who do thrive.\n\n \n\nCOLLABORATION IS NATURAL & COMMUNICATION IS DELIBERATE\n\nOur engineering team consists of lifelong learners who are talented but also humble and kind (meet them here https://www.ashbyhq.com/team!). These attributes create an environment where collaboration happens naturally. We combine this with research, prototyping, and written proposals to see around corners and get feedback from the team across time zones. Focus time is something that we hold sacred, and, with thoughtful and deliberate communication, engineers are in <2h meetings per week (I wrote about it here https://www.ashbyhq.com/blog/company/thoughtful-communication).\n\nTo drive it home, here's a recent calendar of an engineer who has been with us for over 4 years. ~34 hours of focus time, 2.5h of interviews, and 3.5 hours of meetings:\n\n \n[https://app.ashbyhq.com/api/images/user-content/4ea5f68e-c33e-4ac9-831a-e732bee4a303/d4679311-9dba-4031-bf5e-19ce78597ab1/calendar.png]\n \n\nWe also meet in person at least twice a year, once as a department and once as a company. You also have a small budget to meet up with folks in your city/region.\n\n \n\nINCREASE LEVERAGE, NOT TEAM SIZE\n\nWe built Ashby with the quality, breadth, and depth that many customers would expect from much larger teams over larger time scales. We’ve done this through investment in:\n\n - Great developer tooling. Our CI/CD takes ~10m, and we deploy at least 15x a day. A debugger that works out of the box. Everyone on the team has contributed to our developer experience 💪🏾.\n\n - Building blocks to create powerful and customizable products fast. At the core of Ashby is a set of common components (analytics modeling and query language, policy engine, workflow engine, design system) that we constantly improve. Each improvement to a common component cascades throughout our app (short video below).\n\n - AI-powered tooling. We think of AI as a way to automate the mundane parts of building and maintaining high-quality software. We use a combination of third-party and internally built tools that, for instance, auto-triage customer issues, suggest fixes, prototype ideas, generate production-ready code, and conduct code reviews. Engineers have an unlimited token budget (but are not measured on it). We write in detail about our philosophy, current use of AI, and future plans for AI in Engineering here https://www.ashbyhq.com/blog/engineering/ai-ashby-engineering-and-the-future.\n\nHere’s an impromptu quote from Arjun in our company Slack of what it’s like to build a feature at Ashby:\n\n \n[https://app.ashbyhq.com/api/images/user-content/4ea5f68e-c33e-4ac9-831a-e732bee4a303/8d94727a-46d8-42a2-9627-ddcd7f822f95/arjun.png]\n \n\nAnd a demo of one of these building blocks:\n\nTECHNOLOGY STACK\n\nI’m sharing our tech stack with the caveat that we don’t require previous experience in it (but a love of typed languages is helpful 😀): TypeScript (frontend & backend), React, GraphQL API, Node.js, Postgres, Redis.\n\nWhen they joined Ashby, many of our engineers switched from other languages like Swift and Kotlin (Ben https://linkedin.com/in/benasher44/), platforms like iOS (Tom https://www.linkedin.com/in/tom-quist-0925a199/) and Windows (Adam https://www.linkedin.com/in/adam-lusch/). We care more about fundamentals (e.g., debugging, abstractions) and how fast you learn. For folks on the team who switched, it's nice seeing changes hot reload versus waiting for XCode to compile 😅.",
+    "requirements": [
+      {
+        "line": "You’re not afraid to tackle any part of a technology stack.",
+        "must": true,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "projects/mouraqib.md#2",
+          "projects/lakrimosa.md#2"
+        ]
+      },
+      {
+        "line": "You’ve tackled projects with a lot of product and technical ambiguity",
+        "must": true,
+        "category": "soft",
+        "verdict": "shown",
+        "evidence": [
+          "projects/lakrimosa.md#2",
+          "projects/shopa.md#2"
+        ]
+      },
+      {
+        "line": "You know how to strike the right balance between speed and quality.",
+        "must": true,
+        "category": "soft",
+        "verdict": "close",
+        "evidence": [
+          "profile.md#7",
+          "projects/lakrimosa.md#17"
+        ]
+      },
+      {
+        "line": "You’re an excellent collaborator and communicator.",
+        "must": true,
+        "category": "soft",
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#6"
+        ]
+      },
+      {
+        "line": "You seek to create leverage in your work.",
+        "must": true,
+        "category": "soft",
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#7",
+          "profile.md#9"
+        ]
+      },
+      {
+        "line": "More than 90% of the team would be considered Senior or above in the industry today",
+        "must": true,
+        "category": "level",
+        "verdict": "close",
+        "evidence": [
+          "profile.md#1"
+        ]
+      },
+      {
+        "line": "TypeScript (frontend & backend), React, GraphQL API, Node.js, Postgres, Redis",
+        "must": false,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "skills/frontend.md#0",
+          "skills/postgres.md#0",
+          "projects/shopa.md#10"
+        ]
+      }
+    ],
+    "expected_grade": "strong",
+    "score": 0.8333
+  },
+  {
+    "title": "Senior / Staff Fullstack Engineer (Europe)",
+    "company": "Linear",
+    "url": "https://jobs.ashbyhq.com/linear/d3bc1ced-3ce4-4086-a050-555055dbb1ff",
+    "fetched": "2026-11-07",
+    "text": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires.\n\nFounded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North America, Europe, and Australia, and we’re continuing to grow internationally. What unites us is relentless focus, fast execution, and a deep care for software craftsmanship.\n\nAs a small team, we’re all generalists and constantly picking up new challenges. When it comes to code, we’re looking to work with experienced people who can pick a problem and solve it.  We use TypeScript and build scalable systems so we can continuously make progress on a solid foundation. We don’t expect you to have a background in everything we use, but we do expect strong JavaScript fundamentals and a background working with React and TypeScript.\n\nLocation & work mode\n\nLinear is a remote-first company, with optional co-working offices in San Francisco, New York, and London. This role is open to candidates based in North America and Europe. You can work from most timezones within these regions. We value deep focus and async collaboration, with intentional moments to connect in person through team off-sites, optional co-working, and occasional travel.\n\nWhat you'll do\n\n - Build new user-facing features with everything from database models to GraphQL resolvers and UI components\n\n - Optimize our data synchronization stack by applying better serialization protocols\n\n - Add real-time collaborative editing to our content editor\n\n - Improve performance by profiling and tweaking virtualized list rendering\n\n - Add analytics, monitoring, and alerts to our service so that we can better respond to operational incidents\n\n - Open-source any non-trivial innovations that come out of our work on the product\n\n - Redefine best-in-class software development processes so that we can build a purpose-built product.\n\nWhat we're looking for\n\n - 5+ years of experience building customer-facing products at a high-quality software company\n\n - Strong React and TypeScript fundamentals, with experience across the full stack (Browser technologies, Node, GraphQL, PostgreSQL)\n\n - Track record of driving complex, end-to-end features (not just incremental improvements and refactors) with visible impact on the product\n\n - Product sensibility: you care about UX, speed, and polish, and you push back when something doesn't feel right\n\n - Comfortable working without heavy PM overhead; you can help to shape the problem, not just implement a solution\n\n - High ownership mentality: self-directed, full-lifecycle builder who takes a feature from idea to shipped\n\n - Thrives in a remote, async-first environment with a lean, high-output team\n\n - Experience at a startup or a company with a genuinely high engineering bar\n\nOur tech\n\nThis stack reflects the systems we build and operate. You’re not expected to have experience with everything listed, but you should be excited to work close to product, performance, and real-world scale.\n\n - Agentic workload system utilizing temporal, operating at production scale\n\n - Proprietary websocket data sync framework built for speed and offline support\n\n - React, MobX, styled-components on the frontend\n\n - Extensive, widely used, GraphQL API and SDK\n\n - Node, Postgres, Temporal, and Redis in the backend\n\n - Hosted on Google Cloud with k8s\n\n - GitHub, Slack, Notion",
+    "requirements": [
+      {
+        "line": "5+ years of experience building customer-facing products at a high-quality software company",
+        "must": true,
+        "category": "level",
+        "verdict": "close",
+        "evidence": [
+          "profile.md#1",
+          "profile.md#2"
+        ]
+      },
+      {
+        "line": "Strong React and TypeScript fundamentals, with experience across the full stack (Browser technologies, Node, GraphQL, PostgreSQL)",
+        "must": true,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "skills/frontend.md#0",
+          "projects/shopa.md#10",
+          "skills/postgres.md#0"
+        ]
+      },
+      {
+        "line": "Track record of driving complex, end-to-end features (not just incremental improvements and refactors) with visible impact on the product",
+        "must": true,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "projects/mouraqib.md#2",
+          "projects/mouraqib.md#13",
+          "projects/shopa.md#7"
+        ]
+      },
+      {
+        "line": "Product sensibility: you care about UX, speed, and polish, and you push back when something doesn't feel right",
+        "must": true,
+        "category": "soft",
+        "verdict": "close",
+        "evidence": [
+          "profile.md#6",
+          "projects/lakrimosa.md#13"
+        ]
+      },
+      {
+        "line": "Comfortable working without heavy PM overhead; you can help to shape the problem, not just implement a solution",
+        "must": true,
+        "category": "soft",
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#6"
+        ]
+      },
+      {
+        "line": "High ownership mentality: self-directed, full-lifecycle builder who takes a feature from idea to shipped",
+        "must": true,
+        "category": "soft",
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#6",
+          "projects/lakrimosa.md#2"
+        ]
+      },
+      {
+        "line": "Thrives in a remote, async-first environment with a lean, high-output team",
+        "must": true,
+        "category": "soft",
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#1"
+        ]
+      },
+      {
+        "line": "Experience at a startup or a company with a genuinely high engineering bar",
+        "must": true,
+        "category": "domain",
+        "verdict": "close",
+        "evidence": [
+          "profile.md#1",
+          "profile.md#7"
+        ]
+      }
+    ],
+    "expected_grade": "good",
+    "score": 0.75
+  },
+  {
+    "title": "Senior Full Stack Engineer",
+    "company": "Mux",
+    "url": "https://jobs.ashbyhq.com/mux/bd297d04-e5c5-4ee9-9a3f-db0951825e2d",
+    "fetched": "2026-11-07",
+    "text": "ABOUT MUX\n\nMux is video for developers and their agents. We handle the hard problems of video, like encoding, streaming, delivery, and monitoring, along with the hard problem of understanding it: turning raw footage into context, structure, and answers. Video is a huge part of people’s lives, and we want to help make it not just playable, but understandable.\n\nWe’re committed to building a healthy team that welcomes a diverse range of backgrounds and experiences. We want people who care about our mission, are ready to grow, believe in our values (from Be Human to Turn Customers Into Fans), and want to make the people around them better.\n\nYou’ll be joining a tight-knit team with experience at places like Google, YouTube, Twitch, Zencoder, Fastly, and more. Our founders previously started (and sold) Zencoder, an early leader in cloud video technology, and authored Video.js, the biggest HTML5 video player on the web. We organize Demuxed, the premiere conference for video engineers in the world.\n\nWe’re backed by top investors like Coatue, Accel, Andreessen Horowitz, and Y Combinator. You’ll get to work with amazing companies: hundreds of startups, plus Patreon, Substack, Synthesia, and HubSpot. Customers large and small love working with us and love our team.\n\nWe are building something big together. We’d love to hear from you!\n\nAbout the Role\n\nAs a Senior Full Stack Engineer at Mux, you will build and manage scalable and highly available applications and services that can reliably support our products' feature development and growing traffic. The Platform Experience team is focused on providing a consistent, effective platform experience for customers. You will work on ensuring our customer-facing platform is resilient and will also be writing new application code to support product features. We’re looking for engineers that love both systems and application-level challenges across various teams, who will take on strong ownership of critical product infrastructure, and enjoy being part of an inclusive and creative Engineering team.\n\nWhat You'll Do\n\n - Work with your team to collaborate and execute on product goals and technical roadmap.\n\n - Develop user-facing, product-focused features in our Elixir and Go backend services and our React frontend.\n\n - Building and scaling our billing and usage platform that supports all Mux products.\n\n - Working on identity and account management product features.\n\n - Working on distributed notifications such as application webhooks and alerting features.\n\nWho You Are\n\n - We are hiring senior level software engineers (6+ years of experience).\n\n - You’re a strong engineer comfortable working across multiple platforms and environments.\n\n - Solid engineering fundamentals (CS degree a plus).\n\n - Track record of working on hard problems including job scheduling, concurrency, and scaling.\n\n - Experience in JavaScript/TypeScript and React.\n\n - Experience building REST APIs that people enjoy using. Elixir experience is a big plus, but Go, Python, Ruby, Node, or other general-purpose programming languages are also great.\n\n - Experience deploying complex applications on cloud platforms using a container orchestration platform, such as Kubernetes.\n\n - Experience working with SQL databases. ClickHouse experience is a plus.\n\n - You enjoy fast-paced, highly collaborative environments and working across many different areas.\n\n - Video experience is a plus but not required.\n\nWe have a supportive culture that cares about both excellent work and work-life balance. We have office spaces in Downtown San Francisco, New York City, and London",
+    "requirements": [
+      {
+        "line": "We are hiring senior level software engineers (6+ years of experience).",
+        "must": true,
+        "category": "level",
+        "verdict": "close",
+        "evidence": [
+          "profile.md#1",
+          "profile.md#2"
+        ]
+      },
+      {
+        "line": "You’re a strong engineer comfortable working across multiple platforms and environments.",
+        "must": true,
+        "category": "soft",
+        "verdict": "close",
+        "evidence": [
+          "skills/devops.md#0",
+          "skills/frontend.md#0"
+        ]
+      },
+      {
+        "line": "CS degree a plus",
+        "must": false,
+        "category": "degree",
+        "verdict": "close",
+        "evidence": [
+          "profile.md#10"
+        ]
+      },
+      {
+        "line": "Track record of working on hard problems including job scheduling, concurrency, and scaling.",
+        "must": true,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "projects/shopa.md#7",
+          "projects/lakrimosa.md#20",
+          "projects/lakrimosa.md#15"
+        ]
+      },
+      {
+        "line": "Experience in JavaScript/TypeScript and React.",
+        "must": true,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "skills/frontend.md#0"
+        ]
+      },
+      {
+        "line": "Experience building REST APIs that people enjoy using.",
+        "must": true,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "projects/mouraqib.md#6",
+          "skills/integrations.md#0"
+        ]
+      },
+      {
+        "line": "Elixir experience is a big plus",
+        "must": false,
+        "category": "hard",
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Experience deploying complex applications on cloud platforms using a container orchestration platform, such as Kubernetes.",
+        "must": true,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "skills/devops.md#0",
+          "skills/devops.md#1"
+        ]
+      },
+      {
+        "line": "Experience working with SQL databases.",
+        "must": true,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "skills/postgres.md#0",
+          "projects/mouraqib.md#14"
+        ]
+      },
+      {
+        "line": "ClickHouse experience is a plus",
+        "must": false,
+        "category": "hard",
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "You enjoy fast-paced, highly collaborative environments and working across many different areas.",
+        "must": true,
+        "category": "soft",
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#1",
+          "profile.md#6"
+        ]
+      },
+      {
+        "line": "Video experience is a plus but not required.",
+        "must": false,
+        "category": "domain",
+        "verdict": "shown",
+        "evidence": [
+          "skills/video.md#0",
+          "projects/lakrimosa.md#0"
+        ]
+      }
+    ],
+    "expected_grade": "good",
+    "score": 0.75
+  },
+  {
+    "title": "Full-Stack Engineer - Productions",
+    "company": "ElevenLabs",
+    "url": "https://jobs.ashbyhq.com/ElevenLabs/10e6475e-67ef-4621-8718-7b087c354651",
+    "fetched": "2026-11-07",
+    "text": "ABOUT ELEVENLABS\n\nElevenLabs is an AI research and product company transforming how we interact with technology.\n\nWe launched in January 2023 with the first human-like AI voice model. Today, we serve millions of users and thousands of businesses - from fast-growing startups to large enterprises like Deutsche Telekom and Meta. Our investors are some of the world's most prominent, including Andreessen Horowitz, ICONIQ Growth and Sequoia. We've raised $781M in funding and our last valuation was $22B - multiples of 11, always.\n\nWe have expanded from voice into three main platforms:\n\n - ElevenAgents enables businesses to deliver seamless and intelligent customer experiences, with the integrations, testing, monitoring, and reliability necessary to deploy voice and chat agents at scale.\n\n - ElevenCreative empowers creators and marketers to generate and edit speech, music, image, and video across 70+ languages.\n\n - ElevenAPI gives developers access to our leading AI audio foundational models.\n\nEverything we do is the result of the creativity and commitment of our team - builders doing the best work of their lives. We are researchers, engineers, and operators. IOI medalists and ex-founders. If you want to work hard and create lasting positive impact, we want to hear from you.\n\nABOUT THE ROLE\n\nProductions is the “done for you” managed services wing of ElevenLabs, built for creators and media businesses. We bring together our AI audio tools and human experts in linguistics, mixing and post-production to deliver human-edited dubs, audiobooks and more in 15+ languages, directly on the ElevenLabs platform. Our customers include global media broadcasters, publishers, gaming companies and major film studios.\n\nWe’re hiring engineers to build the systems behind it: the platforms that let human expertise and AI work together at the quality our clients expect, and the labelling tools our research teams use to improve our models. You’ll own a scope in one of these areas:\n\n - Human data platform: the labelling and evaluation platform research uses to continuously improve our models. You’ll ship new task editors, improve reliability, catch misuse and build the metrics behind higher-quality data pipelines.\n\n - Core productions engine: the backend machine nobody sees but everybody relies on. You’ll build and maintain the services that run our production workflows, with room to lead projects.\n\n - Editor platform: the professional editing tools our production teams work in. You’ll build in Rust, combining UI systems with a deep understanding of the underlying system.\n\nWe’re building professional tools and core infrastructure, not consumer features. The work is mostly building, with little hand-holding. You’ll carve out your own scope and own the outcome.\n\nRequirements\n\n - Strong backend engineering experience, ideally in functional programming languages like Rust, with a full-stack focus on designing UI systems. You’ve shipped and run production systems end to end.\n\n - Experience making systems reliable and scalable, such as internal platforms, workflow or task engines, or data pipelines. You take pride in the infrastructure nobody sees but everybody relies on.\n\n - Comfortable switching between building a new tool or editor and hardening the platform underneath it, and keen to lead projects when the opportunity arises.\n\n - Opinionated and able to defend your ideas, but know when to just grind. You’re happy doing the unglamorous work, and you’re hungry.\n\nBonus:\n\n - Experience building editor or UI-heavy professional tools, with a systems-level understanding of what sits underneath.\n\n - Experience with data labelling or annotation platforms, or managing crowdsourced workforces.",
+    "requirements": [
+      {
+        "line": "Strong backend engineering experience, ideally in functional programming languages like Rust, with a full-stack focus on designing UI systems. You’ve shipped and run production systems end to end.",
+        "must": true,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "projects/mouraqib.md#2",
+          "projects/mouraqib.md#14",
+          "projects/shopa.md#10"
+        ]
+      },
+      {
+        "line": "Experience making systems reliable and scalable, such as internal platforms, workflow or task engines, or data pipelines.",
+        "must": true,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "projects/shopa.md#4",
+          "projects/shopa.md#7",
+          "projects/haier-hr.md#5"
+        ]
+      },
+      {
+        "line": "Comfortable switching between building a new tool or editor and hardening the platform underneath it, and keen to lead projects when the opportunity arises.",
+        "must": true,
+        "category": "soft",
+        "verdict": "shown",
+        "evidence": [
+          "projects/lakrimosa.md#10",
+          "projects/shopa.md#4"
+        ]
+      },
+      {
+        "line": "Opinionated and able to defend your ideas, but know when to just grind.",
+        "must": true,
+        "category": "soft",
+        "verdict": "close",
+        "evidence": [
+          "projects/lakrimosa.md#17",
+          "projects/lakrimosa.md#20"
+        ]
+      },
+      {
+        "line": "Experience building editor or UI-heavy professional tools, with a systems-level understanding of what sits underneath.",
+        "must": false,
+        "category": "domain",
+        "verdict": "shown",
+        "evidence": [
+          "projects/lakrimosa.md#10",
+          "skills/frontend.md#3"
+        ]
+      },
+      {
+        "line": "Experience with data labelling or annotation platforms, or managing crowdsourced workforces.",
+        "must": false,
+        "category": "domain",
+        "verdict": "not_on_record",
+        "evidence": []
+      }
+    ],
+    "expected_grade": "good",
+    "score": 0.75
+  },
+  {
+    "title": "Software Engineer - Auth",
+    "company": "Supabase",
+    "url": "https://jobs.ashbyhq.com/supabase/e569b7f7-fa8f-4139-86f6-4f52b456882d",
+    "fetched": "2026-11-07",
+    "text": "ABOUT SUPABASE\n\nSupabase is the Postgres development platform, built by developers for developers. We provide a complete backend solution including Database, Auth, Storage, Edge Functions, Realtime, and Vector Search. All services are deeply integrated and designed for growth.\n\nABOUT THE ROLE\n\nAuth https://supabase.com/auth, written in Go https://github.com/supabase/auth (server) and with client libraries for TypeScript https://github.com/supabase/supabase-js, SSR https://github.com/supabase/ssr and for other frameworks and technologies, is one of the most popular products in the Supabase stack. We are seeking someone to help us build new and maintain existing Auth features.\n\nWHAT YOU’LL BE RESPONSIBLE FOR\n\n - Designing and implementing secure, scalable authentication features in Go and TypeScript.\n\n - Working across the stack: from server-side protocols to client-side libraries for frameworks like Next.js.\n\n - Owning the performance, reliability, and scalability of the Auth server across Supabase's infrastructure.\n\n - Contributing to the evolution of our Auth architecture, including support for OAuth, OIDC, SAML, and other protocols.\n\n - Planning and executing safe database migrations across a large fleet of Postgres instances.\n\n - Building and improving observability: metrics, tracing, alerting, and dashboards to keep the system healthy at scale.\n\n - Writing and reviewing RFCs as part of our product development process.\n\n - Collaborating with engineers across Supabase to ensure a seamless experience for developers using our tools.\n\n - Supporting the community and responding to developer feedback on GitHub, Discord, and other channels.\n\nYOU MIGHT BE A GOOD FIT IF YOU\n\n - (Required) Have 4+ years of professional experience writing and shipping Go in production.\n\n - (Required) Have 2+ years of professional experience working on an authentication system (implementing protocol support, maintenance at scale).\n\n - (Required) Have strong relational database experience (Postgres or MySQL); Postgres experience is a bonus.\n\n - Have strong knowledge of TypeScript in addition to Go (languages used daily).\n\n - Have strong knowledge of web technology fundamentals (cookies, sessions, JWT, HTTP, browser APIs).\n\n - Have good knowledge of and deep interest in authentication security (passwords, protocols such as OAuth, OIDC or SAML, cryptography fundamentals such as hash functions, signatures and ciphers).\n\n - Have experience working with multiple web frameworks like Next.js (or other SSR alternative in the JavaScript space) and traditional web frameworks like Ruby on Rails, Django, Laravel or equivalent (in any language).\n\n - Have good technical writing skills (RFC process is an important part of making changes to the Auth product).\n\n - Have hands-on experience building and operating services at significant scale.\n\n - Have deep understanding of systems-level concerns: memory management, concurrency patterns, and compute resource optimization in Go.\n\n - Have experience with Kubernetes and AWS (or comparable cloud platform) in a production setting.\n\n - Have solid grasp of observability practices — metrics, distributed tracing, structured logging, and alerting (e.g., Prometheus, Grafana, OpenTelemetry).\n\n - Have experience managing database schema migrations safely at scale.",
+    "requirements": [
+      {
+        "line": "(Required) Have 4+ years of professional experience writing and shipping Go in production.",
+        "must": true,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "projects/shopa.md#10",
+          "projects/haier-hr.md#9"
+        ]
+      },
+      {
+        "line": "(Required) Have 2+ years of professional experience working on an authentication system (implementing protocol support, maintenance at scale).",
+        "must": true,
+        "category": "domain",
+        "verdict": "close",
+        "evidence": [
+          "projects/haier-hr.md#2",
+          "profile.md#3"
+        ]
+      },
+      {
+        "line": "(Required) Have strong relational database experience (Postgres or MySQL); Postgres experience is a bonus.",
+        "must": true,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "skills/postgres.md#0",
+          "skills/postgres.md#1"
+        ]
+      },
+      {
+        "line": "Have strong knowledge of TypeScript in addition to Go (languages used daily).",
+        "must": false,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "skills/frontend.md#0"
+        ]
+      },
+      {
+        "line": "Have strong knowledge of web technology fundamentals (cookies, sessions, JWT, HTTP, browser APIs).",
+        "must": false,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "skills/integrations.md#0",
+          "skills/frontend.md#0"
+        ]
+      },
+      {
+        "line": "Have good knowledge of and deep interest in authentication security",
+        "must": false,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "projects/haier-hr.md#2",
+          "projects/mouraqib.md#6"
+        ]
+      },
+      {
+        "line": "Have experience working with multiple web frameworks like Next.js (or other SSR alternative in the JavaScript space) and traditional web frameworks like Ruby on Rails, Django, Laravel or equivalent (in any language).",
+        "must": false,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "projects/haier-hr.md#9",
+          "skills/frontend.md#0"
+        ]
+      },
+      {
+        "line": "Have good technical writing skills (RFC process is an important part of making changes to the Auth product).",
+        "must": false,
+        "category": "soft",
+        "verdict": "close",
+        "evidence": [
+          "projects/lakrimosa.md#9",
+          "projects/lakrimosa.md#20"
+        ]
+      },
+      {
+        "line": "Have hands-on experience building and operating services at significant scale.",
+        "must": false,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "projects/shopa.md#7",
+          "projects/shopa.md#8"
+        ]
+      },
+      {
+        "line": "Have experience with Kubernetes and AWS (or comparable cloud platform) in a production setting.",
+        "must": false,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "skills/devops.md#1",
+          "profile.md#13"
+        ]
+      },
+      {
+        "line": "Have solid grasp of observability practices",
+        "must": false,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "skills/devops.md#0"
+        ]
+      },
+      {
+        "line": "Have experience managing database schema migrations safely at scale.",
+        "must": false,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "projects/mouraqib.md#14",
+          "profile.md#7",
+          "skills/postgres.md#1"
+        ]
+      }
+    ],
+    "expected_grade": "good",
+    "score": 0.6667
+  },
+  {
+    "title": "Staff Backend Engineer, Database Automation (Go)",
+    "company": "GitLab",
+    "url": "https://job-boards.greenhouse.io/gitlab/jobs/8770702002",
+    "fetched": "2026-11-07",
+    "text": "GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure software faster.\n\nThe same principles built into our products are reflected in how our team works: we embrace AI as a core productivity multiplier, with all team members expected to incorporate AI into their daily workflows to drive efficiency, innovation, and impact. GitLab is where careers accelerate, innovation flourishes, and every voice is valued. Our high-performance culture is driven by our values&nbsp;and continuous knowledge exchange, enabling our team members to reach their full potential while collaborating with industry leaders to solve complex problems. Co-create the future with us as we build technology that transforms how the world develops software.\n\nAn overview of this role\n\nAs a Senior or Staff Backend Engineer with the Database Excellence group, you'll build and evolve database automation and PostgreSQL as a service capabilities for GitLab. The level will be determined during the hiring process. You'll use Go to automate the full lifecycle of PostgreSQL across GitLab's infrastructure, making database operations safer, more consistent, and easier to scale for databases that sit behind high-throughput, always-on internet services. You'll work closely with partner teams to shape how GitLab provisions and manages PostgreSQL in a fully remote, highly collaborative environment.\n\nSome examples of our projects:\n\n - SQL Traffic Replay Tooling, which validates upgrades and changes against real production workloads.\n\n - PostgreSQL as a Service Platform, which provides standardized, automated provisioning and lifecycle management for internal product databases.\n\n - PostgreSQL Major Version Upgrade Automation, which supports safe, repeatable major upgrades at GitLab.com scale.\n\nWhat you’ll do\n\n - Design, build, and maintain Go-based automation that manages the full PostgreSQL lifecycle, including provisioning, configuration, upgrades, failover, scaling, and decommissioning, reducing reactive operational work that currently takes more than 80% of the team's time.\n\n - Build automation that works across infrastructure-as-code tooling and cloud infrastructure, and evaluate operator-based approaches as the platform evolves.\n\n - Use AI agents as a regular part of building and operating services, including implementation, review, and reducing repetitive work, while keeping the context agents need in the repository so the whole team can build on it.\n\n - Build for internet scale by designing automation and services for high-throughput, always-on production workloads, where GitLab.com traffic sets the bar for correctness, latency, and availability.\n\n - Integrate compute, storage, networking, identity and access management, and managed data services across cloud providers into one coherent PostgreSQL platform instead of creating bespoke setups for each database.\n\n - Build GitLab's PostgreSQL as a service platform to replace bespoke database setups with standardized, automated provisioning and lifecycle management, so supporting more databases doesn't require growing the operations team at the same rate.\n\n - Collaborate closely with product management, infrastructure, software delivery, and other engineering teams to design and ship high-performing solutions.\n\n - Research, design, and implement improvements to PostgreSQL performance, scalability, and data health, helping maintain more than 8 months of operational runway for all critical database saturation points.\n\n - Review database automation and Go changes from other engineers and contributors, with attention to safety, maintainability, and performance.\n\n - Document automation practices, PostgreSQL operational patterns, and guidance that helps engineers use and contribute to the platform.\n\n - Build safe, repeatable automation for PostgreSQL major version upgrades at GitLab.com scale, validating changes against real production traffic before rollout.\n\n - Operate what you build in production from end to end, using production feedback to guide each iteration.\n\n - Take part in on-call or operational support where your team’s ownership model requires it.\n\nWhat you’ll bring\n\n - Professional software engineering experience working with PostgreSQL in large, complex production environments, including experience building or operating a database-as-a-service product.\n\n - Proficiency with Go, including designing, implementing, testing, and reviewing backend services.\n\n - Experience developing Kubernetes operators, controllers, or similar automation for the lifecycle of stateful services, especially databases. Kubernetes experience is one way to demonstrate this skill, but isn't required; comparable experience building database or infrastructure automation is welcome.\n\n - Comfort with infrastructure as code and core database operations concepts such as high availability, replication, backups, and system-level performance trade-offs.\n\n - Familiarity with Ruby is a plus but isn't required. Much of GitLab's application codebase uses Ruby on Rails, and being able to read it helps when designing automation that application teams depend on. We’ll expect you to become comfortable with it on the job, not on day one.\n\n - Strong written communication skills and comfort working asynchronously in an all-remote, distributed team.\n\n - Self-directed work style with effective organizational skills, the ability to manage priorities as a \"manager of one,\" and alignment with GitLab's values of transparency, collaboration, inclusion, and open source contribution, as well as its operating principles.\n\n - Ownership of the technical direction for a major initiative such as the PostgreSQL as a service platform, turning an ambiguous problem into an architecture and a sequenced plan that several engineers can execute in parallel.\n\n - Influence beyond the team, setting the patterns other engineers follow, partnering with sibling database, infrastructure, and platform teams, and growing engineers through design reviews and mentorship.\n\nAbout the team\n\nThe Database Excellence group keeps GitLab’s databases running reliably through proactive health management, operational excellence, and strategic enablement. We maintain operational runway by identifying and addressing saturation points, operate infrastructure through automated and scalable processes, and provide tools and frameworks that help teams build features sustainably. Our primary focus is GitLab.com, and we're expanding our scope to provide database health frameworks and tooling that benefit self-managed customers as well.",
+    "requirements": [
+      {
+        "line": "As a Senior or Staff Backend Engineer",
+        "must": true,
+        "category": "level",
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Professional software engineering experience working with PostgreSQL in large, complex production environments, including experience building or operating a database-as-a-service product.",
+        "must": true,
+        "category": "domain",
+        "verdict": "close",
+        "evidence": [
+          "skills/postgres.md#0",
+          "skills/postgres.md#1",
+          "projects/mouraqib.md#14"
+        ]
+      },
+      {
+        "line": "Proficiency with Go, including designing, implementing, testing, and reviewing backend services.",
+        "must": true,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "projects/shopa.md#10",
+          "projects/haier-hr.md#9"
+        ]
+      },
+      {
+        "line": "Experience developing Kubernetes operators, controllers, or similar automation for the lifecycle of stateful services, especially databases.",
+        "must": true,
+        "category": "hard",
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Comfort with infrastructure as code and core database operations concepts such as high availability, replication, backups, and system-level performance trade-offs.",
+        "must": true,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "skills/postgres.md#0",
+          "skills/devops.md#0"
+        ]
+      },
+      {
+        "line": "Familiarity with Ruby is a plus but isn't required.",
+        "must": false,
+        "category": "hard",
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Strong written communication skills and comfort working asynchronously in an all-remote, distributed team.",
+        "must": true,
+        "category": "soft",
+        "verdict": "close",
+        "evidence": [
+          "profile.md#1",
+          "projects/lakrimosa.md#20"
+        ]
+      },
+      {
+        "line": "Self-directed work style with effective organizational skills",
+        "must": true,
+        "category": "soft",
+        "verdict": "shown",
+        "evidence": [
+          "projects/lakrimosa.md#0",
+          "profile.md#1"
+        ]
+      },
+      {
+        "line": "Ownership of the technical direction for a major initiative such as the PostgreSQL as a service platform, turning an ambiguous problem into an architecture and a sequenced plan that several engineers can execute in parallel.",
+        "must": true,
+        "category": "level",
+        "verdict": "close",
+        "evidence": [
+          "projects/lakrimosa.md#20",
+          "projects/mouraqib.md#2"
+        ]
+      },
+      {
+        "line": "Influence beyond the team, setting the patterns other engineers follow, partnering with sibling database, infrastructure, and platform teams, and growing engineers through design reviews and mentorship.",
+        "must": true,
+        "category": "soft",
+        "verdict": "close",
+        "evidence": [
+          "profile.md#8"
+        ]
+      }
+    ],
+    "expected_grade": "partial",
+    "score": 0.4444
+  },
+  {
+    "title": "FinOps Data Engineer",
+    "company": "Supabase",
+    "url": "https://jobs.ashbyhq.com/supabase/73ddf93b-fe0c-455d-ba27-cdde0d3fb94f",
+    "fetched": "2026-11-07",
+    "text": "About the Role\n\nWe're looking for a FinOps Data Engineer to help drive cost optimization and cloud financial governance across our AWS infrastructure and GCP footprint. You'll work cross-functionally with Engineering, Finance, and Product to find and ship savings, build the tooling necessary to maximize efficiency of every dollar spent in the cloud, and cultivate a culture of cost awareness across engineering teams. This role owns the data side of that mission: the models, pipelines, and analysis that make cost, usage, and margin numbers trustworthy across the company.\n\nThis is a hands-on engineering role, not an analyst seat. You'll do the schlep work other teams don't have time for, digging into a bucket's access pattern, writing the dbt model or Python pipeline that ships the fix, building the cost-vs-revenue mart that answers a margin question once instead of every time, and chasing a number until it reconciles. Strong communication matters as much as technical depth, you'll regularly explain a savings case or a data model's implications to an engineering team, a finance stakeholder, and a leadership audience in the same week.\n\nWhat You'll Be Responsible For\n\nIn this role, you'll:\n\n - Find and ship savings across AWS and GCP: Analyze billing, usage, and cost trends to identify opportunities, rightsizing, storage lifecycle policies, data transfer, and spot/auto-scaling. Take ideas from identification through to a realized dollar figure, not just a recommendation.\n\n - Build and maintain the FinOps data pipeline: Design and run the BigQuery/dbt models that turn raw billing and usage data (CUR, Storage Lens) into reconciled, trustworthy mart tables, the foundation everything else in FinOps is built on.\n\n - Build cost-vs-revenue and customer segmentation models: Model unit economics and margin by product line and customer segment, and extend coverage as new products and segments come online.\n\n - Apply data science to cost and usage data: Build forecasting models, detect anomalies statistically rather than by threshold alone, and quantify savings opportunities (e.g. storage lifecycle, request-cost patterns) with rigor a spreadsheet can't match.\n\n - Build and maintain cost attribution: Tagging policies, cost allocation, and chargeback/showback so engineering teams can see and own their own spend. This is foundational work other savings work depends on.\n\n - Automate cost governance: Build automated cost reporting, anomaly detection, and alerting. Write the scripts and infrastructure-as-code (Python, Terraform, Lambda) that enforce cost policy rather than relying on manual review.\n\n - Partner with engineering on architecture decisions: Bring cost into the room early, cost-efficiencies are cheaper to get right at design than to retrofit.\n\n - Work with Finance on forecasting and reporting: Support budget tracking and financial KPIs; build dashboards and self-serve analytics engineering and finance can both read.\n\nYou Might Be a Good Fit If You\n\n - Have strong AWS expertise and working GCP knowledge, including pricing models, billing structures, and cost optimization mechanics.\n\n - Have data engineering depth: dbt, BigQuery (or an equivalent modern warehouse), SQL at scale, and data modeling for analytics (dimensional modeling, incremental models, testing).\n\n - Have data science fundamentals: statistical forecasting, anomaly detection, and experimentation, and know when a rigorous model beats a rule of thumb.\n\n - Have automation and scripting skills: Python, Terraform/ pulumi, Lambda, or Bash.\n\n - Are comfortable with cost/billing tooling: AWS Cost Explorer, Cost & Usage Reports, GCP Billing Reports, and BI/dashboarding (we use Hex).\n\n - Have experience with, or are comfortable picking up, Linear and Notion as the system of record for tracking and documenting FinOps work.\n\n - Experience with a dedicated cloud cost management platform (e.g. CloudZero, Vantage, or similar) is a plus, not required.\n\n - Can analyze cost data and present it clearly to both technical and non-technical audiences.\n\n - Have prior experience spanning data analytics, data engineering, or data science in a FinOps, cloud cost management, or cloud governance context.\n\n - Are energized by doing the unglamorous, high-leverage work (the schlep) that unblocks other teams, and by working cross-functionally without positional authority.",
+    "requirements": [
+      {
+        "line": "Have strong AWS expertise and working GCP knowledge, including pricing models, billing structures, and cost optimization mechanics.",
+        "must": true,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "skills/devops.md#1",
+          "projects/lakrimosa.md#20"
+        ]
+      },
+      {
+        "line": "Have data engineering depth: dbt, BigQuery (or an equivalent modern warehouse), SQL at scale, and data modeling for analytics (dimensional modeling, incremental models, testing).",
+        "must": true,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "skills/postgres.md#0",
+          "skills/postgres.md#1"
+        ]
+      },
+      {
+        "line": "Have data science fundamentals: statistical forecasting, anomaly detection, and experimentation, and know when a rigorous model beats a rule of thumb.",
+        "must": true,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "profile.md#13",
+          "projects/lakrimosa.md#17"
+        ]
+      },
+      {
+        "line": "Have automation and scripting skills: Python, Terraform/ pulumi, Lambda, or Bash.",
+        "must": true,
+        "category": "hard",
+        "verdict": "shown",
+        "evidence": [
+          "projects/haier-hr.md#9",
+          "skills/devops.md#0"
+        ]
+      },
+      {
+        "line": "Are comfortable with cost/billing tooling: AWS Cost Explorer, Cost & Usage Reports, GCP Billing Reports, and BI/dashboarding (we use Hex).",
+        "must": true,
+        "category": "hard",
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Can analyze cost data and present it clearly to both technical and non-technical audiences.",
+        "must": true,
+        "category": "soft",
+        "verdict": "close",
+        "evidence": [
+          "projects/lakrimosa.md#20",
+          "profile.md#6"
+        ]
+      },
+      {
+        "line": "Have prior experience spanning data analytics, data engineering, or data science in a FinOps, cloud cost management, or cloud governance context.",
+        "must": true,
+        "category": "domain",
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Experience with a dedicated cloud cost management platform (e.g. CloudZero, Vantage, or similar) is a plus, not required.",
+        "must": false,
+        "category": "hard",
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Are energized by doing the unglamorous, high-leverage work (the schlep) that unblocks other teams, and by working cross-functionally without positional authority.",
+        "must": true,
+        "category": "soft",
+        "verdict": "close",
+        "evidence": [
+          "profile.md#7",
+          "profile.md#8"
+        ]
+      }
+    ],
+    "expected_grade": "partial",
+    "score": 0.4375
+  },
+  {
+    "title": "Software Engineer - Functions (Compute)",
+    "company": "Supabase",
+    "url": "https://jobs.ashbyhq.com/supabase/3ab0b926-c9b5-4197-aff2-88d5bf009e13",
+    "fetched": "2026-11-07",
+    "text": "ABOUT SUPABASE\n\nSupabase is the Postgres development platform, built by developers for developers. We provide a complete backend solution including Database, Auth, Storage, Edge Functions, Realtime, and Vector Search. All services are deeply integrated and designed for growth.\n\nCompute https://supabase.com/compute is our newly launched microVM architecture for running agentic workloads, operating alongside our existing Edge Functions https://supabase.com/docs/guides/functions service for server-side TypeScript functions distributed globally at the edge.\n\nWe want developers to be able to build truly global applications by distributing both compute and data globally. Infrastructure concerns like regions, cold starts, CPU and memory provisioning should fade into the background so developers can focus on iterating on business logic, and fast, flexible runtimes a growing range of agent-driven code.\n\nWe are looking for experienced and passionate engineers to help us go further in this vision.\n\nWHAT YOU’LL OWN\n\n - Help build & architect the Supabase Compute platform, built on Firecracker microVMs.\n\n - Implementing monitoring, alerting, and OpenTelemetry tracing across the runtime, then using that visibility to drive optimizations that improve latency and reliability of the service.\n\n - Working closely with the Firecracker, Deno, and other open-source teams, contributing to upstream and relaying our users' requirements.\n\n - Participating in an on-call rotation to keep Compute healthy in production.\n\n - Help manage and improve features like scheduled functions, background tasks, WebSockets streaming, ephemeral file storage, and custom routing.\n\n - Integrating Compute more tightly with the rest of the Supabase stack — Auth, Postgres, Storage, and Realtime.\n\n - Expanding the Compute runtime to support more use cases (AI inference, MCP servers, hosting simple websites, URL shorteners).\n\n - Improving the DX of developing and debugging Compute locally through the Supabase CLI, including DevTools integration, logging, and production parity.\n\nWHAT YOU’LL BRING\n\n - At least 5 years of backend or systems engineering experience, with strong fluency in Rust and TypeScript.\n\n - Experience with Firecracker, V8 Isolates, Deno, and related runtime isolation technologies .\n\n - Experience operating infrastructure at scale — Kubernetes, AWS (EC2/Lambda/MicroVM), Cloudflare Workers, Redis, or comparable systems.\n\n - A strong vision for how compute and data can be pushed to the edge.\n\n - Bonus: experience building developer-facing CLIs or front-end tooling that sits on top of an infrastructure product.",
+    "requirements": [
+      {
+        "line": "At least 5 years of backend or systems engineering experience, with strong fluency in Rust and TypeScript.",
+        "must": true,
+        "category": "level",
+        "verdict": "close",
+        "evidence": [
+          "profile.md#1",
+          "skills/frontend.md#0"
+        ]
+      },
+      {
+        "line": "Experience with Firecracker, V8 Isolates, Deno, and related runtime isolation technologies .",
+        "must": true,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "projects/mouraqib.md#14",
+          "skills/postgres.md#0"
+        ]
+      },
+      {
+        "line": "Experience operating infrastructure at scale — Kubernetes, AWS (EC2/Lambda/MicroVM), Cloudflare Workers, Redis, or comparable systems.",
+        "must": true,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "skills/devops.md#0",
+          "skills/devops.md#1"
+        ]
+      },
+      {
+        "line": "A strong vision for how compute and data can be pushed to the edge.",
+        "must": true,
+        "category": "soft",
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Bonus: experience building developer-facing CLIs or front-end tooling that sits on top of an infrastructure product.",
+        "must": false,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "projects/lakrimosa.md#4",
+          "projects/lakrimosa.md#10"
+        ]
+      }
+    ],
+    "expected_grade": "weak",
+    "score": 0.375
+  },
+  {
+    "title": "Site Reliability Engineer",
+    "company": "Supabase",
+    "url": "https://jobs.ashbyhq.com/supabase/ed6cedb1-b9bf-4609-ac5c-c75c33b31bf3",
+    "fetched": "2026-11-07",
+    "text": "ABOUT SUPABASE\n\nSupabase is the Postgres development platform, built by developers for developers. We provide a complete backend solution including Database, Auth, Storage, Edge Functions, Realtime, and Vector Search. All services are deeply integrated and designed for growth.\n\nABOUT THE ROLE\n\nSupabase manages millions of Postgres instances and is growing. We have strong teams across observability, release engineering, and incident management — and we're concentrating our reliability efforts into a dedicated SRE practice that ties the discipline together across the platform.\n\nYou'll be embedded within Service Operations, and your primary job is to make every engineering team more reliable — not by owning their infrastructure, but by establishing the practices, frameworks, and feedback loops that let them own reliability themselves. You'll work across the org: sometimes setting the standard, sometimes pair-programming a fix, sometimes helping a team define their error budget, sometimes telling them it's exhausted.\n\nThis role is ideal for someone who has a strong vision for how SRE should work and thrives in async, fast-paced environments where influence matters more than authority.\n\nWHAT YOU'LL OWN\n\n - Partner with service teams to define meaningful SLIs and SLOs grounded in customer experience, and build the error budget policies that turn them into engineering decisions\n\n - Own and evolve the Operational Readiness Review (ORR) process — conducting reviews for new services and major changes across observability, alerting, runbooks, capacity, and graceful degradation\n\n - Strengthen the incident-to-improvement pipeline: connecting postmortem findings to operational readiness gaps, identifying repeat failure patterns, and driving systemic fixes\n\n - Act as the reliability expert teams pull in for architecture reviews, failure mode analysis, dependency mapping, and resilience design\n\n - Identify and quantify operational toil across the org, and build or advocate for automation that eliminates it\n\n - Help teams design sustainable on-call practices: alert quality, escalation paths, runbook coverage, and noise reduction\n\n - Track and report on org-wide operational maturity, surfacing systemic gaps and driving remediation\n\nYOU MIGHT BE A GOOD FIT IF YOU\n\n - Have 7+ years of experience in SRE, production engineering, or reliability-focused roles, including experience shaping SRE practices and driving adoption across engineering teams\n\n - Have a software engineering mindset — you write code and build tools, not just configure them\n\n - Have hands-on experience defining and operationalizing SLOs/SLIs at scale, including error budget policies that actually influenced engineering decisions\n\n - Have deep experience with incident response, postmortem facilitation, and turning incident learnings into systemic improvements\n\n - Have worked with large-scale multi-tenant systems (bonus: managed database platforms or Postgres)\n\n - Are proficient with cloud infrastructure (AWS preferred) and infrastructure-as-code (Pulumi preferred, Terraform/CDK also acceptable)\n\n - Communicate clearly and persuasively — this role requires influencing without authority across a distributed org\n\n - Have experience in async or globally distributed teams\n\n - Are energized by making other teams more effective rather than being the one who fixes everything\n\nNICE TO HAVE\n\n - Experience with Kubernetes-based platform operations\n\n - Familiarity with OpenTelemetry, VictoriaMetrics, Grafana, or similar observability tooling\n\n - Experience building developer-facing reliability tooling (SLO dashboards, ORR frameworks, toil tracking, DORA metrics)",
+    "requirements": [
+      {
+        "line": "Have 7+ years of experience in SRE, production engineering, or reliability-focused roles, including experience shaping SRE practices and driving adoption across engineering teams",
+        "must": true,
+        "category": "level",
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Have a software engineering mindset — you write code and build tools, not just configure them",
+        "must": true,
+        "category": "soft",
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#7",
+          "projects/lakrimosa.md#9"
+        ]
+      },
+      {
+        "line": "Have hands-on experience defining and operationalizing SLOs/SLIs at scale, including error budget policies that actually influenced engineering decisions",
+        "must": true,
+        "category": "hard",
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Have deep experience with incident response, postmortem facilitation, and turning incident learnings into systemic improvements",
+        "must": true,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "projects/lakrimosa.md#20"
+        ]
+      },
+      {
+        "line": "Have worked with large-scale multi-tenant systems (bonus: managed database platforms or Postgres)",
+        "must": true,
+        "category": "domain",
+        "verdict": "shown",
+        "evidence": [
+          "projects/mouraqib.md#8",
+          "projects/mouraqib.md#13"
+        ]
+      },
+      {
+        "line": "Are proficient with cloud infrastructure (AWS preferred) and infrastructure-as-code (Pulumi preferred, Terraform/CDK also acceptable)",
+        "must": true,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "skills/devops.md#1",
+          "skills/devops.md#0"
+        ]
+      },
+      {
+        "line": "Communicate clearly and persuasively — this role requires influencing without authority across a distributed org",
+        "must": true,
+        "category": "soft",
+        "verdict": "close",
+        "evidence": [
+          "profile.md#6",
+          "profile.md#8"
+        ]
+      },
+      {
+        "line": "Have experience in async or globally distributed teams",
+        "must": true,
+        "category": "soft",
+        "verdict": "shown",
+        "evidence": [
+          "profile.md#1"
+        ]
+      },
+      {
+        "line": "Are energized by making other teams more effective rather than being the one who fixes everything",
+        "must": true,
+        "category": "soft",
+        "verdict": "close",
+        "evidence": [
+          "profile.md#8"
+        ]
+      },
+      {
+        "line": "Experience with Kubernetes-based platform operations",
+        "must": false,
+        "category": "hard",
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Familiarity with OpenTelemetry, VictoriaMetrics, Grafana, or similar observability tooling",
+        "must": false,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "skills/devops.md#0"
+        ]
+      },
+      {
+        "line": "Experience building developer-facing reliability tooling (SLO dashboards, ORR frameworks, toil tracking, DORA metrics)",
+        "must": false,
+        "category": "hard",
+        "verdict": "not_on_record",
+        "evidence": []
+      }
+    ],
+    "expected_grade": "partial",
+    "score": 0.5556
+  },
+  {
+    "title": "iOS Engineer - Creative App",
+    "company": "ElevenLabs",
+    "url": "https://jobs.ashbyhq.com/ElevenLabs/815547bf-0ade-482d-84b0-4163ab1161e5",
+    "fetched": "2026-11-07",
+    "text": "ABOUT ELEVENLABS\n\nElevenLabs is an AI research and product company transforming how we interact with technology.\n\nWe launched in January 2023 with the first human-like AI voice model. Today, we serve millions of users and thousands of businesses - from fast-growing startups to large enterprises like Deutsche Telekom and Meta. Our investors are some of the world's most prominent, including Andreessen Horowitz, ICONIQ Growth and Sequoia. We've raised $781M in funding and our last valuation was $22B - multiples of 11, always.\n\nWe have expanded from voice into three main platforms:\n\n - ElevenAgents enables businesses to deliver seamless and intelligent customer experiences, with the integrations, testing, monitoring, and reliability necessary to deploy voice and chat agents at scale.\n\n - ElevenCreative empowers creators and marketers to generate and edit speech, music, image, and video across 70+ languages.\n\n - ElevenAPI gives developers access to our leading AI audio foundational models.\n\nEverything we do is the result of the creativity and commitment of our team - builders doing the best work of their lives. We are researchers, engineers, and operators. IOI medalists and ex-founders. If you want to work hard and create lasting positive impact, we want to hear from you.\n\nABOUT THE ROLE\n\nWe’re looking for an iOS Engineer to join our growing mobile team and build the Creative App (iOS https://apps.apple.com/us/app/elevenlabs-ai-voice-generator/id6743162587), bringing our audio AI to millions of users. You’ll ship features that integrate tightly with our AI-driven audio models, and work out where focused bets or incremental improvements will move the product most.\n\nYou’re impact-driven and autonomous, and good at drawing clear conclusions from experimental results. You’ll work closely with design, product and research, and help shape the app’s architecture and technical direction.\n\nRequirements\n\n - Strong native iOS development (Swift, SwiftUI) with a track record of shipping features that improved engagement\n\n - Have designed and run A/B tests, using data to decide what to build next\n\n - Comfortable with ambiguity and fast-changing priorities, and able to add structure where it’s needed\n\n - Experience owning performance, quality and responsiveness in a production app\n\nBonus\n\n - Experience with audio playback or streaming on iOS\n\n - Experience building mobile infrastructure for build, test and release pipelines",
+    "requirements": [
+      {
+        "line": "Strong native iOS development (Swift, SwiftUI) with a track record of shipping features that improved engagement",
+        "must": true,
+        "category": "hard",
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Have designed and run A/B tests, using data to decide what to build next",
+        "must": true,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "projects/lakrimosa.md#17"
+        ]
+      },
+      {
+        "line": "Comfortable with ambiguity and fast-changing priorities, and able to add structure where it’s needed",
+        "must": true,
+        "category": "soft",
+        "verdict": "close",
+        "evidence": [
+          "projects/lakrimosa.md#20",
+          "profile.md#6"
+        ]
+      },
+      {
+        "line": "Experience owning performance, quality and responsiveness in a production app",
+        "must": true,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "projects/lakrimosa.md#13",
+          "projects/mouraqib.md#7"
+        ]
+      },
+      {
+        "line": "Experience with audio playback or streaming on iOS",
+        "must": false,
+        "category": "hard",
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Experience building mobile infrastructure for build, test and release pipelines",
+        "must": false,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "skills/testing.md#0"
+        ]
+      }
+    ],
+    "expected_grade": "weak",
+    "score": 0.375
+  },
+  {
+    "title": "AI Research Engineer",
+    "company": "PostHog",
+    "url": "https://jobs.ashbyhq.com/PostHog/8dc3f33a-b930-4c54-b4c4-3e6bd2ff28d3",
+    "fetched": "2026-11-07",
+    "text": "ABOUT POSTHOG\n\nPostHog is your product’s context layer. It ingests and stores your analytics, errors, replays, and business data so you and your agents can query and act on it.\n\nWe launched out of Y Combinator's W20 cohort https://posthog.com/handbook/story. We've since shipped more than a dozen products, including:\n\n - A suite of analytics and observability tools, including product analytics https://posthog.com/product-analytics, replay vision https://posthog.com/replay-vision, AI observability https://posthog.com/ai-observability, and error tracking https://posthog.com/error-tracking\n\n - PostHog MCP https://posthog.com/mcp for users and their agents to query and act on their product and business data\n\n - Data warehouse https://posthog.com/context-warehouse/managed-warehouse so users can query product and customer data together using custom SQL insights.\n\nWe are:\n\n 1. Product-led. More than 500K organizations have installed PostHog, mostly driven by word-of-mouth. We have intensely strong product-market fit.\n\n 2. Default alive https://paulgraham.com/aord.html. Revenue is growing incredibly quickly, and we're very efficient. We raise money to push ambition and grow faster, not to keep the lights on.\n\n 3. Well-funded. We've raised more than $180m from some of the world's top investors. We're set up for a long, ambitious journey.\n\nWe're focused on building an awesome product for end users, hiring exceptional teammates, shipping fast, and being as weird as possible https://posthog.com/deskhog.\n\n \n\nWHO WE'RE LOOKING FOR\n\nPostHog is working on a self-driving product and is training its own Deep ML models. To do this, we have a new AI Research team.\n\nWe track more products across more dimensions than any other company on Earth. Because of this, we have petabytes of data across events, errors, session replays, revenue data, and more. It’s an exceptionally large amount of data relative to our company size, and we want to use it for our users' benefit. Just imagine how, with the vast amount of data we capture, we can automatically surface insights and suggest fixes.\n\nAs an AI Research Engineer, you will play a substantial part in making this happen. This team is brand new, so you will have real autonomy, be close to customers, and greatly influence what we actually ship.\n\nOn the finance side, we have around $150M on our balance sheet, we’re \"default alive,\" and we have a real business that has been scaling rapidly and running exceptionally efficiently with good margins for six years. We invest in what we believe moves the needle.\n\nWHAT YOU'LL BE DOING\n\nYou'll be part of a team that researches what's next and what's better, and actually brings it into production.\n\nAreas we’re exploring\n\n - Session replay analysis: We already detect issues in replays, but doing so is expensive and doesn’t scale. With better models (and a huge amount of DOM mutation data), we think we can make this faster, cheaper, and best-in-class.\n\n - User behavior prediction: Identifying drop-offs, suggesting improvements, and potentially improving conversion rates automatically without heavy manual analysis or agent overhead.\n\n - Synthetic user testing: Simulating users to catch confusing flows or breakages before release. If this works, it could remove one of the biggest bottlenecks in modern engineering: testing (rather than writing code).\n\nJOB REQUIREMENTS\n\n - A PhD is a plus, but a strong background in math is a must, or you have previous experience training models (strong math skills are still required).\n\n - Strong PyTorch experience.\n\n - Strong ability to code in Rust, CUDA, or C (with a preference for Rust).\n\n - Solid understanding of Transformers (not the movies).\n\n - A product mindset. you’ll be building things!\n\n - This is a unique role within PostHog and, as such, is a hybrid-remote position based out of our London office.\n\nWHAT WE’RE NOT LOOKING FOR\n\n - Pure theoretical expertise: this is not a Jupyter notebook job.\n\n - Someone who just wants to do research and publish. Yes, you can publish, but shipping takes priority.\n\nWe are committed to ensuring a fair and accessible interview process. If you need any accommodations or adjustments, please let us know\n\n \n\n#LI-DNI",
+    "requirements": [
+      {
+        "line": "A PhD is a plus",
+        "must": false,
+        "category": "degree",
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "a strong background in math is a must, or you have previous experience training models",
+        "must": true,
+        "category": "hard",
+        "verdict": "close",
+        "evidence": [
+          "profile.md#13",
+          "profile.md#11"
+        ]
+      },
+      {
+        "line": "Strong PyTorch experience.",
+        "must": true,
+        "category": "hard",
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Strong ability to code in Rust, CUDA, or C (with a preference for Rust).",
+        "must": true,
+        "category": "hard",
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "Solid understanding of Transformers (not the movies).",
+        "must": true,
+        "category": "hard",
+        "verdict": "not_on_record",
+        "evidence": []
+      },
+      {
+        "line": "A product mindset.",
+        "must": true,
+        "category": "soft",
+        "verdict": "shown",
+        "evidence": [
+          "projects/mouraqib.md#2",
+          "profile.md#6"
+        ]
+      }
+    ],
+    "expected_grade": "weak",
+    "score": 0.3
+  }
+]
