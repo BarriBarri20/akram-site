@@ -124,6 +124,7 @@ export function App({ initialVersion }: { initialVersion: VersionId }) {
             <p className="ask-kicker">
               <Icon name="messages" size={14} />
               Ask my AI
+              <span className="ask-live" aria-hidden="true" />
             </p>
             <form className="ask-form" action="/agent" method="get" role="search" aria-label="Ask about my work">
               <label className="sr-only" htmlFor="ask-q">Ask a question about my work</label>
@@ -277,10 +278,6 @@ export function App({ initialVersion }: { initialVersion: VersionId }) {
         </p>
       </footer>
 
-      {/* Wide-screen easter egg: a note in the gutter, only where there is one. */}
-      <div className="wide-egg" aria-hidden="true">
-        <p>Nice monitor. Still one page.</p>
-      </div>
     </>
   );
 }

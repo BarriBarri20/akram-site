@@ -367,6 +367,26 @@ a:hover {
   font-size: 13px;
   font-weight: 500;
 }
+.ask-kicker svg {
+  color: #7dd3fc;
+}
+.ask-live {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7dd3fc, #c4b5fd);
+  box-shadow: 0 0 0 0 rgb(125 211 252 / 0.45);
+  animation: ask-live 2.6s ease-out infinite;
+}
+@keyframes ask-live {
+  0% {
+    box-shadow: 0 0 0 0 rgb(125 211 252 / 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 6px rgb(125 211 252 / 0);
+  }
+}
 .ask-form {
   display: flex;
   align-items: center;
@@ -856,32 +876,6 @@ a:hover {
   margin-top: 10px;
   color: var(--muted);
   font-size: 13px;
-}
-
-/* ---------- Wide-screen easter egg: a note in the empty gutter ---------- */
-.wide-egg {
-  display: none;
-}
-
-@media (min-width: 1600px) {
-  .wide-egg {
-    display: block;
-    position: fixed;
-    right: 24px;
-    bottom: 40px;
-    z-index: 1;
-    pointer-events: none;
-    writing-mode: vertical-rl;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #666666;
-  }
-  .wide-egg p {
-    margin: 0;
-    padding-right: 10px;
-    border-right: 1px solid var(--rule);
-  }
 }
 
 /* ---------- Version switch: one short, quiet moment ---------- */
