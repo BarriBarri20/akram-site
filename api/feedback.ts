@@ -5,10 +5,11 @@
 //    ("asked"), whether a shown answer helped ("yes" / "no"), and which offered answer a visitor
 //    picked after "or did you mean" or "not on record" ("chose"). Emails and phone numbers are
 //    masked before storing.
-//  {"event": "answer" | "resume" | "contact" | "visit" | "page" | "stay" | "fit" | "agent_entry" | "ask_focus" | "ask_type" | "ask_submit_empty" | "answer_view" | "answer_expand" | "followup", "detail": "kubernetes" | null, "seconds"?: number, "first"?: boolean}
+//  {"event": "answer" | "resume" | "contact" | "visit" | "page" | "stay" | "fit" | "agent_entry" | "ask_focus" | "ask_type" | "ask_submit_empty" | "answer_view" | "answer_expand" | "followup" | "booking_src" | "booking_spot" | "contact_src", "detail": "kubernetes" | null, "seconds"?: number, "first"?: boolean}
 //    Daily counters (answers opened/viewed/expanded, résumé downloads by file, mailto clicks,
-//    visits by ?ref=, page landings, active visible seconds per page, fit checks, /agent entries,
-//    ask focus/type/empty submits, and follow-ups).
+//    visits & bookings/contacts attributed by normalized source or placement spot, page landings,
+//    active visible seconds per page, fit checks, /agent entries, ask focus/type/empty submits,
+//    and follow-ups).
 // Stores only {q, verdict, answer, day} or a count: no IP, no user agent, no exact time.
 // Kept in an Upstash Redis list through its REST API. Feedback never surfaces an error to the
 // visitor: without the store's env vars, or when the store fails, it answers 204 and keeps nothing.
@@ -36,6 +37,9 @@ const EVENTS = [
   "answer_view",
   "answer_expand",
   "followup",
+  "booking_src",
+  "booking_spot",
+  "contact_src",
 ];
 const DETAIL = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
 

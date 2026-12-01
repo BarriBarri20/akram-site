@@ -5,7 +5,7 @@ const src = new URL("../src/agent/", import.meta.url).href;
 const { CALL_INTENT, replyFor, replyTo } = await import(`${src}turns.ts`);
 const { analyze } = await import(`${src}fit.ts`);
 const { encodeThread, decodeThread, rebuild } = await import(`${src}session.ts`);
-const { pageSlug } = await import(`${src}feedback.ts`);
+const { pageSlug, resolveSource } = await import(`${src}feedback.ts`);
 
 let n = 0;
 const check = (ok, what) => (assert.ok(ok, what), n++);
@@ -64,5 +64,18 @@ check(replyTo("downsides?").chatId === "gaps", "downsides? routes to gaps");
 check(replyTo("how do I get in touch").chatId === "contact", "how do I get in touch routes to contact");
 check(pageSlug("/") === "home", "pageSlug('/') === 'home'");
 check(pageSlug("/agent") === "agent", "pageSlug('/agent') === 'agent'");
+
+// 10. Privacy-safe source attribution from ?ref=, ?utm_source=, or bare external referrer domain.
+check(resolveSource("?ref=cv-ai", "", "akrambgh.com") === "cv-ai", "resolveSource prefers ?ref=");
+check(resolveSource("?utm_source=LinkedIn&utm_medium=post", "", "akrambgh.com") === "linkedin-post", "resolveSource combines utm_source and utm_medium");
+check(resolveSource("?utm_source=newsletter", "", "akrambgh.com") === "newsletter", "resolveSource reads utm_source");
+check(resolveSource("", "https://www.linkedin.com/feed/update/123", "akrambgh.com") === "linkedin", "resolveSource folds linkedin referrer");
+check(resolveSource("", "https://t.co/xyz", "akrambgh.com") === "x", "resolveSource folds t.co referrer");
+check(resolveSource("", "https://www.google.fr/search?q=akram", "akrambgh.com") === "google", "resolveSource folds google referrer");
+check(resolveSource("", "https://mail.google.com/mail/u/0/", "akrambgh.com") === "gmail", "resolveSource keeps gmail distinct from google");
+check(resolveSource("", "https://github.com/BarriBarri20/lakrimosa", "akrambgh.com") === "github", "resolveSource folds github referrer");
+check(resolveSource("", "https://jobs.lever.co/acme/role", "akrambgh.com") === "jobs.lever.co", "resolveSource keeps bare external host");
+check(resolveSource("", "https://akrambgh.com/backend", "akrambgh.com") === "direct", "resolveSource ignores self referrer");
+check(resolveSource("", "", "akrambgh.com") === "direct", "resolveSource defaults to direct");
 
 console.log(`regressions: ${n} checks pass`);

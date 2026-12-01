@@ -207,7 +207,7 @@ export function App({ initialVersion }: { initialVersion: VersionId }) {
             ))}
           </ol>
 
-          <Actions v={v} />
+          <Actions v={v} spot="hero" />
 
           {/* One identity leads; the role-specific versions stay one quiet click away. */}
           <p className="other-roles">
@@ -313,7 +313,7 @@ export function App({ initialVersion }: { initialVersion: VersionId }) {
         <p>
           {profile.motto} Email is the fastest way to reach me; I answer in English, French or Arabic.
         </p>
-        <Actions v={v} />
+        <Actions v={v} spot="footer" />
         <p className="all-pdfs">
           <span>This page for another role:</span>
           {VERSION_IDS.map((id) => (
@@ -517,7 +517,7 @@ function PickProof({
   );
 }
 
-function Actions({ v }: { v: VersionId }) {
+function Actions({ v, spot }: { v: VersionId; spot: "hero" | "footer" }) {
   const meta = versions[v];
   const [copied, setCopied] = useState(false);
   const subject = encodeURIComponent(`About ${meta.article} ${meta.role} role`);
@@ -543,7 +543,7 @@ function Actions({ v }: { v: VersionId }) {
         Email me
       </a>
       {profile.booking && (
-        <a className="button" href={profile.booking} target="_blank" rel="noopener noreferrer">
+        <a className="button" href={profile.booking} data-booking-spot={spot} target="_blank" rel="noopener noreferrer">
           <Icon name="calendar" size={16} />
           Book a call
         </a>

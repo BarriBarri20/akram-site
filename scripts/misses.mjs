@@ -170,6 +170,43 @@ console.log(`  ${"Answer expand rate".padEnd(24)} ${fmtPair(answerExpands, answe
 console.log(`  ${"Follow-ups (chip)".padEnd(24)} ${fmtCount(followupChip)}`);
 console.log(`  ${"Follow-ups (typed)".padEnd(24)} ${fmtCount(followupTyped)}`);
 
+const listPrefix = (prefix, emptyLabel) => {
+  const rows = [];
+  for (const [k, t] of totals) {
+    if (k.startsWith(prefix)) rows.push([k.slice(prefix.length) || emptyLabel, t]);
+  }
+  return rows.sort((a, b) => b[1].all - a[1].all || a[0].localeCompare(b[0]));
+};
+
+const visitSources = listPrefix("visit:", "(untagged)");
+const bareVisits = totals.get("visit");
+if (bareVisits) visitSources.push(["(untagged)", bareVisits]);
+visitSources.sort((a, b) => b[1].all - a[1].all || a[0].localeCompare(b[0]));
+
+console.log("\nTraffic sources (all time / last 7 days)");
+if (!visitSources.length) console.log("  none");
+for (const [srcName, t] of visitSources) console.log(`  ${srcName.padEnd(24)} ${fmtCount(t)}`);
+
+const bookingTotal = totalOf("contact:booking");
+const bookingBySrc = listPrefix("booking_src:", "(unknown)");
+const bookingBySpot = listPrefix("booking_spot:", "(unknown)");
+const contactBySrc = listPrefix("contact_src:", "(unknown)");
+
+console.log("\nBooking & call origins (all time / last 7 days)");
+console.log(`  ${"Total booking clicks".padEnd(24)} ${fmtCount(bookingTotal)}`);
+if (bookingBySrc.length) {
+  console.log("  By traffic source:");
+  for (const [s, t] of bookingBySrc) console.log(`    ${s.padEnd(22)} ${fmtCount(t)}`);
+}
+if (bookingBySpot.length) {
+  console.log("  By placement:");
+  for (const [s, t] of bookingBySpot) console.log(`    ${s.padEnd(22)} ${fmtCount(t)}`);
+}
+if (contactBySrc.length) {
+  console.log("  Email clicks by source:");
+  for (const [s, t] of contactBySrc) console.log(`    ${s.padEnd(22)} ${fmtCount(t)}`);
+}
+
 // What visitors typed: combine asked, miss, weak
 const typedGroups = new Map();
 for (const e of entries) {

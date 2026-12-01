@@ -633,7 +633,7 @@ export function ContactForm({
           </button>
         </div>
         {profile.booking && (
-          <a className="ws-linkbtn" href={profile.booking} target="_blank" rel="noreferrer">
+          <a className="ws-linkbtn" href={profile.booking} data-booking-spot="agent-form" target="_blank" rel="noreferrer">
             Or pick a time on my calendar
           </a>
         )}

@@ -20,9 +20,119 @@ export type TrackEvent =
   | "ask_submit_empty"
   | "answer_view"
   | "answer_expand"
-  | "followup";
+  | "followup"
+  | "booking_src"
+  | "booking_spot"
+  | "contact_src";
 
 const OWNER_KEY = "owner";
+const VISIT_SRC_KEY = "visit_src";
+const SOURCE_TAG = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
+const TRACKING_PARAMS = ["ref", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
+
+function cleanTag(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  const tag = raw
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9_.-]+/g, "-")
+    .replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, "")
+    .slice(0, 40);
+  return SOURCE_TAG.test(tag) ? tag : null;
+}
+
+function referrerSource(referrer: string, currentHost: string): string | null {
+  if (!referrer) return null;
+  let host: string;
+  try {
+    host = new URL(referrer).hostname.toLowerCase().replace(/^www\./, "");
+  } catch {
+    return null;
+  }
+  if (!host) return null;
+  const self = currentHost.toLowerCase().replace(/^www\./, "");
+  if (host === self || host === "akrambgh.com" || host.endsWith(".akrambgh.com")) return null;
+  if (host === "lnkd.in" || host === "linkedin.com" || host.endsWith(".linkedin.com")) return "linkedin";
+  if (host === "t.co" || host === "x.com" || host === "twitter.com" || host.endsWith(".twitter.com")) return "x";
+  if (host === "mail.google.com") return "gmail";
+  if (/^(?:[a-z0-9-]+\.)*google\.[a-z.]+$/.test(host)) return "google";
+  if (host === "github.com" || host.endsWith(".github.com")) return "github";
+  if (host === "bing.com" || host.endsWith(".bing.com")) return "bing";
+  if (host === "duckduckgo.com" || host.endsWith(".duckduckgo.com")) return "duckduckgo";
+  if (host === "reddit.com" || host.endsWith(".reddit.com")) return "reddit";
+  if (host === "news.ycombinator.com") return "hn";
+  return cleanTag(host);
+}
+
+/** Resolves a privacy-safe traffic source tag from URL params or bare external referrer hostname. */
+export function resolveSource(search: string, referrer: string, currentHost = ""): string {
+  const params = new URLSearchParams(search);
+  const ref = cleanTag(params.get("ref"));
+  if (ref) return ref;
+
+  const utmSource = cleanTag(params.get("utm_source"));
+  if (utmSource) {
+    const utmMedium = cleanTag(params.get("utm_medium"));
+    if (utmMedium && utmMedium !== utmSource) {
+      return cleanTag(`${utmSource}-${utmMedium}`) ?? utmSource;
+    }
+    return utmSource;
+  }
+
+  return referrerSource(referrer, currentHost) ?? "direct";
+}
+
+/** Returns this tab's stored traffic source tag (`direct` when none). */
+export function visitSource(): string {
+  try {
+    if (typeof sessionStorage !== "undefined") {
+      const saved = cleanTag(sessionStorage.getItem(VISIT_SRC_KEY));
+      if (saved) return saved;
+    }
+  } catch {
+    /* sessionStorage unavailable */
+  }
+  return "direct";
+}
+
+/** Records one visit per tab with normalized source attribution and strips tracking params from the URL bar. */
+export function initVisitSource(): string {
+  if (typeof window === "undefined") return "direct";
+  const params = new URLSearchParams(window.location.search);
+  const hasExplicit = Boolean(params.get("ref") || params.get("utm_source"));
+  let src = "direct";
+  try {
+    const existing = typeof sessionStorage !== "undefined" ? cleanTag(sessionStorage.getItem(VISIT_SRC_KEY)) : null;
+    src = hasExplicit || !existing ? resolveSource(window.location.search, document.referrer, window.location.hostname) : existing;
+    if (typeof sessionStorage !== "undefined") {
+      sessionStorage.setItem(VISIT_SRC_KEY, src);
+      if (!sessionStorage.getItem("visit")) {
+        sessionStorage.setItem("visit", "1");
+        track("visit", src);
+      }
+    }
+  } catch {
+    /* no storage: no visit count */
+  }
+
+  let changed = false;
+  for (const k of TRACKING_PARAMS) {
+    if (params.has(k)) {
+      params.delete(k);
+      changed = true;
+    }
+  }
+  if (changed) {
+    try {
+      const qs = params.toString();
+      const next = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
+      window.history.replaceState(null, "", next);
+    } catch {
+      /* ignore history restrictions */
+    }
+  }
+  return src;
+}
 
 /** True when the visitor has flagged this browser as the site owner (`?owner=1`). */
 export function isOwner(): boolean {

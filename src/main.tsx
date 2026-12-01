@@ -4,7 +4,7 @@ import "@fontsource-variable/inter";
 import "./styles.css";
 import { App } from "./App.tsx";
 import { inject } from "@vercel/analytics";
-import { startPageInsights, track } from "./agent/feedback.ts";
+import { initVisitSource, pageSlug, startPageInsights, track, visitSource } from "./agent/feedback.ts";
 import { versionFromPath } from "./versions.ts";
 
 const root = document.getElementById("root")!;
@@ -17,27 +17,38 @@ function mount(page: ReactNode) {
   else createRoot(root).render(<StrictMode>{page}</StrictMode>);
 }
 
-// Anonymous counters (see api/feedback.ts): one visit per tab, tagged with the ?ref= of the link
-// that was sent (?ref=acme), page landings + active time, and the clicks that matter on any page.
+// Anonymous counters (see api/feedback.ts): one visit per tab, tagged by ?ref=, UTM source, or bare referrer domain,
+// page landings + active time, and the clicks that matter on any page (including booking source & placement).
 startPageInsights();
 inject();
-try {
-  if (!sessionStorage.getItem("visit")) {
-    sessionStorage.setItem("visit", "1");
-    const ref = new URLSearchParams(location.search).get("ref");
-    track("visit", ref && /^[a-z0-9][a-z0-9_.-]{0,39}$/i.test(ref) ? ref : undefined);
-  }
-} catch {
-  /* no storage: no visit count */
-}
+initVisitSource();
 document.addEventListener("click", (e) => {
   const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
   const href = a?.getAttribute("href") ?? "";
   const entry = a instanceof HTMLAnchorElement ? a.dataset.agentEntry : undefined;
   if (entry) track("agent_entry", entry);
-  else if (href.startsWith("mailto:")) track("contact");
-  else if (href.startsWith("https://cal.com/")) track("contact", "booking");
-  else if (a?.hasAttribute("download") && /\.pdf$/i.test(href)) track("resume", href.split("/").pop()!.replace(/\.pdf$/i, "").replace(/[^a-z0-9_.-]/gi, "-").slice(0, 40));
+  else if (href.startsWith("mailto:")) {
+    track("contact");
+    track("contact_src", visitSource());
+  } else if (href.startsWith("https://cal.com/")) {
+    const src = visitSource();
+    const spot =
+      (a instanceof HTMLAnchorElement ? a.dataset.bookingSpot : undefined) ||
+      (pageSlug(location.pathname) === "agent" ? "agent-answer" : pageSlug(location.pathname));
+    track("contact", "booking");
+    track("booking_src", src);
+    track("booking_spot", spot);
+    if (a instanceof HTMLAnchorElement) {
+      try {
+        const u = new URL(a.href);
+        if (!u.searchParams.has("utm_source")) u.searchParams.set("utm_source", src);
+        if (!u.searchParams.has("utm_medium")) u.searchParams.set("utm_medium", spot);
+        a.href = u.toString();
+      } catch {
+        /* leave href as is */
+      }
+    }
+  } else if (a?.hasAttribute("download") && /\.pdf$/i.test(href)) track("resume", href.split("/").pop()!.replace(/\.pdf$/i, "").replace(/[^a-z0-9_.-]/gi, "-").slice(0, 40));
 });
 document.addEventListener("submit", (e) => {
   const entry = e.target instanceof HTMLFormElement ? e.target.dataset.agentEntry : undefined;
