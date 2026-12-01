@@ -5,9 +5,9 @@
 //    ("asked"), whether a shown answer helped ("yes" / "no"), and which offered answer a visitor
 //    picked after "or did you mean" or "not on record" ("chose"). Emails and phone numbers are
 //    masked before storing.
-//  {"event": "answer" | "resume" | "contact" | "visit" | "page" | "stay" | "fit", "detail": "kubernetes" | null, "seconds"?: number, "first"?: boolean}
+//  {"event": "answer" | "resume" | "contact" | "visit" | "page" | "stay" | "fit" | "agent_entry", "detail": "kubernetes" | null, "seconds"?: number, "first"?: boolean}
 //    Daily counters (answers opened, résumé downloads by file, mailto clicks, visits by ?ref=,
-//    page landings, active visible seconds per page, and fit checks).
+//    page landings, active visible seconds per page, fit checks, and entries into /agent).
 // Stores only {q, verdict, answer, day} or a count: no IP, no user agent, no exact time.
 // Kept in an Upstash Redis list through its REST API. Feedback never surfaces an error to the
 // visitor: without the store's env vars, or when the store fails, it answers 204 and keeps nothing.
@@ -20,7 +20,7 @@ const MAX_ENTRIES = 5000;
 const MAX_STAY_SECONDS = 1800;
 const PER_MINUTE = 30;
 const VERDICTS = ["miss", "weak", "nosuggest", "yes", "no", "chose", "asked"];
-const EVENTS = ["answer", "resume", "contact", "visit", "page", "stay", "fit"];
+const EVENTS = ["answer", "resume", "contact", "visit", "page", "stay", "fit", "agent_entry"];
 const DETAIL = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
 
 /** Visitors sometimes type their own details into a question; the log never keeps them. */

@@ -6,7 +6,7 @@ import type { Turn } from "./turns.ts";
 /** "chose": after "or did you mean" or "not on record", the offered answer the visitor picked. */
 export type Verdict = "miss" | "yes" | "no" | "weak" | "nosuggest" | "chose" | "asked";
 /** Anonymous counters: a click, visit, page landing, active time, or fit check, never who. Keep in step with EVENTS in api/feedback.ts. */
-export type TrackEvent = "answer" | "resume" | "contact" | "visit" | "page" | "stay" | "fit";
+export type TrackEvent = "answer" | "resume" | "contact" | "visit" | "page" | "stay" | "fit" | "agent_entry";
 
 /** The id of the shown answer: its prepared chat, else the record line it quoted, else none. */
 export const answerId = (turn: Pick<Turn, "chatId" | "step">): string | null =>

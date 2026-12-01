@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties, type MouseEvent } from "react"
 import { flushSync } from "react-dom";
 import { Icon } from "./icons.tsx";
 import { ChessSection } from "./Chess.tsx";
+import { RoughMark } from "./RoughMark.tsx";
 import { switchPage } from "./agent/feedback.ts";
 import { VERSION_IDS, pageTitle, versionFromPath, versions, type VersionId } from "./versions.ts";
 import {
@@ -86,9 +87,8 @@ export function App({ initialVersion }: { initialVersion: VersionId }) {
             <li><a href="#contact">Contact</a></li>
           </ul>
           {/* The chat is one tap away on every screen size, next to the résumé. */}
-          <a className="nav-ask" href="/agent">
-            <Icon name="messages" size={16} />
-            <span>Ask</span>
+          <a className="nav-ask" href="/agent" data-agent-entry="nav">
+            Ask AI
           </a>
           <a className="nav-pdf" href={meta.pdf} download>
             <Icon name="download" size={16} />
@@ -106,11 +106,20 @@ export function App({ initialVersion }: { initialVersion: VersionId }) {
             {profile.place}
             <span aria-hidden="true"> · </span>
             remote or relocation
-            <span aria-hidden="true"> · </span>
-            <span className="available">available Jan 2027</span>
+            <span className="available">
+              <RoughMark>available Jan 2027</RoughMark>
+            </span>
           </p>
 
-          <p className="picks-label">What I'd show you first:</p>
+          <AskCard />
+
+          <div className="picks-head">
+            <h2>Selected work</h2>
+            <a href="#projects">
+              Case studies
+              <Icon name="chevronDown" size={14} />
+            </a>
+          </div>
 
           <ol className="picks">
             {picks[v].map((pick, i) => (
@@ -119,37 +128,6 @@ export function App({ initialVersion }: { initialVersion: VersionId }) {
           </ol>
 
           <Actions v={v} />
-
-          <div className="ask">
-            <p className="ask-kicker">
-              <Icon name="messages" size={14} />
-              Ask my AI
-              <span className="ask-live" aria-hidden="true" />
-            </p>
-            <form className="ask-form" action="/agent" method="get" role="search" aria-label="Ask about my work">
-              <label className="sr-only" htmlFor="ask-q">Ask a question about my work</label>
-              <input
-                id="ask-q"
-                className="ask-input"
-                type="text"
-                name="q"
-                required
-                autoComplete="off"
-                maxLength={300}
-                placeholder="Ask about my work, a project, or a skill"
-              />
-              <button className="ask-submit" type="submit" aria-label="Ask">
-                <Icon name="arrowUp" size={16} />
-              </button>
-            </form>
-            <div className="ask-chips">
-              <span>Try:</span>
-              <a href="/agent?chat=available">Are you available?</a>
-              <a href="/agent?chat=gaps">Where are the gaps?</a>
-              <a href="/agent?fit">Check fit against my job</a>
-            </div>
-            <p className="ask-note">Answers come from my files, with sources. Nothing is generated.</p>
-          </div>
 
           {/* One identity leads; the role-specific versions stay one quiet click away. */}
           <p className="other-roles">
@@ -282,6 +260,45 @@ export function App({ initialVersion }: { initialVersion: VersionId }) {
   );
 }
 
+function AskCard() {
+  return (
+    <section className="ask" aria-labelledby="ask-title">
+      <div className="ask-head">
+        <h2 id="ask-title" className="ask-title">Ask about my work</h2>
+        {profile.booking && (
+          <a className="ask-book" href={profile.booking} target="_blank" rel="noopener noreferrer">
+            Book a call
+          </a>
+        )}
+      </div>
+      <p id="ask-note" className="ask-note">Answers cite my résumé and notes.</p>
+      <form className="ask-form" action="/agent" method="get" role="search" aria-labelledby="ask-title" data-agent-entry="question">
+        <label className="sr-only" htmlFor="ask-q">Ask a question about my work</label>
+        <input
+          id="ask-q"
+          className="ask-input"
+          type="text"
+          name="q"
+          aria-describedby="ask-note"
+          required
+          pattern={String.raw`.*\S.*`}
+          autoComplete="off"
+          enterKeyHint="send"
+          maxLength={300}
+          placeholder="Type a question…"
+        />
+        <button className="ask-submit" type="submit">Ask</button>
+      </form>
+      <div className="ask-tries">
+        <a href="/agent?chat=strengths" data-agent-entry="suggestion-strengths">What are you strongest at?</a>
+        <a href="/agent?chat=available" data-agent-entry="suggestion-available">Are you available?</a>
+        <a href="/agent?chat=gaps" data-agent-entry="suggestion-gaps">Where are the gaps?</a>
+        <a className="ask-fit" href="/agent?fit" data-agent-entry="fit">Check job fit</a>
+      </div>
+    </section>
+  );
+}
+
 function PickItem({ pick, index, version }: { pick: Pick; index: number; version: VersionId }) {
   const project = byId(pick.project);
   const [paused, setPaused] = useState(false);
@@ -297,8 +314,11 @@ function PickItem({ pick, index, version }: { pick: Pick; index: number; version
         onBlur={() => setPaused(false)}
       >
         <img className="pick-logo" src={project.logo} alt="" width={24} height={24} />
-        <span className="pick-title">{pick.title}</span>
-        <PickProof proof={pick.proof} proofs={pick.proofs} index={index} paused={paused} version={version} />
+        <span className="pick-name">{project.name}</span>
+        <span className="pick-sub">
+          <span className="pick-outcome">{pick.outcome}</span>
+          <PickProof proof={pick.proof} proofs={pick.proofs} index={index} paused={paused} version={version} />
+        </span>
         <Icon name="chevronDown" size={16} className="pick-go" />
       </a>
     </li>
@@ -405,52 +425,56 @@ function Actions({ v }: { v: VersionId }) {
 
 function ProjectRow({ project, v }: { project: Project; v: VersionId }) {
   const lead = project.lead[v].map((id) => project.points.find((p) => p.id === id)!);
-  const rest = project.points.filter((p) => !project.lead[v].includes(p.id));
+  const [first, ...otherLead] = lead;
+  const folded = [...otherLead, ...project.points.filter((p) => !project.lead[v].includes(p.id))];
   const shot = shotFor(project.id);
 
   return (
     <li id={project.id} className={`row${shot ? " row--shot" : ""}`} style={vt(`row-${project.id}`)}>
-      <img className="row-logo" src={project.logo} alt="" width={32} height={32} />
       <div className="row-body">
-        <h3 className="row-title">
-          <span className="row-name">{project.name}</span>
-          <span className="row-what">
-            {project.what} · {project.role}
-          </span>
-        </h3>
-        <ul className="points">
-          {lead.map((p) => (
-            <li key={p.id}>{p.text}</li>
-          ))}
-        </ul>
-        {rest.length > 0 && (
-          <details className="fold">
-            <summary>
-              <Icon name="chevronRight" size={14} className="fold-chevron" />+{rest.length} more:{" "}
-              {rest
-                .slice(0, 3)
-                .map((p) => p.label)
-                .join(", ")}
-              {rest.length > 3 ? ", …" : ""}
-            </summary>
-            <ul className="points">
-              {rest.map((p) => (
-                <li key={p.id}>{p.text}</li>
-              ))}
-            </ul>
-          </details>
+        <div className="row-head">
+          <img className="row-logo" src={project.logo} alt="" width={32} height={32} />
+          <div>
+            <h3 className="row-title">
+              <span className="row-name">{project.name}</span>
+            </h3>
+            <p className="row-what">
+              {project.what}&nbsp;· {project.role}
+            </p>
+          </div>
+        </div>
+        {first && (
+          <ul className="points points--lead">
+            <li>{first.text}</li>
+          </ul>
         )}
-        <p className="row-foot">
-          <span className="stack">{project.stack.join(" · ")}</span>
+        {shot && <Shot src={shot} name={project.name} />}
+        <div className="row-actions">
+          {folded.length > 0 && (
+            <details className="fold">
+              <summary>
+                <Icon name="chevronRight" size={14} className="fold-chevron" />
+                Engineering details
+                <span className="fold-count">+{folded.length}</span>
+              </summary>
+              <ul className="points">
+                {folded.map((p) => (
+                  <li key={p.id}>{p.text}</li>
+                ))}
+              </ul>
+            </details>
+          )}
           {project.links?.map((l) => (
             <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="row-link">
               {l.text}
               <Icon name={l.icon} size={14} />
             </a>
           ))}
+        </div>
+        <p className="row-foot">
+          <span className="stack">{project.stack.join(" · ")}</span>
         </p>
       </div>
-      {shot && <Shot src={shot} name={project.name} />}
     </li>
   );
 }

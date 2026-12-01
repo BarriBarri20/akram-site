@@ -161,7 +161,7 @@ export const projects: Project[] = [
     id: "haier",
     name: "Haier HR",
     what: "AI recruiting platform (ATS): screening, interviews, sourcing and outreach",
-    role: "top contributor across the platform",
+    role: "core engineer across the platform",
     context: "Pingoware",
     icon: "userSearch",
     logo: "/logos/haier.png",
@@ -239,7 +239,7 @@ export const projects: Project[] = [
       {
         id: "alone",
         label: "built alone",
-        text: "Built alone from idea to product, with 800+ test files, across the compiler, an in-browser editor, a Bun API server and a chunked parallel renderer on Cloud Run (about $0.02 per 10-second 1080p render).",
+        text: "Built alone from idea to product across the compiler, an in-browser studio, a Bun API server and a chunked parallel renderer on Cloud Run (about $0.02 per 10-second 1080p render), backed by automated schema, layout, studio and golden-frame test suites.",
       },
       {
         id: "loop",
@@ -254,12 +254,12 @@ export const projects: Project[] = [
       {
         id: "bench",
         label: "measured, not claimed",
-        text: "The typed scene format is 2.6x smaller than equivalent hand-written Remotion (3.7k vs 9.7k tokens) and renders as fast (20.5 s vs 22.1 s). Cost-aware chunking cut a 32 s, 968-frame 1080p film from 140 s to 92.5 s on the same workers; a 10-second 1080p render takes about 37 s for roughly $0.02.",
+        text: "The typed scene format is 2.6× smaller than equivalent hand-written Remotion (3.7k vs 9.7k tokens) at comparable render speed; cost-aware chunking and parallel stitching keep a 10-second 1080p render around $0.02 on Cloud Run.",
       },
       {
         id: "agents",
         label: "agent interface",
-        text: "Wrote the agent interface so coding agents can author films: AGENTS.md, a per-topic IR reference and 5 agent skills (a router that resumes from BRIEF.md, motion, film, critique, choreography) backed by a library of moves, blocks and blueprints.",
+        text: "Wrote the agent interface so coding agents can author films: AGENTS.md, a modular IR reference and 5 agent skills (a router that resumes from BRIEF.md, motion, film, critique, choreography) backed by a library of moves, blocks and blueprints.",
       },
       {
         id: "motion",
@@ -269,12 +269,12 @@ export const projects: Project[] = [
       {
         id: "editor",
         label: "in-browser editor",
-        text: "Built the in-browser studio (React, Vite): canvas, frame-exact timeline, inspector, versioned cuts with 2-way human/agent rebase, and an AI prompt panel, with 860+ Vitest tests.",
+        text: "Built the in-browser studio (React, Vite): canvas, frame-exact timeline, inspector, versioned cuts with 2-way human/agent rebase, and an AI prompt panel, covered by Vitest suites.",
       },
       {
         id: "render",
         label: "render performance",
-        text: "Put pixel budgets on 16 full-screen shaders, taking software-GL renders from hung or 50× slower to near parity.",
+        text: "Put pixel budgets on full-screen shaders so software-GL renders stay near parity instead of hanging or stalling.",
       },
     ],
     lead: {
@@ -321,7 +321,7 @@ export const habits: Habit[] = [
     id: "agents",
     icon: "terminal",
     title: "I use coding agents, and own the result",
-    text: "About 450 coding-agent sessions in production work: plan-first builds, scoped audits, parallel agents in git worktrees. Business rules and reviews stay with me, and end-to-end tests lock them.",
+    text: "Daily coding-agent workflow in production work: plan-first builds, scoped audits, parallel agents in git worktrees. Business rules and reviews stay with me, and end-to-end tests lock them.",
   },
 ];
 
@@ -333,35 +333,35 @@ export const habitOrder: Record<VersionId, string[]> = {
   fde: ["clients", "interns", "tests"],
 };
 
-/** The things to show first: a short title and one proof (with optional extra proofs that cycle calmly).
+/** The things to show first: a project, the outcome in a few words, and proof (extra proofs cycle calmly).
  *  Each points at a project point, which holds the full sentence further down, so the words never drift apart. */
-export type Pick = { title: string; proof: string; proofs?: string[]; project: string; point: string };
+export type Pick = { outcome: string; proof: string; proofs?: string[]; project: string; point: string };
 
 export const picks: Record<VersionId, Pick[]> = {
   fullstack: [
     {
-      title: "AI video engine & studio, built alone",
-      proof: "800+ test files",
-      proofs: ["800+ test files", "Veo & ComfyUI shots", "2-way agent rebase", "2.6× smaller IR"],
+      outcome: "AI video engine & studio",
+      proof: "Veo & ComfyUI shots",
+      proofs: ["Veo & ComfyUI shots", "2-way agent rebase", "2.6× smaller IR", "~$0.02 / 10s 1080p"],
       project: "lakrimosa",
       point: "what",
     },
     {
-      title: "Live-commerce pipeline & Meta App Review",
+      outcome: "Live-commerce pipeline",
       proof: "Meta App Review approved",
       proofs: ["Meta App Review approved", "concurrent live sales", "feed failover"],
       project: "shopa",
       point: "collector",
     },
     {
-      title: "Dispatch & cash-on-delivery settlement",
+      outcome: "Dispatch & COD settlement",
       proof: "automatic dispatch",
       proofs: ["automatic dispatch", "three-way reconciliation", "offline field PWA"],
       project: "mouraqib",
       point: "dispatch",
     },
     {
-      title: "AI hiring platform, end to end",
+      outcome: "AI hiring platform",
       proof: "screening → interviews → outreach",
       proofs: ["screening → interviews", "MCP + voice", "OAuth 2.1"],
       project: "haier",
@@ -370,21 +370,21 @@ export const picks: Record<VersionId, Pick[]> = {
   ],
   backend: [
     {
-      title: "Settlement engine that moves real money",
+      outcome: "Settlement engine for real money",
       proof: "three-way reconciliation",
       proofs: ["money rules locked by tests", "daily cut-offs", "per-merchant fees"],
       project: "mouraqib",
       point: "settlement",
     },
     {
-      title: "Live pipeline built for concurrency",
+      outcome: "Live pipeline for concurrency",
       proof: "concurrent live sales",
       proofs: ["concurrent live sales", "feed failover", "Meta App Review approved"],
       project: "shopa",
       point: "collector",
     },
     {
-      title: "Partner API with idempotent retries",
+      outcome: "Partner API & signed webhooks",
       proof: "safe retries",
       proofs: ["idempotent retries", "HMAC-signed webhooks", "partner integrations"],
       project: "mouraqib",
@@ -393,21 +393,21 @@ export const picks: Record<VersionId, Pick[]> = {
   ],
   ai: [
     {
-      title: "LLMs that write films as typed code",
+      outcome: "LLMs that write films as code",
       proof: "Lakrimosa",
       proofs: ["Lakrimosa", "Veo & ComfyUI shots", "2-way agent rebase"],
       project: "lakrimosa",
       point: "loop",
     },
     {
-      title: "AI hiring platform, end to end",
+      outcome: "AI hiring platform",
       proof: "screening → interviews → outreach",
       proofs: ["screening → interviews", "MCP + voice", "OAuth 2.1"],
       project: "haier",
       point: "platform",
     },
     {
-      title: "AI voice interviews, tested in CI",
+      outcome: "AI voice interviews",
       proof: "swappable voice",
       proofs: ["swappable voice", "graded in CI", "multi-provider routing"],
       project: "haier",
@@ -416,44 +416,44 @@ export const picks: Record<VersionId, Pick[]> = {
   ],
   video: [
     {
-      title: "Videos as code, rendered to MP4",
+      outcome: "Videos as code → MP4",
       proof: "built solo",
-      proofs: ["built solo", "Veo & ComfyUI shots", "800+ test files"],
+      proofs: ["built solo", "Veo & ComfyUI shots", "2-way agent rebase"],
       project: "lakrimosa",
       point: "what",
     },
     {
-      title: "Motion system built from scratch",
+      outcome: "Motion system from scratch",
       proof: "validated JSON, frame-exact",
       proofs: ["validated JSON, frame-exact", "2-way agent rebase", "continuity graph"],
       project: "lakrimosa",
       point: "motion",
     },
     {
-      title: "Shader renders brought back to speed",
-      proof: "from 50× slower",
-      proofs: ["from 50× slower", "140 s → 92.5 s", "2.6× smaller IR"],
+      outcome: "Shader render performance",
+      proof: "pixel-budgeted shaders",
+      proofs: ["pixel-budgeted shaders", "2.6× smaller IR", "~$0.02 / 10s 1080p"],
       project: "lakrimosa",
       point: "render",
     },
   ],
   fde: [
     {
-      title: "Ops and finance rules turned into software",
+      outcome: "Ops & finance rules",
       proof: "rules to production",
       proofs: ["ops + finance", "staging simulations", "mock carrier server"],
       project: "mouraqib",
       point: "ops",
     },
     {
-      title: "Meta integration, through App Review",
+      outcome: "Meta integration & App Review",
       proof: "Meta App Review approved",
       proofs: ["Meta App Review approved", "Graph API & webhooks", "FB & IG live + DMs"],
       project: "shopa",
       point: "meta",
     },
     {
-      title: "Live selling turned into an order pipeline",
+      outcome: "Live selling → order pipeline",
       proof: "live comments → orders",
       proofs: ["live comments → orders", "feed failover", "WhatsApp follow-up"],
       project: "shopa",
@@ -500,7 +500,7 @@ export const earlier = [
     title: "Freelance developer and mentor",
     where: "Upwork, Fiverr, PeoplePerHour",
     when: "2022 to 2023",
-    text: "Full-stack projects and mentoring, 5-star rated; hired and directed other freelancers when a project needed more hands.",
+    text: "Full-stack projects and mentoring; hired and directed other freelancers when a project needed more hands.",
   },
   {
     title: "Software engineering intern",

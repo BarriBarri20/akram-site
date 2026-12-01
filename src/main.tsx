@@ -33,9 +33,15 @@ try {
 document.addEventListener("click", (e) => {
   const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
   const href = a?.getAttribute("href") ?? "";
-  if (href.startsWith("mailto:")) track("contact");
+  const entry = a instanceof HTMLAnchorElement ? a.dataset.agentEntry : undefined;
+  if (entry) track("agent_entry", entry);
+  else if (href.startsWith("mailto:")) track("contact");
   else if (href.startsWith("https://cal.com/")) track("contact", "booking");
   else if (a?.hasAttribute("download") && /\.pdf$/i.test(href)) track("resume", href.split("/").pop()!.replace(/\.pdf$/i, "").replace(/[^a-z0-9_.-]/gi, "-").slice(0, 40));
+});
+document.addEventListener("submit", (e) => {
+  const entry = e.target instanceof HTMLFormElement ? e.target.dataset.agentEntry : undefined;
+  if (entry) track("agent_entry", entry);
 });
 
 // The chat (its answers, search index and styles) is its own chunk, so the résumé pages don't
