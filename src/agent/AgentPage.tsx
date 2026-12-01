@@ -21,7 +21,7 @@ import { Markdown } from "./Markdown.tsx";
 import { SUGGESTED, TOPICS, chatById, chats, topicOf, type Audience, type Chat } from "./chats.ts";
 import { highlight, suggest, type Suggestion } from "./search.ts";
 import { looksLikePosting } from "./fit.ts";
-import { answerId, sendFeedback, track } from "./feedback.ts";
+import { answerId, sendFeedback, track, trackAskFocus, trackAskType } from "./feedback.ts";
 import { MODES, MODE_IDS, storeMode, storedMode, type Mode } from "./modes.ts";
 import { PERSONAS, PERSONA_IDS, loadChoice, loadRole, roleTags, storeChoice, storeRole, tailoredLine, type Choice, type Persona, type Role } from "./persona.ts";
 import {
@@ -49,7 +49,7 @@ import "./agent.css";
 
 type Panel = null | { kind: "fit" } | { kind: "contact"; about?: string; intent?: Intent; minutes?: number };
 
-const STEP_MS = 260;
+const STEP_MS = 110;
 const WRAP_KEY = "agent-wrap";
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const newConvo = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
@@ -221,6 +221,7 @@ export function AgentPage() {
     (text: string) => {
       const q = text.trim();
       if (!q) return;
+      if (selfAsked.current >= 1) track("followup", "typed");
       if (looksLikePosting(q)) return pushFit(q);
       // "Can I book a 30-minute call?" is a request, not a question: answer it and open the form.
       if (CALL_INTENT.test(q)) {
@@ -280,7 +281,10 @@ export function AgentPage() {
     }
     const chat = params.get("chat");
     const opened = chat ? chatById(chat) : undefined;
-    if (opened) setTurns([{ ...chatTurn(opened), id: nextId.current++ }]);
+    if (opened) {
+      setTurns([{ ...chatTurn(opened), id: nextId.current++ }]);
+      track("answer", opened.id);
+    }
     const q = params.get("q");
     if (q?.trim()) ask(q);
     else if (params.has("fit")) setPanel({ kind: "fit" });
@@ -295,7 +299,7 @@ export function AgentPage() {
   // Plays the newest turn once: each "file read" line, then the answer.
   useEffect(() => {
     if (!last || step >= last.tools.length) return;
-    const t = setTimeout(() => setStep((s) => s + 1), step === 0 ? STEP_MS + 120 : STEP_MS);
+    const t = setTimeout(() => setStep((s) => s + 1), step === 0 ? STEP_MS + 40 : STEP_MS);
     return () => clearTimeout(t);
   }, [last, step]);
 
@@ -561,7 +565,12 @@ export function AgentPage() {
               onVerdict={() => showTurn([...turns].reverse().find((t) => t.kind === "fit")?.id)}
             />
           )}
-          <BriefCard onFit={() => setPanel({ kind: "fit" })} />
+          <BriefCard
+            onFit={() => setPanel({ kind: "fit" })}
+            compact={turns.length > 0 || pending.length > 0}
+            starters={!turns.length && !pending.length && !panel ? ["strengths", "llm", "gaps", "available"] : undefined}
+            onAsk={askChat}
+          />
 
           {turns.map((turn, i) => (
             <Fragment key={turn.id}>
@@ -1029,11 +1038,15 @@ const Composer = forwardRef<
           placeholder="Ask anything, or paste a job…"
           value={query}
           onChange={(e) => {
+            if (e.target.value.trim()) trackAskType("agent");
             setQuery(e.target.value);
             setActive(-1);
             setOpen(true);
           }}
-          onFocus={() => setOpen(true)}
+          onFocus={() => {
+            trackAskFocus("agent");
+            setOpen(true);
+          }}
           onBlur={() => setOpen(false)}
           onKeyDown={onKey}
         />

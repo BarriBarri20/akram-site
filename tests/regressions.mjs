@@ -5,6 +5,7 @@ const src = new URL("../src/agent/", import.meta.url).href;
 const { CALL_INTENT, replyFor, replyTo } = await import(`${src}turns.ts`);
 const { analyze } = await import(`${src}fit.ts`);
 const { encodeThread, decodeThread, rebuild } = await import(`${src}session.ts`);
+const { pageSlug } = await import(`${src}feedback.ts`);
 
 let n = 0;
 const check = (ok, what) => (assert.ok(ok, what), n++);
@@ -51,5 +52,17 @@ const chess = replyTo("does he play chess");
 check(chess.chatId === "chess", "chess question gets the chess answer");
 check(/chess\.com\/member\/GMLakreme/.test(chess.body), "chess answer links Chess.com");
 check(/lichess\.org\/@\/akrambgh/.test(chess.body), "chess answer links Lichess");
+
+// 8. Name and identity questions from the visitor log answer the intro, not "not on record".
+for (const q of ["what's your name", "Who is akrem", "How is akrem", "Chkoun akram", "who are you", "tell me about yourself"])
+  check(replyTo(q).chatId === "intro", `name question answers intro: ${q}`);
+
+// 9. Hardened phrasing routes (strengths, gaps, contact) and feedback pageSlug helper.
+check(replyTo("what makes him stand out from other candidates").chatId === "strengths", "stand out routes to strengths");
+check(replyTo("what's missing from his profile").chatId === "gaps", "missing from profile routes to gaps");
+check(replyTo("downsides?").chatId === "gaps", "downsides? routes to gaps");
+check(replyTo("how do I get in touch").chatId === "contact", "how do I get in touch routes to contact");
+check(pageSlug("/") === "home", "pageSlug('/') === 'home'");
+check(pageSlug("/agent") === "agent", "pageSlug('/agent') === 'agent'");
 
 console.log(`regressions: ${n} checks pass`);

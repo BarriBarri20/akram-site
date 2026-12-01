@@ -1,11 +1,11 @@
 // What appears inside the conversation: Akram's greeting that opens every chat, each answer,
 // and the small forms a chat app would show inline (a fit check, a message to Akram) plus the
 // one-time "taking this further?" card. Each card has at most two main actions.
-import { useEffect, useId, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Icon } from "../icons.tsx";
 import { profile } from "../data.ts";
 import { versions } from "../versions.ts";
-import { answerId, sendFeedback } from "./feedback.ts";
+import { answerId, sendFeedback, track } from "./feedback.ts";
 import { Markdown } from "./Markdown.tsx";
 import { chatById } from "./chats.ts";
 import type { Hit } from "./fit.ts";
@@ -64,9 +64,19 @@ export function SharedBanner({
  * the chat is empty the question box sits right under it (agent.css .ws-main--empty). Earlier
  * versions added four fact rows and a boxed explanation; visitors found that too much to read.
  */
-export function BriefCard({ onFit }: { onFit: () => void }) {
+export function BriefCard({
+  onFit,
+  compact,
+  starters,
+  onAsk,
+}: {
+  onFit: () => void;
+  compact?: boolean;
+  starters?: string[];
+  onAsk?: (id: string) => void;
+}) {
   return (
-    <article className="ws-convo ws-brief" aria-label={`A note from ${profile.name}`}>
+    <article className={`ws-convo ws-brief${compact ? " ws-brief--compact" : ""}`} aria-label={`A note from ${profile.name}`}>
       <h1 className="ws-brief-lead">Hi, I'm Akram. Ask about my work, or paste your job posting.</h1>
       <p className="ws-brief-how">Every answer here is grounded in my record and reviewed by me—nothing is generated live or hallucinated. A{"\u00a0"}model only picks which one fits your question.</p>
       <div className="ws-actions">
@@ -79,6 +89,21 @@ export function BriefCard({ onFit }: { onFit: () => void }) {
           Résumé (PDF)
         </a>
       </div>
+      {starters?.length && onAsk && !compact ? (
+        <div className="ws-starters">
+          <span className="ws-starters-label">Try asking</span>
+          <div className="ws-chips">
+            {starters.map((id) => {
+              const c = chatById(id);
+              return c ? (
+                <button key={id} type="button" className="ws-chip" onClick={() => onAsk(id)}>
+                  {c.title}
+                </button>
+              ) : null;
+            })}
+          </div>
+        </div>
+      ) : null}
     </article>
   );
 }
@@ -165,6 +190,13 @@ export function TurnView({
   const ask = turn.missed || turn.askAkram;
   // "Hi." or "Glad it helped.": the page's own words, with nothing read, to copy or to rate.
   const social = turn.step.kind === "social";
+  const readSources = turn.tools.filter((t) => t.kind === "Read").slice(0, 3);
+  const viewed = useRef(false);
+  useEffect(() => {
+    if (playing || social || viewed.current) return;
+    viewed.current = true;
+    track("answer_view", answerId(turn) ?? turn.kind);
+  }, [playing, social, turn]);
   // Picking one of the offered answers after "or did you mean" or "not on record" tells which
   // answer the typed question meant: logged as "chose", a label for scripts/learn.mjs.
   const choose = (id: string) => {
@@ -222,7 +254,14 @@ export function TurnView({
           </ul>
         ) : social ? null : (
           <div className="ws-reasoning">
-            <button type="button" aria-expanded={toolsOpen} onClick={() => setShowTools(!toolsOpen)}>
+            <button
+              type="button"
+              aria-expanded={toolsOpen}
+              onClick={() => {
+                if (!toolsOpen) track("answer_expand", answerId(turn) ?? turn.kind);
+                setShowTools(!toolsOpen);
+              }}
+            >
               <Icon name="chevronRight" size={13} className="ws-caret" />
               {sourcesLabel(turn)}
             </button>
@@ -263,9 +302,27 @@ export function TurnView({
             {detailOpen ? (
               <Markdown text={turn.body} onOpen={onOpen} label={label} />
             ) : (
-              <button type="button" className="ws-more" onClick={() => setShowDetail(true)}>
-                {turn.kind === "fit" ? "Show the evidence" : "Show details"}
-              </button>
+              <div className="ws-quick-meta">
+                <button
+                  type="button"
+                  className="ws-more"
+                  onClick={() => {
+                    track("answer_expand", answerId(turn) ?? turn.kind);
+                    setShowDetail(true);
+                  }}
+                >
+                  {turn.kind === "fit" ? "Show the evidence" : "Show details"}
+                </button>
+                {readSources.length > 0 && (
+                  <span className="ws-quick-cites" aria-label="Cited sources">
+                    {readSources.map((t, i) => (
+                      <button key={`${t.target}-${i}`} type="button" className="cite" onClick={() => onOpen(t.target)}>
+                        {fileLabel(t.target)}
+                      </button>
+                    ))}
+                  </span>
+                )}
+              </div>
             )}
             {long && detailOpen && showDetail && (
               <button type="button" className="ws-more" onClick={() => setShowDetail(false)}>
@@ -387,7 +444,14 @@ export function TurnView({
           <div className="ws-next">
             <span>{turn.kind === "unknown" ? (next.length ? "Closest answers" : "Nothing close") : "Ask next"}</span>
             {next.map((id) => (
-              <button key={id} type="button" onClick={() => (turn.kind === "unknown" ? choose(id) : onAsk(id))}>
+              <button
+                key={id}
+                type="button"
+                onClick={() => {
+                  if (turn.kind !== "unknown") track("followup", "chip");
+                  turn.kind === "unknown" ? choose(id) : onAsk(id);
+                }}
+              >
                 {chatById(id)!.title}
               </button>
             ))}

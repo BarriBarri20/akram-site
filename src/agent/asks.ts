@@ -1,6 +1,21 @@
 // Natural ways people ask each prepared question, used to match typed questions (see match.ts).
 // They are questions only: no facts or claims live here.
 export const ASKS: Record<string, string[]> = {
+  intro: [
+    "Who is Akram?",
+    "Who is Akram Ben Ghanem?",
+    "What's your name?",
+    "What is your name?",
+    "Who are you?",
+    "Tell me about yourself",
+    "Introduce yourself",
+    "How is Akram?",
+    "Chkoun Akram?",
+    "Who am I talking to?",
+    "Is this Akram?",
+    "Are you Akram?",
+    "Who is this engineer?",
+  ],
   available: [
     "When can he start?",
     "Is he available right now?",
@@ -115,6 +130,9 @@ export const ASKS: Record<string, string[]> = {
     "What products has he shipped with real clients?",
     "Why hire him over other candidates?",
     "best skills?",
+    "What makes him stand out from other candidates?",
+    "What stands out about this candidate?",
+    "Top selling points?",
   ],
   gaps: [
     "Where are the gaps?",
@@ -129,6 +147,10 @@ export const ASKS: Record<string, string[]> = {
     "Any concerns about hiring him?",
     "What are the downsides?",
     "what he cannot do",
+    "What's missing from his profile?",
+    "Downsides?",
+    "What can't he do?",
+    "Anything I should worry about?",
   ],
   salary: [
     "What are his salary expectations?",
@@ -205,6 +227,9 @@ export const ASKS: Record<string, string[]> = {
     "Can I talk to him this week?",
     "Can I message him on LinkedIn?",
     "What is the best way to contact him?",
+    "How can I get in touch with him?",
+    "How do I get in touch?",
+    "Where do I send an interview invite?",
   ],
   dispatch: [
     "What did he build for the delivery SaaS?",

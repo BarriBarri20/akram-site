@@ -3,7 +3,7 @@ import { flushSync } from "react-dom";
 import { Icon } from "./icons.tsx";
 import { ChessSection } from "./Chess.tsx";
 import { RoughMark } from "./RoughMark.tsx";
-import { switchPage } from "./agent/feedback.ts";
+import { switchPage, track, trackAskFocus, trackAskType } from "./agent/feedback.ts";
 import { VERSION_IDS, pageTitle, versionFromPath, versions, type VersionId } from "./versions.ts";
 import {
   earlier,
@@ -387,10 +387,13 @@ function AskCard() {
   return (
     <section className="ask" aria-labelledby="ask-title">
       <div className="ask-head">
-        <h2 id="ask-title" className="ask-title">Ask about my work</h2>
+        <h2 id="ask-title" className="ask-title">Ask my AI</h2>
+        <span className="ask-meta">instant · cited · no signup</span>
       </div>
-      <p id="ask-note" className="ask-note">Answers cite my résumé and notes.</p>
-      <form className="ask-form" action="/agent" method="get" role="search" aria-labelledby="ask-title" data-agent-entry="question">
+      <p id="ask-note" className="ask-note">
+        Instant answers in my voice from my résumé and project notes—nothing made up.
+      </p>
+      <form className="ask-form" action="/agent" method="get" aria-labelledby="ask-title" data-agent-entry="question">
         <label className="sr-only" htmlFor="ask-q">Ask a question about my work</label>
         <input
           ref={inputRef}
@@ -404,12 +407,20 @@ function AskCard() {
           autoComplete="off"
           enterKeyHint="send"
           maxLength={300}
-          placeholder="Type a question…"
+          placeholder="Ask about my stack, Mouraqib, salary, or paste a job…"
+          onFocus={() => trackAskFocus("home")}
+          onChange={(e) => {
+            if (e.target.value.trim()) trackAskType("home");
+          }}
+          onInvalid={() => track("ask_submit_empty", "home")}
         />
-        <kbd className="ask-kbd" aria-hidden="true">/</kbd>
-        <button className="ask-submit" type="submit">Ask</button>
+        <button className="ask-submit" type="submit">
+          <span>Ask</span>
+          <Icon name="arrowUp" size={15} />
+        </button>
       </form>
       <div className="ask-tries">
+        <span className="ask-tries-label">Try:</span>
         <a href="/agent?chat=strengths" data-agent-entry="suggestion-strengths">What are you strongest at?</a>
         <a href="/agent?chat=llm" data-agent-entry="suggestion-llm">What have you shipped with LLMs?</a>
         <a href="/agent?chat=gaps" data-agent-entry="suggestion-gaps">Where are the gaps?</a>

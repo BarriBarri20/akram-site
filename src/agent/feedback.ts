@@ -5,8 +5,33 @@ import type { Turn } from "./turns.ts";
 
 /** "chose": after "or did you mean" or "not on record", the offered answer the visitor picked. */
 export type Verdict = "miss" | "yes" | "no" | "weak" | "nosuggest" | "chose" | "asked";
-/** Anonymous counters: a click, visit, page landing, active time, or fit check, never who. Keep in step with EVENTS in api/feedback.ts. */
-export type TrackEvent = "answer" | "resume" | "contact" | "visit" | "page" | "stay" | "fit" | "agent_entry";
+/** Anonymous counters: a click, visit, page landing, active time, fit check, or ask funnel step, never who. Keep in step with EVENTS in api/feedback.ts. */
+export type TrackEvent =
+  | "answer"
+  | "resume"
+  | "contact"
+  | "visit"
+  | "page"
+  | "stay"
+  | "fit"
+  | "agent_entry"
+  | "ask_focus"
+  | "ask_type"
+  | "ask_submit_empty"
+  | "answer_view"
+  | "answer_expand"
+  | "followup";
+
+const OWNER_KEY = "owner";
+
+/** True when the visitor has flagged this browser as the site owner (`?owner=1`). */
+export function isOwner(): boolean {
+  try {
+    return typeof localStorage !== "undefined" && localStorage.getItem(OWNER_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
 
 /** The id of the shown answer: its prepared chat, else the record line it quoted, else none. */
 export const answerId = (turn: Pick<Turn, "chatId" | "step">): string | null =>
@@ -16,6 +41,36 @@ export const sendFeedback = (q: string, verdict: Verdict, answer: string | null)
   post({ q: q.trim().slice(0, 300), verdict, answer });
 
 export const track = (event: TrackEvent, detail?: string) => post({ event, detail });
+
+const sessionTracked = new Set<string>();
+
+function trackOncePerSession(event: "ask_focus" | "ask_type", surface: "home" | "agent"): void {
+  const key = `${event}:${surface}`;
+  if (sessionTracked.has(key)) return;
+  try {
+    if (typeof sessionStorage !== "undefined") {
+      if (sessionStorage.getItem(key) === "1") {
+        sessionTracked.add(key);
+        return;
+      }
+      sessionStorage.setItem(key, "1");
+    }
+  } catch {
+    /* sessionStorage unavailable */
+  }
+  sessionTracked.add(key);
+  track(event, surface);
+}
+
+/** Records first focus on an ask input once per tab per surface. */
+export function trackAskFocus(surface: "home" | "agent"): void {
+  trackOncePerSession("ask_focus", surface);
+}
+
+/** Records first typing in an ask input once per tab per surface. */
+export function trackAskType(surface: "home" | "agent"): void {
+  trackOncePerSession("ask_type", surface);
+}
 
 const SLUG = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
 const MAX_STAY_SECONDS = 1800;
@@ -53,6 +108,15 @@ function flush(page = activePage, clearRemainder = false) {
 
 export function startPageInsights() {
   if (started || typeof document === "undefined") return;
+  if (typeof window !== "undefined") {
+    try {
+      const ownerParam = new URLSearchParams(window.location.search).get("owner");
+      if (ownerParam === "1") localStorage.setItem(OWNER_KEY, "1");
+      else if (ownerParam === "0") localStorage.removeItem(OWNER_KEY);
+    } catch {
+      /* storage unavailable */
+    }
+  }
   started = true;
   activePage = pageSlug(location.pathname);
   visibleSince = document.visibilityState === "visible" ? Date.now() : null;
@@ -83,6 +147,7 @@ export function switchPage(pathname: string) {
 }
 
 function post(payload: object) {
+  if (isOwner()) return;
   try {
     const body = JSON.stringify(payload);
     const blob = new Blob([body], { type: "application/json" });

@@ -33,7 +33,7 @@ group("node", "nodejs", "node.js");
 group("vue", "vuejs", "vue.js");
 group("react", "reactjs", "react.js");
 group("llm", "llms", "ai", "gpt", "chatgpt", "claude", "genai", "openai", "anthropic", "gemini", "model", "models");
-group("gap", "gaps", "weakness", "weaknesses", "weak", "weakest", "worst", "struggle", "struggles", "lack", "lacks", "missing", "cons", "limitation", "limitations", "downside", "risk", "risks", "concern", "concerns");
+group("gap", "gaps", "weakness", "weaknesses", "weak", "weakest", "worst", "struggle", "struggles", "lack", "lacks", "missing", "cons", "limitation", "limitations", "downside", "downsides", "risk", "risks", "concern", "concerns");
 group("strength", "strengths", "strongest", "best", "good", "excels", "specialty", "specialise", "specialize", "pitch");
 group("opensource", "oss", "contribute", "contributor", "contributions", "contribution", "pr", "prs");
 group("contact", "reach", "email", "mail", "phone", "linkedin", "interview", "invite", "invitation", "schedule", "call", "hire", "hiring", "next", "book", "booking", "meeting", "meet", "calendar", "minute", "minutes", "slot");
@@ -92,8 +92,9 @@ const PHRASES: [RegExp, string][] = [
   [/\bvibe[- ]?cod(?:e|ing)\b/g, "codingagent"],
   [/\bhow long has he been\b|\bhow many years\b/g, "experience"],
   [/\bper (?:hour|day)\b|\bday rate\b|\bhourly rate\b/g, "salary"],
-  [/\bwhy (?:should|would) (?:we|i|you|anyone) hire\b|\belevator pitch\b/g, "strength"],
+  [/\bwhy (?:should|would) (?:we|i|you|anyone) hire\b|\belevator pitch\b|\bstands? out\b|\bselling points?\b/g, "strength"],
   [/\bcan(?:'|’)?t do\b|\bcannot do\b|\bweak spots?\b/g, "gap"],
+  [/\bget in touch\b/g, "contact"],
   // Questions about this page itself are not about Akram's AI work.
   [/\bare you (?:an? )?(?:ai|bot|robot|chatbot|human|person|real|llm|gpt)\b/g, "aboutthispage"],
   [/\b(?:how|who)\b[^?.!]{0,30}\bthis (?:website|site|page|chat|bot|agent)\b|\bthis (?:website|site|page) (?:was |is )?(?:made|built|created|coded|powered|works?)\b/g, "aboutthispage"],
@@ -102,6 +103,12 @@ const PHRASES: [RegExp, string][] = [
   [/\brace conditions?\b/g, "race"],
   // Product names, not "code" or "Claude" the model.
   [/\bclaude code\b|\bopencode\b|\bcoding agents?\b/g, "codingagent"],
+  // Name and identity questions. The name itself is filler elsewhere, so the whole question
+  // folds into one token that the intro answer owns. Covers typos and the Tunisian "chkoun" (who).
+  [
+    /\b(?:who(?:['’]s| is| are| r) (?:akram|akrem|you|u)|what(?:['’]s|s| is) (?:your|ur) name|tell me about yourself|introduce yourself|how is (?:akram|akrem)|(?:are you|is this) (?:akram|akrem)|who is this|who am i talking to|chkoun|chkon|shkoun|shkon)\b/g,
+    "intro",
+  ],
 ];
 
 /** Meaningful words of a text, folded to canonical form. */

@@ -774,6 +774,25 @@
 .ws-more:hover {
   color: var(--ink) !important;
 }
+.ws-quick-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 10px;
+}
+.ws-quick-meta .ws-more {
+  margin-top: 0;
+}
+.ws-quick-cites {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ws-quick-cites .cite {
+  margin: 0;
+}
 .ws-convo + .ws-convo {
   margin-top: 44px;
   padding-top: 32px;
@@ -853,6 +872,30 @@
 }
 .ws-brief > .ws-actions {
   margin-top: 20px;
+}
+.ws-starters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+}
+.ws-starters-label {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.ws-brief--compact .ws-brief-lead {
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 500;
+}
+.ws-brief--compact .ws-brief-how,
+.ws-brief--compact > .ws-actions {
+  display: none;
+}
+.ws-brief--compact + .ws-convo {
+  margin-top: 20px;
+  padding-top: 20px;
 }
 
 /* ---------- Chips (segmented choices) ---------- */

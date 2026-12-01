@@ -73,6 +73,18 @@ export const chats: Chat[] = [
     followUps: ["experience", "llm"],
   },
   {
+    id: "intro",
+    title: "Who is Akram Ben Ghanem?",
+    audience: "recruiter",
+    topic: "background",
+    tldr: "Akram Ben Ghanem, a full-stack software engineer in Ghomrassen, Tunisia. 3+ years of production work at Pingoware, shipping products end to end; available from January 2027.",
+    keywords: "name who intro introduction introduce yourself bio about me identity akram akrem ghanem chkoun chkon shkoun shkon",
+    tools: [read("profile.md")],
+    answer:
+      "I'm Akram Ben Ghanem, a full-stack software engineer based in Ghomrassen, Tunisia (UTC+1). I've spent 3+ years in production at Pingoware (Aug 2023 to Oct 2026), shipping products end to end: backend and data, real-time systems, and LLM apps. I'm available from January 2027 for remote work, a hybrid role in Tunisia, or relocation. [[profile.md]]",
+    followUps: ["experience", "strengths", "contact"],
+  },
+  {
     id: "experience",
     title: "How much experience do you have?",
     audience: "recruiter",

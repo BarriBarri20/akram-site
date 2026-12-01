@@ -123,6 +123,53 @@ if (!pages.size) {
   }
 }
 
+const totalOf = (key) => totals.get(key) ?? { all: 0, week: 0 };
+const sumMatching = (pred) => {
+  let all = 0;
+  let week = 0;
+  for (const [k, t] of totals) {
+    if (pred(k)) {
+      all += t.all;
+      week += t.week;
+    }
+  }
+  return { all, week };
+};
+const fmtRate = (k, n) => {
+  if (!n) return `${k} / ${n} (—)`;
+  const pct = Number(((k / n) * 100).toFixed(1));
+  return `${k} / ${n} (${pct}%)`;
+};
+const fmtPair = (num, den) => `${fmtRate(num.all, den.all)}  |  ${fmtRate(num.week, den.week)} wk`;
+const fmtCount = (t) => `${t.all}  |  ${t.week} wk`;
+
+const homePage = pages.get("home") ?? emptyPage();
+const agentPage = pages.get("agent") ?? emptyPage();
+const homeLandings = { all: homePage.landingsAll, week: homePage.landingsWeek };
+const agentLandings = { all: agentPage.landingsAll, week: agentPage.landingsWeek };
+const askFocusHome = totalOf("ask_focus:home");
+const askTypeHome = totalOf("ask_type:home");
+const homeAskEntries = sumMatching(
+  (k) => k === "agent_entry:question" || k === "agent_entry:fit" || k.startsWith("agent_entry:suggestion-"),
+);
+const navEntries = totalOf("agent_entry:nav");
+const emptySubmits = totalOf("ask_submit_empty:home");
+const answerViews = sumMatching((k) => k === "answer_view" || k.startsWith("answer_view:"));
+const answerExpands = sumMatching((k) => k === "answer_expand" || k.startsWith("answer_expand:"));
+const followupChip = totalOf("followup:chip");
+const followupTyped = totalOf("followup:typed");
+
+console.log("\nAsk funnel (all time / last 7 days)");
+console.log(`  ${"Home focus rate".padEnd(24)} ${fmtPair(askFocusHome, homeLandings)}`);
+console.log(`  ${"Home type rate".padEnd(24)} ${fmtPair(askTypeHome, askFocusHome)}`);
+console.log(`  ${"Home ask-card entry".padEnd(24)} ${fmtPair(homeAskEntries, homeLandings)}`);
+console.log(`  ${"Nav entry count".padEnd(24)} ${fmtCount(navEntries)}`);
+console.log(`  ${"Empty submits".padEnd(24)} ${fmtCount(emptySubmits)}`);
+console.log(`  ${"/agent answer-view".padEnd(24)} ${fmtPair(answerViews, agentLandings)}`);
+console.log(`  ${"Answer expand rate".padEnd(24)} ${fmtPair(answerExpands, answerViews)}`);
+console.log(`  ${"Follow-ups (chip)".padEnd(24)} ${fmtCount(followupChip)}`);
+console.log(`  ${"Follow-ups (typed)".padEnd(24)} ${fmtCount(followupTyped)}`);
+
 // What visitors typed: combine asked, miss, weak
 const typedGroups = new Map();
 for (const e of entries) {
