@@ -48,3 +48,11 @@ document.addEventListener("submit", (e) => {
 // download it. agent.html preloads that chunk and its stylesheet (scripts/prerender.mjs).
 if (isAgent) void import("./agent/AgentPage.tsx").then(({ AgentPage }) => mount(<AgentPage />));
 else mount(<App initialVersion={versionFromPath(location.pathname)} />);
+
+if (typeof console !== "undefined") {
+  console.log(
+    "%cAkram Ben Ghanem%c\nAsk the cited engine: /agent  ·  Plain text for LLMs: /llms.txt  ·  github.com/BarriBarri20",
+    "font-weight:700;font-size:13px;color:#fff;",
+    "color:#a1a1a1;font-size:12px;line-height:1.6;",
+  );
+}

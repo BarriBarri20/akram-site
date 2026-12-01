@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { Icon } from "./icons.tsx";
 import { ChessSection } from "./Chess.tsx";
@@ -27,6 +27,74 @@ const shotFor = (id: string) =>
 
 const byId = (id: string) => projects.find((p) => p.id === id)!;
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const HERO_ACCENT = "rgba(74, 222, 128, 0.78)";
+const PROJECT_ACCENT: Record<string, string> = {
+  lakrimosa: "#c4b5fd",
+  shopa: "#60a5fa",
+  mouraqib: "#fb923c",
+  haier: "#e4e4e7",
+};
+const PROJECT_HIGHLIGHT: Record<string, string> = {
+  lakrimosa: "Full-length films, not 8-second clips.",
+  shopa: "turns stream comments into orders",
+  mouraqib: "automatic routing to sub-contractors",
+  haier: "the whole hiring platform",
+};
+const SECTION_IDS = ["projects", "work", "skills", "chess", "contact"] as const;
+type SectionId = (typeof SECTION_IDS)[number];
+
+/** Tracks which page section is currently in view for the sticky nav compass. */
+function useActiveSection(): SectionId | null {
+  const [active, setActive] = useState<SectionId | null>(null);
+
+  useEffect(() => {
+    const visible = new Set<SectionId>();
+
+    const pick = () => {
+      if (window.scrollY < 160) {
+        setActive(null);
+        return;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48) {
+        setActive("contact");
+        return;
+      }
+      const next = SECTION_IDS.find((id) => visible.has(id)) ?? null;
+      if (next) setActive(next);
+    };
+
+    const observer =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                const id = entry.target.id as SectionId;
+                if (entry.isIntersecting) visible.add(id);
+                else visible.delete(id);
+              }
+              pick();
+            },
+            { rootMargin: "-25% 0px -60% 0px" },
+          )
+        : null;
+
+    if (observer) {
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      }
+    }
+
+    addEventListener("scroll", pick, { passive: true });
+    return () => {
+      observer?.disconnect();
+      removeEventListener("scroll", pick);
+    };
+  }, []);
+
+  return active;
+}
 
 /** The version arrives as a prop, so the same code also renders on the server.
  * The URL stays the only state: links share, reload and walk with Back. */
@@ -60,6 +128,7 @@ function useVersion(initial: VersionId) {
 
 export function App({ initialVersion }: { initialVersion: VersionId }) {
   const [v, choose] = useVersion(initialVersion);
+  const activeSection = useActiveSection();
   const meta = versions[v];
 
   const goTo = (id: VersionId) => (e: MouseEvent<HTMLAnchorElement>) => {
@@ -80,11 +149,11 @@ export function App({ initialVersion }: { initialVersion: VersionId }) {
             <img src="/a-logo.png" alt="" width={28} height={28} />
           </a>
           <ul className="nav-links">
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#work">How I work</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#chess">Chess</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#projects" aria-current={activeSection === "projects" ? "location" : undefined}>Projects</a></li>
+            <li><a href="#work" aria-current={activeSection === "work" ? "location" : undefined}>How I work</a></li>
+            <li><a href="#skills" aria-current={activeSection === "skills" ? "location" : undefined}>Skills</a></li>
+            <li><a href="#chess" aria-current={activeSection === "chess" ? "location" : undefined}>Chess</a></li>
+            <li><a href="#contact" aria-current={activeSection === "contact" ? "location" : undefined}>Contact</a></li>
           </ul>
           {/* The chat is one tap away on every screen size, next to the résumé. */}
           <a className="nav-ask" href="/agent" data-agent-entry="nav">
@@ -103,11 +172,22 @@ export function App({ initialVersion }: { initialVersion: VersionId }) {
           <p className="status">
             <span className="vt" style={vt("title")}>{meta.title}</span>
             <span aria-hidden="true"> · </span>
-            {profile.place}
+            <LocalPlace place={profile.place} />
             <span aria-hidden="true"> · </span>
             remote or relocation
+            <span aria-hidden="true"> · </span>
             <span className="available">
-              <RoughMark>available Jan 2027</RoughMark>
+              <RoughMark
+                color={HERO_ACCENT}
+                strokeWidth={1.45}
+                padding={[2, 6]}
+                iterations={2}
+                delay={550}
+                duration={720}
+                repositionKey={v}
+              >
+                available Jan 2027
+              </RoughMark>
             </span>
           </p>
 
@@ -260,21 +340,60 @@ export function App({ initialVersion }: { initialVersion: VersionId }) {
   );
 }
 
+function LocalPlace({ place }: { place: string }) {
+  const [time, setTime] = useState("");
+
+  useEffect(() => {
+    const format = () =>
+      `${new Intl.DateTimeFormat("en-US", {
+        timeZone: "Africa/Tunis",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+      }).format(new Date())} · UTC+1`;
+    setTime(format());
+    const id = window.setInterval(() => setTime(format()), 30_000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  return (
+    <span className="place" tabIndex={time ? 0 : undefined}>
+      {place}
+      {time && (
+        <span className="place-tip" role="tooltip" aria-hidden="true">
+          {time}
+        </span>
+      )}
+    </span>
+  );
+}
+
 function AskCard() {
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target?.isContentEditable) return;
+      e.preventDefault();
+      inputRef.current?.focus();
+    };
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, []);
+
   return (
     <section className="ask" aria-labelledby="ask-title">
       <div className="ask-head">
         <h2 id="ask-title" className="ask-title">Ask about my work</h2>
-        {profile.booking && (
-          <a className="ask-book" href={profile.booking} target="_blank" rel="noopener noreferrer">
-            Book a call
-          </a>
-        )}
       </div>
       <p id="ask-note" className="ask-note">Answers cite my résumé and notes.</p>
       <form className="ask-form" action="/agent" method="get" role="search" aria-labelledby="ask-title" data-agent-entry="question">
         <label className="sr-only" htmlFor="ask-q">Ask a question about my work</label>
         <input
+          ref={inputRef}
           id="ask-q"
           className="ask-input"
           type="text"
@@ -287,11 +406,12 @@ function AskCard() {
           maxLength={300}
           placeholder="Type a question…"
         />
+        <kbd className="ask-kbd" aria-hidden="true">/</kbd>
         <button className="ask-submit" type="submit">Ask</button>
       </form>
       <div className="ask-tries">
         <a href="/agent?chat=strengths" data-agent-entry="suggestion-strengths">What are you strongest at?</a>
-        <a href="/agent?chat=available" data-agent-entry="suggestion-available">Are you available?</a>
+        <a href="/agent?chat=llm" data-agent-entry="suggestion-llm">What have you shipped with LLMs?</a>
         <a href="/agent?chat=gaps" data-agent-entry="suggestion-gaps">Where are the gaps?</a>
         <a className="ask-fit" href="/agent?fit" data-agent-entry="fit">Check job fit</a>
       </div>
@@ -314,7 +434,20 @@ function PickItem({ pick, index, version }: { pick: Pick; index: number; version
         onBlur={() => setPaused(false)}
       >
         <img className="pick-logo" src={project.logo} alt="" width={24} height={24} />
-        <span className="pick-name">{project.name}</span>
+        <span className="pick-name">
+          <RoughMark
+            type="underline"
+            color={PROJECT_ACCENT[project.id] ?? "#e4e4e7"}
+            strokeWidth={1.6}
+            padding={[0, 1]}
+            iterations={1}
+            delay={0}
+            duration={300}
+            active={paused}
+          >
+            {project.name}
+          </RoughMark>
+        </span>
         <span className="pick-sub">
           <span className="pick-outcome">{pick.outcome}</span>
           <PickProof proof={pick.proof} proofs={pick.proofs} index={index} paused={paused} version={version} />
@@ -348,8 +481,8 @@ function PickProof({
   useEffect(() => {
     if (paused || list.length <= 1 || prefersReducedMotion()) return;
     // Quick enough to show several proofs while scanning, slow enough to read each one.
-    const first = 1000 + index * 300;
-    const every = 2600;
+    const first = 1800 + index * 500;
+    const every = 4200;
     let intervalId: number | undefined;
     const startId = window.setTimeout(() => {
       setIdx((n) => (n + 1) % list.length);
@@ -404,9 +537,14 @@ function Actions({ v }: { v: VersionId }) {
           Book a call
         </a>
       )}
-      <button type="button" className="icon-button" onClick={copy} aria-label="Copy email address">
-        <Icon name={copied ? "check" : "copy"} size={18} />
-      </button>
+      <span className="copy-wrap">
+        <button type="button" className="icon-button" onClick={copy} aria-label="Copy email address">
+          <Icon name={copied ? "check" : "copy"} size={18} />
+        </button>
+        <span className={`copy-tip${copied ? " is-shown" : ""}`} aria-hidden="true">
+          Copied
+        </span>
+      </span>
       <span className="sr-only" aria-live="polite">
         {copied ? "Email address copied" : ""}
       </span>
@@ -423,11 +561,37 @@ function Actions({ v }: { v: VersionId }) {
   );
 }
 
+function highlightPhrase(text: string, phrase: string | undefined, color: string, version: VersionId) {
+  if (!phrase) return text;
+  const idx = text.indexOf(phrase);
+  if (idx === -1) return text;
+  return (
+    <>
+      {text.slice(0, idx)}
+      <RoughMark
+        type="underline"
+        color={color}
+        strokeWidth={1.35}
+        padding={[0, 1]}
+        iterations={1}
+        delay={120}
+        duration={650}
+        onView
+        repositionKey={version}
+      >
+        {phrase}
+      </RoughMark>
+      {text.slice(idx + phrase.length)}
+    </>
+  );
+}
+
 function ProjectRow({ project, v }: { project: Project; v: VersionId }) {
   const lead = project.lead[v].map((id) => project.points.find((p) => p.id === id)!);
   const [first, ...otherLead] = lead;
   const folded = [...otherLead, ...project.points.filter((p) => !project.lead[v].includes(p.id))];
   const shot = shotFor(project.id);
+  const accent = PROJECT_ACCENT[project.id] ?? "#e4e4e7";
 
   return (
     <li id={project.id} className={`row${shot ? " row--shot" : ""}`} style={vt(`row-${project.id}`)}>
@@ -445,7 +609,7 @@ function ProjectRow({ project, v }: { project: Project; v: VersionId }) {
         </div>
         {first && (
           <ul className="points points--lead">
-            <li>{first.text}</li>
+            <li>{highlightPhrase(first.text, PROJECT_HIGHLIGHT[project.id], accent, v)}</li>
           </ul>
         )}
         {shot && <Shot src={shot} name={project.name} />}
@@ -495,6 +659,9 @@ function Shot({ src, name }: { src: string; name: string }) {
           onClose={() => setOpen(false)}
           onClick={(e) => e.target === e.currentTarget && setOpen(false)}
         >
+          <button type="button" className="lightbox-close" onClick={() => setOpen(false)} aria-label="Close preview">
+            Esc
+          </button>
           <img src={src} alt={`${name} screenshot`} />
         </dialog>
       )}

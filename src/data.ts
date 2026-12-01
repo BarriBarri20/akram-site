@@ -326,11 +326,11 @@ export const habits: Habit[] = [
 ];
 
 export const habitOrder: Record<VersionId, string[]> = {
-  fullstack: ["clients", "tests", "interns"],
-  backend: ["tests", "clients", "interns"],
+  fullstack: ["clients", "tests", "agents", "interns"],
+  backend: ["tests", "clients", "agents", "interns"],
   ai: ["agents", "tests", "clients", "interns"],
-  video: ["tests", "clients", "interns"],
-  fde: ["clients", "interns", "tests"],
+  video: ["tests", "agents", "clients", "interns"],
+  fde: ["clients", "agents", "interns", "tests"],
 };
 
 /** The things to show first: a project, the outcome in a few words, and proof (extra proofs cycle calmly).
