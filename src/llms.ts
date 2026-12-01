@@ -21,6 +21,8 @@ export function llmsTxt(): string {
     `- Email: ${profile.email}`,
     `- LinkedIn: ${profile.linkedin}`,
     `- GitHub: ${profile.github}`,
+    `- X: ${profile.x}`,
+    ...(profile.booking ? [`- Booking: ${profile.booking}`] : []),
     "",
     "## Résumé versions",
     "",
@@ -63,10 +65,13 @@ export function llmsTxt(): string {
 }
 
 export function sitemapXml(): string {
-  const urls = [...VERSION_IDS.map((id) => versions[id].path), "/agent"].map((path) => `  <url><loc>${url(path)}</loc></url>`).join("\n");
+  const today = new Date().toISOString().slice(0, 10);
+  const urls = [...VERSION_IDS.map((id) => versions[id].path), "/agent"]
+    .map((path) => `  <url><loc>${url(path)}</loc><lastmod>${today}</lastmod></url>`)
+    .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
 export function robotsTxt(): string {
-  return `User-agent: *\nAllow: /\n\n# For AI assistants: the full résumé in plain text is at ${SITE}/llms.txt\nSitemap: ${SITE}/sitemap.xml\n`;
+  return `User-agent: *\nAllow: /\nDisallow: /api/\n\n# For AI assistants: the full résumé in plain text is at ${SITE}/llms.txt\nSitemap: ${SITE}/sitemap.xml\n`;
 }
