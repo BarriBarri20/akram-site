@@ -289,8 +289,13 @@ a:hover {
 
 .available {
   display: inline-block;
+  margin-inline: 10px 2px;
   color: var(--ink);
   white-space: nowrap;
+}
+.available .rough-mark {
+  display: inline-block;
+  padding: 2px 8px;
 }
 
 /* Project name leads, the outcome follows, and the proof cycles calmly on the right. */

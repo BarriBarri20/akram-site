@@ -180,7 +180,7 @@ export function App({ initialVersion }: { initialVersion: VersionId }) {
               <RoughMark
                 color={HERO_ACCENT}
                 strokeWidth={1.45}
-                padding={[2, 6]}
+                padding={[6, 12]}
                 iterations={2}
                 delay={550}
                 duration={720}
