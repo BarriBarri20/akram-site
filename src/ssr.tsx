@@ -6,7 +6,7 @@ import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { App } from "./App.tsx";
 import { AgentPage } from "./agent/AgentPage.tsx";
-import { chess, profile, projects } from "./data.ts";
+import { chess, profile, projectOrder, projects } from "./data.ts";
 import { NAME, SITE, VERSION_IDS, pageTitle, versions, type VersionId } from "./versions.ts";
 import { llmsTxt, robotsTxt, sitemapXml } from "./llms.ts";
 
@@ -15,7 +15,7 @@ export { VERSION_IDS, versions, llmsTxt, robotsTxt, sitemapXml };
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const serializeJsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");
 const OG_IMAGE = `${SITE}/og.png`;
-const OG_ALT = "Akram Ben Ghanem — Software Engineer (Full-Stack, Backend & AI)";
+const OG_ALT = "Akram Ben Ghanem — Full-Stack & AI Software Engineer, Creator of Lakrimosa";
 
 function websiteNode() {
   return {
@@ -23,6 +23,8 @@ function websiteNode() {
     "@id": `${SITE}/#website`,
     name: NAME,
     url: `${SITE}/`,
+    description:
+      "Personal hiring site of Akram Ben Ghanem — creator of Lakrimosa (open-source AI video engine) and full-stack/AI engineer. Features 5 role-focused résumé views, /llms.txt, and a zero-hallucination /agent Q&A & job-fit checker backed by reviewed, cited answers (no live LLM generation).",
     inLanguage: "en",
     publisher: { "@id": `${SITE}/#person` },
     potentialAction: {
@@ -49,12 +51,15 @@ function personNode(jobTitle: string, description: string) {
     address: { "@type": "PostalAddress", addressLocality: "Ghomrassen", addressCountry: "TN" },
     alumniOf: { "@type": "EducationalOrganization", name: "ENISo (National Engineering School of Sousse)" },
     knowsAbout: [
+      "Lakrimosa",
+      "VideoIR",
       "Software engineering",
       "TypeScript",
       "Python",
       "PostgreSQL",
       "Vue.js",
       "React",
+      "Remotion",
       "LLM applications",
       "AI agents",
       "MCP",
@@ -65,17 +70,37 @@ function personNode(jobTitle: string, description: string) {
   };
 }
 
+function lakrimosaNode() {
+  return {
+    "@type": "SoftwareApplication",
+    "@id": `${SITE}/#lakrimosa`,
+    name: "Lakrimosa",
+    url: "https://lakrimosa.vercel.app",
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Web, Linux, macOS",
+    description:
+      "Open-source AI video engine created by Akram Ben Ghanem: LLMs write typed VideoIR JSON scenes compiled to React/Remotion and rendered deterministically on Cloud Run.",
+    author: { "@id": `${SITE}/#person` },
+    creator: { "@id": `${SITE}/#person` },
+    keywords: "TypeScript, React, Remotion, VideoIR, AI video engine, Bun, Cloud Run",
+  };
+}
+
 /** Unified Schema.org @graph for one résumé version page. */
 function profileGraphLd(id: VersionId): string {
   const v = versions[id];
   const url = `${SITE}${v.path === "/" ? "/" : v.path}`;
   const today = new Date().toISOString().slice(0, 10);
+  const orderedProjects = projectOrder[id]
+    .map((pid) => projects.find((p) => p.id === pid))
+    .filter((p): p is (typeof projects)[number] => Boolean(p));
 
   return serializeJsonLd({
     "@context": "https://schema.org",
     "@graph": [
       websiteNode(),
       personNode(v.title, v.description),
+      lakrimosaNode(),
       {
         "@type": "ProfilePage",
         "@id": `${url}#webpage`,
@@ -91,17 +116,20 @@ function profileGraphLd(id: VersionId): string {
         "@type": "ItemList",
         "@id": `${SITE}/#projects`,
         name: `${NAME} — projects`,
-        itemListElement: projects.map((p, i) => ({
+        itemListElement: orderedProjects.map((p, i) => ({
           "@type": "ListItem",
           position: i + 1,
-          item: {
-            "@type": "CreativeWork",
-            name: p.name,
-            description: p.what,
-            author: { "@id": `${SITE}/#person` },
-            keywords: p.stack.join(", "),
-            ...(p.links?.[0]?.href ? { url: p.links[0].href } : {}),
-          },
+          item:
+            p.id === "lakrimosa"
+              ? { "@id": `${SITE}/#lakrimosa` }
+              : {
+                  "@type": "CreativeWork",
+                  name: p.name,
+                  description: p.what,
+                  author: { "@id": `${SITE}/#person` },
+                  keywords: p.stack.join(", "),
+                  ...(p.links?.[0]?.href ? { url: p.links[0].href } : {}),
+                },
         })),
       },
     ],
@@ -176,7 +204,7 @@ export function bodyFor(id: VersionId): string {
 // /agent is prerendered too: without its own HTML file the static host has nothing to serve at
 // that path, and the prerendered brief gives link previews and crawlers real content.
 const AGENT_TITLE = `Ask about ${NAME}`;
-const AGENT_DESCRIPTION = `Ask about ${NAME}'s work and get prepared answers with their sources, or paste a job description to see where he fits.`;
+const AGENT_DESCRIPTION = `Zero-hallucination Q&A about ${NAME}'s work: every answer is reviewed and cited from his record—never generated live—plus an instant job-description fit check.`;
 
 export function agentHead(): string {
   const url = `${SITE}/agent`;

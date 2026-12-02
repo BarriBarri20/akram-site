@@ -28,7 +28,7 @@ export const versions: Record<VersionId, VersionMeta> = {
     title: "Full-Stack Software Engineer",
     pdf: "/cv/Akram_Ben_Ghanem_FullStack_Resume.pdf",
     description:
-      "Full-stack software engineer in Ghomrassen, Tunisia. 3+ years shipping production SaaS with TypeScript, Vue/React, Python/Django and Postgres. Creator of Lakrimosa. Available from January 2027.",
+      "Creator of Lakrimosa (open-source AI video engine) & full-stack software engineer in Ghomrassen, Tunisia. 3+ years shipping production SaaS with TypeScript, Vue/React, Python/Django and Postgres. Available from January 2027.",
   },
   backend: {
     id: "backend",
@@ -50,7 +50,7 @@ export const versions: Record<VersionId, VersionMeta> = {
     title: "AI Engineer, LLM Applications & Agents",
     pdf: "/cv/Akram_Ben_Ghanem_AI_Engineer_Resume.pdf",
     description:
-      "AI engineer in Ghomrassen, Tunisia. MCP servers for Claude and ChatGPT, AI voice interviews, multi-provider model routing, and Lakrimosa, an engine where LLMs write films as typed code.",
+      "Creator of Lakrimosa (open-source AI video engine where LLMs write films as typed code) & AI engineer in Ghomrassen, Tunisia. MCP servers for Claude and ChatGPT, AI voice interviews, and multi-provider model routing.",
   },
   video: {
     id: "video",
@@ -61,7 +61,7 @@ export const versions: Record<VersionId, VersionMeta> = {
     title: "Software Engineer, Video, Rendering & Creative Tools",
     pdf: "/cv/Akram_Ben_Ghanem_Video_Tools_Resume.pdf",
     description:
-      "Software engineer for video, rendering and creative tools, in Ghomrassen, Tunisia. Creator of Lakrimosa, an open-source AI video engine on React and Remotion.",
+      "Creator of Lakrimosa, an open-source AI video engine on React and Remotion. Software engineer for video, rendering and creative tools, in Ghomrassen, Tunisia.",
   },
   fde: {
     id: "fde",
@@ -81,7 +81,8 @@ export const versions: Record<VersionId, VersionMeta> = {
 export const SITE = "https://akrambgh.com";
 export const NAME = "Akram Ben Ghanem";
 
-export const pageTitle = (v: VersionMeta) => `${NAME}, ${v.title}`;
+export const pageTitle = (v: VersionMeta) =>
+  v.id === "fullstack" ? `${NAME} — ${v.title}, Creator of Lakrimosa` : `${NAME}, ${v.title}`;
 
 export function versionFromPath(pathname: string): VersionId {
   const slug = pathname.replace(/\/+$/, "").replace(/\.html$/, "").split("/").pop() ?? "";

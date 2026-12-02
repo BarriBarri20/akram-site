@@ -1,6 +1,6 @@
 // Builds /llms.txt (https://llmstxt.org) from the same data as the page, so assistants that
 // read the site get the full record in plain Markdown, never a stale copy.
-import { chess, earlier, education, extras, habits, profile, projects, skills } from "./data.ts";
+import { chess, earlier, education, extras, habits, profile, projectOrder, projects, skills } from "./data.ts";
 import { NAME, SITE, VERSION_IDS, versions } from "./versions.ts";
 
 const url = (path: string) => `${SITE}${path === "/" ? "/" : path}`;
@@ -12,7 +12,7 @@ export function llmsTxt(): string {
   push(
     `# ${NAME}`,
     "",
-    `> Software engineer in ${profile.place}. 3+ years shipping production SaaS at Pingoware (Aug 2023 to Oct 2026, remote, full-time from Feb 2024), working directly with clients. Creator of Lakrimosa, an open-source AI video engine. Available from January 2027 for remote, hybrid or relocation.`,
+    `> Creator of Lakrimosa (open-source AI video engine, https://lakrimosa.vercel.app) and full-stack / AI software engineer in ${profile.place}. 3+ years shipping production SaaS at Pingoware (Aug 2023 to Oct 2026, remote, full-time from Feb 2024), working directly with clients. Available from January 2027 for remote, hybrid or relocation.`,
     "",
     "The facts are the same in every résumé version; only the order and emphasis change.",
     "",
@@ -33,8 +33,20 @@ export function llmsTxt(): string {
     push(`- [${v.title}](${url(v.path)}): ${v.description} PDF: ${SITE}${v.pdf}`);
   }
 
+  push(
+    "",
+    "## Ask my AI (/agent)",
+    "",
+    `- Zero-hallucination Q&A ([${url("/agent")}](${url("/agent")})): Every answer is written and reviewed by ${NAME} and cited to his record—nothing is generated live or hallucinated. A model only routes the question to the matching prepared answer and declines when a detail is not on record.`,
+    `- Job-description fit check ([${url("/agent?fit")}](${url("/agent?fit")})): Paste a job posting to get a grounded breakdown of matching experience, gaps, and relevant projects.`,
+    `- Plain-text record ([${url("/llms.txt")}](${url("/llms.txt")})): Full site content in Markdown for AI assistants, alongside 5 role-focused HTML/PDF résumé views.`,
+  );
+
   push("", "## Projects", "");
-  for (const p of projects) {
+  const ordered = projectOrder.fullstack
+    .map((id) => projects.find((p) => p.id === id))
+    .filter((p): p is (typeof projects)[number] => Boolean(p));
+  for (const p of ordered) {
     push(`### ${p.name}`, "", `${p.what}. ${p.context === "Pingoware" ? "At Pingoware" : "Open source"}, ${p.role}.`, "");
     for (const point of p.points) push(`- ${point.text}`);
     push("", `Stack: ${p.stack.join(", ")}.`);

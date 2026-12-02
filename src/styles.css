@@ -220,6 +220,17 @@ a:hover {
   color: var(--body);
   font-weight: 500;
 }
+.status-link {
+  color: inherit;
+  text-decoration: underline dotted var(--rule);
+  text-underline-offset: 4px;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+.status-link:hover,
+.status-link:focus-visible {
+  color: var(--body);
+  text-decoration-color: var(--muted);
+}
 
 .place {
   position: relative;

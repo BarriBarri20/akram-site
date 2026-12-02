@@ -172,6 +172,8 @@ export function App({ initialVersion }: { initialVersion: VersionId }) {
           <p className="status">
             <span className="vt" style={vt("title")}>{meta.title}</span>
             <span aria-hidden="true"> · </span>
+            <a className="status-link" href="#lakrimosa">creator of Lakrimosa</a>
+            <span aria-hidden="true"> · </span>
             <LocalPlace place={profile.place} />
             <span aria-hidden="true"> · </span>
             remote or relocation
@@ -388,10 +390,10 @@ function AskCard() {
     <section className="ask" aria-labelledby="ask-title">
       <div className="ask-head">
         <h2 id="ask-title" className="ask-title">Ask my AI</h2>
-        <span className="ask-meta">instant · cited · no signup</span>
+        <span className="ask-meta">zero-hallucination · cited · no signup</span>
       </div>
       <p id="ask-note" className="ask-note">
-        Instant answers in my voice from my résumé and project notes—nothing made up.
+        Reviewed, cited answers from my record—never generated live or hallucinated. Ask anything, or paste a job description for an instant fit check.
       </p>
       <form className="ask-form" action="/agent" method="get" aria-labelledby="ask-title" data-agent-entry="question">
         <label className="sr-only" htmlFor="ask-q">Ask a question about my work</label>
