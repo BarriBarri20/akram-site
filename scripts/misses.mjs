@@ -15,6 +15,7 @@ if (fromIdx >= 0 && (!fromPath || fromPath.startsWith("--"))) {
 
 let entries = [];
 let flat = [];
+let logEntries = [];
 
 if (fromPath) {
   const raw = JSON.parse(readFileSync(fromPath, "utf8"));
@@ -26,8 +27,21 @@ if (fromPath) {
     else if (raw.events && typeof raw.events === "object") {
       for (const [k, v] of Object.entries(raw.events)) flat.push(k, String(v));
     }
+    if (Array.isArray(raw.log)) {
+      logEntries = raw.log.flatMap((x) => {
+        if (x && typeof x === "object") return [x];
+        if (typeof x === "string") {
+          try {
+            return [JSON.parse(x)];
+          } catch {
+            return [];
+          }
+        }
+        return [];
+      });
+    }
   } else {
-    console.error("The --from file must hold a JSON array or { feedback, events } object.");
+    console.error("The --from file must hold a JSON array or { feedback, events, log? } object.");
     process.exit(1);
   }
 } else {
@@ -64,6 +78,17 @@ if (fromPath) {
 
   const ev = await fetch(`${url.replace(/\/+$/, "")}/hgetall/agent:events`, { headers: { Authorization: `Bearer ${token}` } });
   flat = ev.ok ? ((await ev.json()).result ?? []) : [];
+
+  const lg = await fetch(`${url.replace(/\/+$/, "")}/lrange/agent:log/0/-1`, { headers: { Authorization: `Bearer ${token}` } });
+  const logRaw = lg.ok ? ((await lg.json()).result ?? []) : [];
+  logEntries = logRaw.flatMap((s) => {
+    try {
+      const parsed = JSON.parse(s);
+      return parsed && typeof parsed === "object" ? [parsed] : [];
+    } catch {
+      return [];
+    }
+  });
 }
 
 function fmtDur(sec) {
@@ -74,11 +99,19 @@ function fmtDur(sec) {
   return rem ? `${m}m ${rem}s` : `${m}m`;
 }
 
+function fmtTs(ts) {
+  return typeof ts === "string" && ts.length >= 16 ? `${ts.slice(0, 10)} ${ts.slice(11, 16)}Z` : String(ts || "—");
+}
+
 // Pages & time spent (all time / last 7 days)
 const week = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
 const pages = new Map();
 const totals = new Map();
+const sourceStay = new Map();
+const byDay = new Map();
 const emptyPage = () => ({ landingsAll: 0, landingsWeek: 0, stayNAll: 0, stayNWeek: 0, staySecAll: 0, staySecWeek: 0 });
+const emptySourceStay = () => ({ secAll: 0, secWeek: 0, nAll: 0, nWeek: 0 });
+const emptyDay = () => ({ visits: 0, home: 0, agent: 0, staySec: 0, stayN: 0, bookings: 0, emails: 0, resumes: 0 });
 
 for (let i = 0; i < flat.length; i += 2) {
   const [day, ...rest] = String(flat[i]).split(":");
@@ -86,6 +119,33 @@ for (let i = 0; i < flat.length; i += 2) {
   const kind = rest[0];
   const slug = rest.slice(1).join(":");
   const inWeek = day >= week;
+
+  if (day) {
+    const d = byDay.get(day) ?? emptyDay();
+    if (kind === "visit") d.visits += val;
+    else if (kind === "page" && slug === "home") d.home += val;
+    else if (kind === "page" && slug === "agent") d.agent += val;
+    else if (kind === "stay_sec") d.staySec += val;
+    else if (kind === "stay_n") d.stayN += val;
+    else if (kind === "contact" && slug === "booking") d.bookings += val;
+    else if (kind === "contact" && !slug) d.emails += val;
+    else if (kind === "resume") d.resumes += val;
+    byDay.set(day, d);
+  }
+
+  if ((kind === "stay_src_sec" || kind === "stay_src_n") && slug) {
+    const st = sourceStay.get(slug) ?? emptySourceStay();
+    if (kind === "stay_src_sec") {
+      st.secAll += val;
+      if (inWeek) st.secWeek += val;
+    } else {
+      st.nAll += val;
+      if (inWeek) st.nWeek += val;
+    }
+    sourceStay.set(slug, st);
+    continue;
+  }
+
   if ((kind === "page" || kind === "stay_sec" || kind === "stay_n") && slug) {
     const p = pages.get(slug) ?? emptyPage();
     if (kind === "page") {
@@ -185,15 +245,51 @@ visitSources.sort((a, b) => b[1].all - a[1].all || a[0].localeCompare(b[0]));
 
 console.log("\nTraffic sources (all time / last 7 days)");
 if (!visitSources.length) console.log("  none");
-for (const [srcName, t] of visitSources) console.log(`  ${srcName.padEnd(24)} ${fmtCount(t)}`);
+for (const [srcName, t] of visitSources) {
+  const st = sourceStay.get(srcName);
+  const staySuffix = st && st.nAll > 0
+    ? `  timed: ${st.nAll}  avg: ${fmtDur(st.secAll / st.nAll)} (${st.nWeek ? fmtDur(st.secWeek / st.nWeek) : "—"} wk)`
+    : "";
+  console.log(`  ${srcName.padEnd(24)} ${fmtCount(t)}${staySuffix}`);
+}
+
+const dayRows = [...byDay.entries()].sort((a, b) => b[0].localeCompare(a[0])).slice(0, 14);
+console.log("\nDaily breakdown (last 14 active days, UTC)");
+if (!dayRows.length) {
+  console.log("  none");
+} else {
+  for (const [day, d] of dayRows) {
+    const avg = d.stayN ? fmtDur(d.staySec / d.stayN) : "—";
+    const tot = d.staySec ? fmtDur(d.staySec) : "—";
+    const extras = [];
+    if (d.bookings) extras.push(`bookings: ${d.bookings}`);
+    if (d.emails) extras.push(`emails: ${d.emails}`);
+    if (d.resumes) extras.push(`resumes: ${d.resumes}`);
+    const extraStr = extras.length ? `  ${extras.join("  ")}` : "";
+    console.log(
+      `  ${day}  visits: ${String(d.visits).padStart(3)}  home: ${String(d.home).padStart(3)}  agent: ${String(d.agent).padStart(3)}  timed: ${String(d.stayN).padStart(3)}  avg: ${avg.padStart(6)}  total: ${tot.padStart(7)}${extraStr}`,
+    );
+  }
+}
 
 const bookingTotal = totalOf("contact:booking");
 const bookingBySrc = listPrefix("booking_src:", "(unknown)");
 const bookingBySpot = listPrefix("booking_spot:", "(unknown)");
 const contactBySrc = listPrefix("contact_src:", "(unknown)");
+const bookingDays = [...byDay.entries()]
+  .filter(([, d]) => d.bookings > 0)
+  .sort((a, b) => b[0].localeCompare(a[0]));
+const recentBookings = logEntries
+  .filter((e) => e && e.kind === "booking")
+  .sort((a, b) => String(b.ts || "").localeCompare(String(a.ts || "")))
+  .slice(0, 25);
 
 console.log("\nBooking & call origins (all time / last 7 days)");
 console.log(`  ${"Total booking clicks".padEnd(24)} ${fmtCount(bookingTotal)}`);
+if (bookingDays.length) {
+  console.log("  By day (UTC):");
+  for (const [day, d] of bookingDays) console.log(`    ${day.padEnd(22)} ${d.bookings}`);
+}
 if (bookingBySrc.length) {
   console.log("  By traffic source:");
   for (const [s, t] of bookingBySrc) console.log(`    ${s.padEnd(22)} ${fmtCount(t)}`);
@@ -202,9 +298,52 @@ if (bookingBySpot.length) {
   console.log("  By placement:");
   for (const [s, t] of bookingBySpot) console.log(`    ${s.padEnd(22)} ${fmtCount(t)}`);
 }
+if (recentBookings.length) {
+  console.log("  Recent booking clicks (UTC):");
+  for (const b of recentBookings) {
+    console.log(`    ${fmtTs(b.ts)}   ${String(b.src || "direct").padEnd(16)} ${b.spot || "(unknown)"}`);
+  }
+}
 if (contactBySrc.length) {
   console.log("  Email clicks by source:");
   for (const [s, t] of contactBySrc) console.log(`    ${s.padEnd(22)} ${fmtCount(t)}`);
+}
+
+const stayLogs = logEntries.filter((e) => e && e.kind === "stay" && Number(e.seconds) > 0);
+const stayVisits = [];
+const bySid = new Map();
+for (const e of stayLogs) {
+  const sid = typeof e.sid === "string" && e.sid ? e.sid : null;
+  const ts = String(e.ts || "");
+  const page = String(e.page || "home");
+  const sec = Number(e.seconds) || 0;
+  const src = String(e.src || "direct");
+  if (!sid) {
+    stayVisits.push({ ts, lastTs: ts, src, totalSec: sec, pages: new Map([[page, sec]]) });
+    continue;
+  }
+  let v = bySid.get(sid);
+  if (!v) {
+    v = { ts, lastTs: ts, src, totalSec: 0, pages: new Map() };
+    bySid.set(sid, v);
+    stayVisits.push(v);
+  }
+  if (ts && (!v.ts || ts < v.ts)) v.ts = ts;
+  if (ts && (!v.lastTs || ts > v.lastTs)) v.lastTs = ts;
+  if (v.src === "direct" && src !== "direct") v.src = src;
+  v.totalSec += sec;
+  v.pages.set(page, (v.pages.get(page) ?? 0) + sec);
+}
+stayVisits.sort((a, b) => b.lastTs.localeCompare(a.lastTs));
+
+console.log("\nRecent timed visits (UTC)");
+if (!stayVisits.length) {
+  console.log("  none yet (recorded after deploy)");
+} else {
+  for (const v of stayVisits.slice(0, 25)) {
+    const pageStr = [...v.pages.entries()].map(([p, s]) => `${p} ${fmtDur(s)}`).join(", ");
+    console.log(`  ${fmtTs(v.lastTs)}   ${v.src.padEnd(14)} ${fmtDur(v.totalSec).padStart(7)}   (${pageStr})`);
+  }
 }
 
 // What visitors typed: combine asked, miss, weak

@@ -5,7 +5,7 @@ const src = new URL("../src/agent/", import.meta.url).href;
 const { CALL_INTENT, replyFor, replyTo } = await import(`${src}turns.ts`);
 const { analyze } = await import(`${src}fit.ts`);
 const { encodeThread, decodeThread, rebuild } = await import(`${src}session.ts`);
-const { pageSlug, resolveSource } = await import(`${src}feedback.ts`);
+const { pageSlug, resolveSource, visitSid } = await import(`${src}feedback.ts`);
 
 let n = 0;
 const check = (ok, what) => (assert.ok(ok, what), n++);
@@ -77,5 +77,8 @@ check(resolveSource("", "https://github.com/BarriBarri20/lakrimosa", "akrambgh.c
 check(resolveSource("", "https://jobs.lever.co/acme/role", "akrambgh.com") === "jobs.lever.co", "resolveSource keeps bare external host");
 check(resolveSource("", "https://akrambgh.com/backend", "akrambgh.com") === "direct", "resolveSource ignores self referrer");
 check(resolveSource("", "", "akrambgh.com") === "direct", "resolveSource defaults to direct");
+const sid1 = visitSid();
+check(/^[a-z0-9]{4,16}$/.test(sid1), "visitSid returns a short lowercase alphanumeric id");
+check(visitSid() === sid1, "visitSid stays consistent across calls");
 
 console.log(`regressions: ${n} checks pass`);

@@ -16,12 +16,32 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").repl
 const serializeJsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");
 const OG_IMAGE = `${SITE}/og.png`;
 const OG_ALT = "Akram Ben Ghanem — Full-Stack & AI Software Engineer, Creator of Lakrimosa";
+const OG_IMAGE_OBJ = {
+  "@type": "ImageObject",
+  "@id": `${SITE}/#og-image`,
+  url: OG_IMAGE,
+  width: 1200,
+  height: 630,
+  caption: OG_ALT,
+};
+
+function breadcrumbNode(url: string, label: string) {
+  return {
+    "@type": "BreadcrumbList",
+    "@id": `${url}#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+      { "@type": "ListItem", position: 2, name: label, item: url },
+    ],
+  };
+}
 
 function websiteNode() {
   return {
     "@type": "WebSite",
     "@id": `${SITE}/#website`,
     name: NAME,
+    alternateName: ["akrambgh", "Akram Ben Ghanem — Software Engineer"],
     url: `${SITE}/`,
     description:
       "Personal hiring site of Akram Ben Ghanem — creator of Lakrimosa (open-source AI video engine) and full-stack/AI engineer. Features 5 role-focused résumé views, /llms.txt, and a zero-hallucination /agent Q&A & job-fit checker backed by reviewed, cited answers (no live LLM generation).",
@@ -40,13 +60,14 @@ function personNode(jobTitle: string, description: string) {
     "@type": "Person",
     "@id": `${SITE}/#person`,
     name: NAME,
+    identifier: "akrambgh",
     givenName: "Akram",
     familyName: "Ben Ghanem",
     alternateName: ["BarriBarri20", "GMLakreme", "akrambgh"],
     jobTitle,
     description,
     url: `${SITE}/`,
-    image: OG_IMAGE,
+    image: OG_IMAGE_OBJ,
     email: `mailto:${profile.email}`,
     address: { "@type": "PostalAddress", addressLocality: "Ghomrassen", addressCountry: "TN" },
     alumniOf: { "@type": "EducationalOrganization", name: "ENISo (National Engineering School of Sousse)" },
@@ -57,9 +78,13 @@ function personNode(jobTitle: string, description: string) {
       "TypeScript",
       "Python",
       "PostgreSQL",
+      "Node.js",
+      "Django REST Framework",
+      "Supabase",
       "Vue.js",
       "React",
       "Remotion",
+      "Cloud Run",
       "LLM applications",
       "AI agents",
       "MCP",
@@ -82,6 +107,7 @@ function lakrimosaNode() {
       "Open-source AI video engine created by Akram Ben Ghanem: LLMs write typed VideoIR JSON scenes compiled to React/Remotion and rendered deterministically on Cloud Run.",
     author: { "@id": `${SITE}/#person` },
     creator: { "@id": `${SITE}/#person` },
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     keywords: "TypeScript, React, Remotion, VideoIR, AI video engine, Bun, Cloud Run",
   };
 }
@@ -90,7 +116,7 @@ function lakrimosaNode() {
 function profileGraphLd(id: VersionId): string {
   const v = versions[id];
   const url = `${SITE}${v.path === "/" ? "/" : v.path}`;
-  const today = new Date().toISOString().slice(0, 10);
+  const modified = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
   const orderedProjects = projectOrder[id]
     .map((pid) => projects.find((p) => p.id === pid))
     .filter((p): p is (typeof projects)[number] => Boolean(p));
@@ -109,9 +135,12 @@ function profileGraphLd(id: VersionId): string {
         description: v.description,
         isPartOf: { "@id": `${SITE}/#website` },
         mainEntity: { "@id": `${SITE}/#person` },
-        dateModified: today,
+        primaryImageOfPage: { "@id": `${SITE}/#og-image` },
+        ...(id !== "fullstack" ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
+        dateModified: modified,
         inLanguage: "en",
       },
+      ...(id !== "fullstack" ? [breadcrumbNode(url, v.label)] : []),
       {
         "@type": "ItemList",
         "@id": `${SITE}/#projects`,
@@ -137,7 +166,7 @@ function profileGraphLd(id: VersionId): string {
 }
 
 function agentGraphLd(url: string, title: string, description: string): string {
-  const today = new Date().toISOString().slice(0, 10);
+  const modified = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
   const full = versions.fullstack;
 
   return serializeJsonLd({
@@ -153,9 +182,12 @@ function agentGraphLd(url: string, title: string, description: string): string {
         description,
         isPartOf: { "@id": `${SITE}/#website` },
         about: { "@id": `${SITE}/#person` },
-        dateModified: today,
+        primaryImageOfPage: { "@id": `${SITE}/#og-image` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        dateModified: modified,
         inLanguage: "en",
       },
+      breadcrumbNode(url, "Ask AI"),
     ],
   });
 }
@@ -170,8 +202,13 @@ export function headFor(id: VersionId): string {
     <title>${title}</title>
     <meta name="description" content="${description}" />
     <meta name="author" content="${esc(NAME)}" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="${url}" />
+    <link rel="alternate" hreflang="en" href="${url}" />
+    <link rel="alternate" hreflang="x-default" href="${url}" />
+    <link rel="me" href="${profile.github}" />
+    <link rel="me" href="${profile.linkedin}" />
+    <link rel="me" href="${profile.x}" />
     <meta property="og:type" content="profile" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="${esc(NAME)}" />
@@ -179,11 +216,14 @@ export function headFor(id: VersionId): string {
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
     <meta property="og:image" content="${OG_IMAGE}" />
+    <meta property="og:image:secure_url" content="${OG_IMAGE}" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="${esc(OG_ALT)}" />
     <meta property="profile:first_name" content="Akram" />
     <meta property="profile:last_name" content="Ben Ghanem" />
+    <meta property="profile:username" content="akrambgh" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@akrambenghanem1" />
     <meta name="twitter:creator" content="@akrambenghanem1" />
@@ -203,8 +243,8 @@ export function bodyFor(id: VersionId): string {
 
 // /agent is prerendered too: without its own HTML file the static host has nothing to serve at
 // that path, and the prerendered brief gives link previews and crawlers real content.
-const AGENT_TITLE = `Ask about ${NAME}`;
-const AGENT_DESCRIPTION = `Zero-hallucination Q&A about ${NAME}'s work: every answer is reviewed and cited from his record—never generated live—plus an instant job-description fit check.`;
+const AGENT_TITLE = `Ask ${NAME}'s AI — Cited Q&A & Job Fit Check`;
+const AGENT_DESCRIPTION = `Zero-hallucination Q&A about ${NAME}'s engineering work — reviewed, cited answers from his record plus an instant job-description fit check.`;
 
 export function agentHead(): string {
   const url = `${SITE}/agent`;
@@ -214,8 +254,13 @@ export function agentHead(): string {
     <title>${title}</title>
     <meta name="description" content="${description}" />
     <meta name="author" content="${esc(NAME)}" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="${url}" />
+    <link rel="alternate" hreflang="en" href="${url}" />
+    <link rel="alternate" hreflang="x-default" href="${url}" />
+    <link rel="me" href="${profile.github}" />
+    <link rel="me" href="${profile.linkedin}" />
+    <link rel="me" href="${profile.x}" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="${esc(NAME)}" />
@@ -223,6 +268,8 @@ export function agentHead(): string {
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
     <meta property="og:image" content="${OG_IMAGE}" />
+    <meta property="og:image:secure_url" content="${OG_IMAGE}" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="${esc(OG_ALT)}" />

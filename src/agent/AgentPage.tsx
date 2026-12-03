@@ -323,7 +323,7 @@ export function AgentPage() {
   }, [turns.length, step, panel, pending.length]);
 
   useEffect(() => {
-    document.title = last ? `${last.question} · Akram Ben Ghanem` : "Ask about Akram Ben Ghanem";
+    document.title = last ? `${last.question} · Akram Ben Ghanem` : "Ask Akram Ben Ghanem's AI — Cited Q&A & Job Fit Check";
   }, [last]);
 
   // "/" jumps to the question box, as in most chat apps.

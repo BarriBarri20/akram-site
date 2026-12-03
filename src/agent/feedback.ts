@@ -27,8 +27,11 @@ export type TrackEvent =
 
 const OWNER_KEY = "owner";
 const VISIT_SRC_KEY = "visit_src";
+const VISIT_SID_KEY = "visit_sid";
+const SID_RE = /^[a-z0-9]{4,16}$/i;
 const SOURCE_TAG = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
 const TRACKING_PARAMS = ["ref", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
+let fallbackSid = "";
 
 function cleanTag(raw: string | null | undefined): string | null {
   if (!raw) return null;
@@ -95,6 +98,30 @@ export function visitSource(): string {
   return "direct";
 }
 
+/** Returns an ephemeral per-tab session id for grouping stay durations without personal identifiers. */
+export function visitSid(): string {
+  try {
+    if (typeof sessionStorage !== "undefined") {
+      const saved = sessionStorage.getItem(VISIT_SID_KEY);
+      if (saved && SID_RE.test(saved)) return saved.toLowerCase();
+    }
+  } catch {
+    /* sessionStorage unavailable */
+  }
+  if (!fallbackSid) {
+    fallbackSid = (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2) + "00000000")
+      .replace(/[^a-z0-9]/gi, "")
+      .slice(0, 8)
+      .toLowerCase();
+  }
+  try {
+    if (typeof sessionStorage !== "undefined") sessionStorage.setItem(VISIT_SID_KEY, fallbackSid);
+  } catch {
+    /* sessionStorage unavailable */
+  }
+  return fallbackSid;
+}
+
 /** Records one visit per tab with normalized source attribution and strips tracking params from the URL bar. */
 export function initVisitSource(): string {
   if (typeof window === "undefined") return "direct";
@@ -152,6 +179,10 @@ export const sendFeedback = (q: string, verdict: Verdict, answer: string | null)
 
 export const track = (event: TrackEvent, detail?: string) => post({ event, detail });
 
+/** Records a booking link click along with its traffic source, placement spot, and ephemeral tab sid. */
+export const trackBooking = (source: string, spot: string) =>
+  post({ event: "contact", detail: "booking", source, spot, sid: visitSid() });
+
 const sessionTracked = new Set<string>();
 
 function trackOncePerSession(event: "ask_focus" | "ask_type", surface: "home" | "agent"): void {
@@ -191,14 +222,15 @@ export function pageSlug(pathname: string): string {
   return SLUG.test(clean) ? clean : "other";
 }
 
-export const trackStay = (page: string, seconds: number, first: boolean) =>
-  post({ event: "stay", detail: page, seconds, first });
+export const trackStay = (page: string, seconds: number, first: boolean, firstVisit = first) =>
+  post({ event: "stay", detail: page, seconds, first, firstVisit, source: visitSource(), sid: visitSid() });
 
 let started = false;
 let activePage = "home";
 let visibleSince: number | null = null;
 let pendingMs = 0;
 const counted = new Set<string>();
+let visitStayCounted = false;
 
 function flush(page = activePage, clearRemainder = false) {
   if (visibleSince !== null) {
@@ -210,7 +242,9 @@ function flush(page = activePage, clearRemainder = false) {
     pendingMs = 0;
     const first = !counted.has(page);
     counted.add(page);
-    trackStay(page, sec, first);
+    const firstVisit = !visitStayCounted;
+    visitStayCounted = true;
+    trackStay(page, sec, first, firstVisit);
   } else if (clearRemainder) {
     pendingMs = 0;
   }

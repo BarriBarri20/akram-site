@@ -4,7 +4,7 @@ import "@fontsource-variable/inter";
 import "./styles.css";
 import { App } from "./App.tsx";
 import { inject } from "@vercel/analytics";
-import { initVisitSource, pageSlug, startPageInsights, track, visitSource } from "./agent/feedback.ts";
+import { initVisitSource, pageSlug, startPageInsights, track, trackBooking, visitSource } from "./agent/feedback.ts";
 import { versionFromPath } from "./versions.ts";
 
 const root = document.getElementById("root")!;
@@ -35,7 +35,7 @@ document.addEventListener("click", (e) => {
     const spot =
       (a instanceof HTMLAnchorElement ? a.dataset.bookingSpot : undefined) ||
       (pageSlug(location.pathname) === "agent" ? "agent-answer" : pageSlug(location.pathname));
-    track("contact", "booking");
+    trackBooking(src, spot);
     track("booking_src", src);
     track("booking_spot", spot);
     if (a instanceof HTMLAnchorElement) {

@@ -4,7 +4,7 @@ import { Icon } from "./icons.tsx";
 import { ChessSection } from "./Chess.tsx";
 import { RoughMark } from "./RoughMark.tsx";
 import { switchPage, track, trackAskFocus, trackAskType } from "./agent/feedback.ts";
-import { VERSION_IDS, pageTitle, versionFromPath, versions, type VersionId } from "./versions.ts";
+import { SITE, VERSION_IDS, pageTitle, versionFromPath, versions, type VersionId } from "./versions.ts";
 import {
   earlier,
   education,
@@ -111,7 +111,11 @@ function useVersion(initial: VersionId) {
   }, []);
 
   useEffect(() => {
-    document.title = pageTitle(versions[version]);
+    const v = versions[version];
+    const url = `${SITE}${v.path === "/" ? "/" : v.path}`;
+    document.title = pageTitle(v);
+    document.querySelector('meta[name="description"]')?.setAttribute("content", v.description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
   }, [version]);
 
   const choose = (next: VersionId) => {
@@ -561,13 +565,13 @@ function Actions({ v, spot }: { v: VersionId; spot: "hero" | "footer" }) {
       <span className="sr-only" aria-live="polite">
         {copied ? "Email address copied" : ""}
       </span>
-      <a className="icon-button" href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+      <a className="icon-button" href={profile.github} target="_blank" rel="me noopener noreferrer" aria-label="GitHub">
         <Icon name="github" size={18} />
       </a>
-      <a className="icon-button" href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+      <a className="icon-button" href={profile.linkedin} target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn">
         <Icon name="linkedin" size={18} />
       </a>
-      <a className="icon-button" href={profile.x} target="_blank" rel="noopener noreferrer" aria-label="X">
+      <a className="icon-button" href={profile.x} target="_blank" rel="me noopener noreferrer" aria-label="X">
         <Icon name="xLogo" size={17} />
       </a>
     </div>
